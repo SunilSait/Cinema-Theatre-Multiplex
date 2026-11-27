@@ -1,0 +1,1000 @@
+/* ============================================================
+   CineVerse — Shared Components & Utilities
+   Cinema Theatre & Multiplex Website
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   LOGO SVG
+   ---------------------------------------------------------- */
+const LOGO_SVG = `<svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E50914"/><stop offset="100%" stop-color="#B20710"/></linearGradient></defs>
+  <rect width="100" height="100" rx="18" fill="url(#logoBg)"/>
+  <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3.5"/>
+  <circle cx="50" cy="50" r="8" fill="white"/>
+  <circle cx="50" cy="26" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+  <circle cx="50" cy="74" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+  <circle cx="26" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+  <circle cx="74" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+  <circle cx="33" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
+  <circle cx="67" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
+  <circle cx="33" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
+  <circle cx="67" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
+</svg>`;
+
+/* ----------------------------------------------------------
+   SOCIAL AUTH SVGs
+   ---------------------------------------------------------- */
+const GOOGLE_SVG = `<svg width="20" height="20" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+  <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+  <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0124 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+  <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 01-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+</svg>`;
+
+const APPLE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+  <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+</svg>`;
+
+const FACEBOOK_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+</svg>`;
+
+/* ----------------------------------------------------------
+   NAV LINKS
+   ---------------------------------------------------------- */
+const NAV_LINKS = [
+  { text: 'Home', href: 'index.html' },
+  { text: 'Home 2', href: 'home2.html' },
+  { text: 'About', href: 'about.html' },
+  { text: 'Showtimes', href: 'showtimes.html' },
+  { text: 'Coming Soon', href: 'coming-soon-movies.html' },
+  { text: 'Contact', href: 'contact.html' },
+  { text: 'Dashboard', href: 'dashboard.html' }
+];
+
+/* ----------------------------------------------------------
+   FOOTER LINKS
+   ---------------------------------------------------------- */
+const FOOTER_QUICK_LINKS = [
+  { text: 'Home', href: 'index.html' },
+  { text: 'About Us', href: 'about.html' },
+  { text: 'Showtimes', href: 'showtimes.html' },
+  { text: 'Coming Soon', href: 'coming-soon-movies.html' },
+  { text: 'Contact', href: 'contact.html' }
+];
+
+const FOOTER_RESOURCES = [
+  { text: 'Dashboard', href: 'dashboard.html' },
+  { text: 'Coming Soon', href: 'coming-soon.html' },
+  { text: '404 Page', href: '404.html' },
+  { text: 'Sign In', href: 'login.html' },
+  { text: 'Sign Up', href: 'signup.html' }
+];
+
+const SOCIAL_LINKS = [
+  { icon: 'fa-brands fa-facebook-f', href: '#', label: 'Facebook' },
+  { icon: 'fa-brands fa-instagram', href: '#', label: 'Instagram' },
+  { icon: 'fa-brands fa-x-twitter', href: '#', label: 'Twitter / X' },
+  { icon: 'fa-brands fa-youtube', href: '#', label: 'YouTube' }
+];
+
+/* ----------------------------------------------------------
+   UTILITY — get current page filename
+   ---------------------------------------------------------- */
+function getCurrentPage() {
+  const path = window.location.pathname;
+  const page = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
+  return page;
+}
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+function initDarkMode() {
+  const stored = localStorage.getItem('cv-dark');
+  if (stored === 'true') {
+    document.documentElement.classList.add('dark');
+    document.body.classList.add('dark');
+  }
+}
+
+function toggleDarkMode() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  document.body.classList.toggle('dark', isDark);
+  localStorage.setItem('cv-dark', isDark);
+  updateDarkToggleIcon();
+}
+
+function updateDarkToggleIcon() {
+  const isDark = document.documentElement.classList.contains('dark');
+  document.querySelectorAll('.dark-toggle-icon').forEach(el => {
+    el.className = isDark
+      ? 'fa-solid fa-sun dark-toggle-icon'
+      : 'fa-solid fa-moon dark-toggle-icon';
+  });
+}
+
+/* ==========================================================
+   RTL MODE
+   ========================================================== */
+function initRTL() {
+  const stored = localStorage.getItem('cv-rtl');
+  if (stored === 'true') {
+    document.documentElement.setAttribute('dir', 'rtl');
+  }
+}
+
+function toggleRTL() {
+  const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+  if (isRTL) {
+    document.documentElement.removeAttribute('dir');
+  } else {
+    document.documentElement.setAttribute('dir', 'rtl');
+  }
+  localStorage.setItem('cv-rtl', !isRTL);
+  updateRTLToggleText();
+}
+
+function updateRTLToggleText() {
+  const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+  document.querySelectorAll('.rtl-toggle-text').forEach(el => {
+    el.textContent = isRTL ? 'LTR' : 'RTL';
+  });
+  document.querySelectorAll('.rtl-btn').forEach(btn => {
+    btn.title = isRTL ? 'Switch to LTR' : 'Switch to RTL';
+    btn.setAttribute('aria-label', isRTL ? 'Switch to LTR' : 'Switch to RTL');
+  });
+}
+
+/* ==========================================================
+   NAVBAR
+   ========================================================== */
+function renderNavbar() {
+  const navPlaceholder = document.getElementById('navbar-placeholder');
+  if (!navPlaceholder) return;
+
+  const currentPage = getCurrentPage();
+
+  const navLinksHTML = NAV_LINKS.map(link => {
+    const isActive = currentPage === link.href || (currentPage === '' && link.href === 'index.html');
+    return `<a href="${link.href}" class="nav-link ${isActive ? 'active' : ''}">${link.text}</a>`;
+  }).join('');
+
+  const mobileNavLinksHTML = NAV_LINKS.map(link => {
+    const isActive = currentPage === link.href || (currentPage === '' && link.href === 'index.html');
+    return `<a href="${link.href}" class="mobile-nav-link ${isActive ? 'active' : ''}">${link.text}</a>`;
+  }).join('');
+
+  const isDark = document.documentElement.classList.contains('dark');
+  const isRTL = document.documentElement.getAttribute('dir') === 'rtl';
+
+  navPlaceholder.innerHTML = `
+    <nav class="navbar" id="main-navbar">
+      <div class="navbar-container">
+        <!-- Brand -->
+        <a href="index.html" class="navbar-brand">
+          ${LOGO_SVG}
+          <div class="brand-text">
+            <span class="brand-top">Cinema Theatre</span>
+            <span class="brand-bottom">CineVerse</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="nav-links-desktop">
+          ${navLinksHTML}
+        </div>
+
+        <!-- Right Actions -->
+        <div class="navbar-actions">
+          <!-- Dark Mode Toggle -->
+          <button class="nav-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} dark-toggle-icon"></i>
+          </button>
+
+          <!-- RTL Toggle -->
+          <button class="nav-toggle-btn rtl-btn" onclick="toggleRTL()" title="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}" aria-label="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}">
+            <i class="fa-solid fa-right-left rtl-toggle-icon" aria-hidden="true"></i>
+          </button>
+
+          <!-- CTA Buttons -->
+          <a href="login.html" class="btn btn-primary btn-sm nav-cta-btn">Sign In</a>
+          <a href="signup.html" class="btn btn-secondary btn-sm nav-cta-btn">Sign Up</a>
+
+          <!-- Mobile Hamburger -->
+          <button class="hamburger-btn" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars hamburger-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-links">
+          ${mobileNavLinksHTML}
+        </div>
+        <div class="mobile-menu-actions">
+          <a href="login.html" class="btn btn-primary btn-block">Sign In</a>
+          <a href="signup.html" class="btn btn-secondary btn-block">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  `;
+
+  initNavbarScroll();
+}
+
+/* ----------------------------------------------------------
+   Mobile Menu Toggle
+   ---------------------------------------------------------- */
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamburger-btn');
+  if (!menu || !btn) return;
+
+  const isOpen = menu.classList.toggle('open');
+  const icon = btn.querySelector('.hamburger-icon');
+  if (icon) {
+    icon.className = isOpen
+      ? 'fa-solid fa-xmark hamburger-icon'
+      : 'fa-solid fa-bars hamburger-icon';
+  }
+}
+
+/* ----------------------------------------------------------
+   Navbar Scroll Effect
+   ---------------------------------------------------------- */
+function initNavbarScroll() {
+  const navbar = document.getElementById('main-navbar');
+  if (!navbar) return;
+
+  function handleScroll() {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+function renderFooter() {
+  const footerPlaceholder = document.getElementById('footer-placeholder');
+  if (!footerPlaceholder) return;
+
+  const currentYear = new Date().getFullYear();
+
+  const quickLinksHTML = FOOTER_QUICK_LINKS.map(l =>
+    `<li><a href="${l.href}" class="footer-link"><i class="fa-solid fa-chevron-right footer-link-icon"></i>${l.text}</a></li>`
+  ).join('');
+
+  const resourcesHTML = FOOTER_RESOURCES.map(l =>
+    `<li><a href="${l.href}" class="footer-link"><i class="fa-solid fa-chevron-right footer-link-icon"></i>${l.text}</a></li>`
+  ).join('');
+
+  const socialsHTML = SOCIAL_LINKS.map(s =>
+    `<a href="${s.href}" class="footer-social-link" aria-label="${s.label}" title="${s.label}"><i class="${s.icon}"></i></a>`
+  ).join('');
+
+  footerPlaceholder.innerHTML = `
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="container">
+          <div class="footer-grid">
+            <!-- Column 1 — Brand & Socials -->
+            <div class="footer-col footer-brand-col">
+              <a href="index.html" class="footer-brand">
+                ${LOGO_SVG}
+                <div class="brand-text">
+                  <span class="brand-top">Cinema Theatre</span>
+                  <span class="brand-bottom">CineVerse</span>
+                </div>
+              </a>
+              <p class="footer-desc">Where Stories Come Alive. Your premier destination for the latest blockbusters, indie gems, and unforgettable cinematic experiences.</p>
+              <div class="footer-socials">
+                ${socialsHTML}
+              </div>
+            </div>
+
+            <!-- Column 2 — Quick Links -->
+            <div class="footer-col">
+              <h4 class="footer-heading">Quick Links</h4>
+              <ul class="footer-list">${quickLinksHTML}</ul>
+            </div>
+
+            <!-- Column 3 — Resources -->
+            <div class="footer-col">
+              <h4 class="footer-heading">Resources</h4>
+              <ul class="footer-list">${resourcesHTML}</ul>
+            </div>
+
+            <!-- Column 4 — Newsletter -->
+            <div class="footer-col">
+              <h4 class="footer-heading">Newsletter</h4>
+              <p class="footer-desc">Subscribe for the latest movie releases, exclusive offers, and behind-the-scenes content.</p>
+              <form class="footer-newsletter" onsubmit="handleNewsletter(event)">
+                <div class="newsletter-input-wrap">
+                  <input type="email" class="newsletter-input" placeholder="Enter your email" required aria-label="Email for newsletter" />
+                  <button type="submit" class="btn btn-primary newsletter-btn" aria-label="Subscribe">
+                    <i class="fa-solid fa-paper-plane"></i>
+                  </button>
+                </div>
+              </form>
+              <p class="newsletter-hint"><i class="fa-solid fa-lock"></i> We respect your privacy. Unsubscribe anytime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+          <p class="footer-copyright">&copy; ${currentYear} CineVerse. All rights reserved.</p>
+          <div class="footer-bottom-links">
+            <a href="coming-soon.html" class="footer-bottom-link">Privacy Policy</a>
+            <span class="footer-divider">|</span>
+            <a href="coming-soon.html" class="footer-bottom-link">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  `;
+}
+
+/* ----------------------------------------------------------
+   Newsletter Handler
+   ---------------------------------------------------------- */
+function handleNewsletter(e) {
+  e.preventDefault();
+  const input = e.target.querySelector('.newsletter-input');
+  if (input) {
+    showToast('Thank you for subscribing!', 'success');
+    input.value = '';
+  }
+}
+
+/* ==========================================================
+   TOAST NOTIFICATIONS
+   ========================================================== */
+function showToast(message, type = 'info') {
+  let container = document.getElementById('toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+
+  const icons = {
+    success: 'fa-circle-check',
+    error: 'fa-circle-xmark',
+    warning: 'fa-triangle-exclamation',
+    info: 'fa-circle-info'
+  };
+
+  toast.innerHTML = `
+    <i class="fa-solid ${icons[type] || icons.info} toast-icon"></i>
+    <span class="toast-message">${message}</span>
+    <button class="toast-close" onclick="this.parentElement.remove()"><i class="fa-solid fa-xmark"></i></button>
+  `;
+
+  container.appendChild(toast);
+  requestAnimationFrame(() => toast.classList.add('show'));
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
+}
+
+/* ==========================================================
+   BACK TO TOP
+   ========================================================== */
+function renderBackToTop() {
+  if (document.getElementById('back-to-top')) return;
+
+  const btn = document.createElement('button');
+  btn.id = 'back-to-top';
+  btn.className = 'back-to-top';
+  btn.setAttribute('aria-label', 'Back to top');
+  btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.body.appendChild(btn);
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  }, { passive: true });
+}
+
+/* ==========================================================
+   SCROLL ANIMATIONS (Intersection Observer)
+   ========================================================== */
+function initScrollAnimations() {
+  const animatedElements = document.querySelectorAll(
+    '.fade-up, .slide-left, .slide-right, .scale-in, [data-animate]'
+  );
+
+  if (!animatedElements.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animated');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
+  );
+
+  animatedElements.forEach(el => observer.observe(el));
+}
+
+/* ==========================================================
+   COUNTER ANIMATION
+   ========================================================== */
+function initCounterAnimation() {
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  counters.forEach(el => observer.observe(el));
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.getAttribute('data-count'), 10);
+  const suffix = el.getAttribute('data-suffix') || '';
+  const prefix = el.getAttribute('data-prefix') || '';
+  const duration = 2000;
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(eased * target);
+    el.textContent = prefix + current.toLocaleString() + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+
+  requestAnimationFrame(update);
+}
+
+/* ==========================================================
+   COUNTDOWN TIMER
+   ========================================================== */
+function initCountdown(targetDate, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const target = new Date(targetDate).getTime();
+
+  function update() {
+    const now = Date.now();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      container.innerHTML = '<span class="countdown-ended">Now Showing!</span>';
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    container.innerHTML = `
+      <div class="countdown-block">
+        <span class="countdown-value">${String(days).padStart(2, '0')}</span>
+        <span class="countdown-label">Days</span>
+      </div>
+      <div class="countdown-separator">:</div>
+      <div class="countdown-block">
+        <span class="countdown-value">${String(hours).padStart(2, '0')}</span>
+        <span class="countdown-label">Hours</span>
+      </div>
+      <div class="countdown-separator">:</div>
+      <div class="countdown-block">
+        <span class="countdown-value">${String(mins).padStart(2, '0')}</span>
+        <span class="countdown-label">Mins</span>
+      </div>
+      <div class="countdown-separator">:</div>
+      <div class="countdown-block">
+        <span class="countdown-value">${String(secs).padStart(2, '0')}</span>
+        <span class="countdown-label">Secs</span>
+      </div>
+    `;
+
+    requestAnimationFrame(update);
+  }
+
+  update();
+}
+
+/* ==========================================================
+   HERO SLIDER
+   ========================================================== */
+function initHeroSlider(slides, containerId = 'hero-slider') {
+  const container = document.getElementById(containerId);
+  if (!container || !slides || !slides.length) return;
+
+  let currentIndex = 0;
+  let autoplayInterval = null;
+
+  function renderSlide(index) {
+    const slide = slides[index];
+    container.innerHTML = `
+      <div class="hero-slide" style="background-image: linear-gradient(to right, rgba(15,15,35,0.85), rgba(15,15,35,0.4)), url('${slide.image}');">
+        <div class="hero-slide-content">
+          ${slide.badge ? `<span class="hero-badge">${slide.badge}</span>` : ''}
+          <h1 class="hero-title">${slide.title}</h1>
+          <p class="hero-subtitle">${slide.subtitle}</p>
+          <div class="hero-actions">
+            ${slide.primaryBtn ? `<a href="${slide.primaryBtn.href}" class="btn btn-primary btn-lg"><i class="fa-solid ${slide.primaryBtn.icon || 'fa-ticket'}"></i> ${slide.primaryBtn.text}</a>` : ''}
+            ${slide.secondaryBtn ? `<a href="${slide.secondaryBtn.href}" class="btn btn-outline-light btn-lg"><i class="fa-solid ${slide.secondaryBtn.icon || 'fa-play'}"></i> ${slide.secondaryBtn.text}</a>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <!-- Slider Navigation -->
+      <div class="hero-slider-nav">
+        <button class="slider-btn slider-prev" onclick="changeSlide(-1)" aria-label="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="slider-dots">
+          ${slides.map((_, i) => `<button class="slider-dot ${i === index ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Go to slide ${i + 1}"></button>`).join('')}
+        </div>
+        <button class="slider-btn slider-next" onclick="changeSlide(1)" aria-label="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    `;
+
+    const slideEl = container.querySelector('.hero-slide');
+    requestAnimationFrame(() => slideEl && slideEl.classList.add('active'));
+  }
+
+  window.changeSlide = function (dir) {
+    currentIndex = (currentIndex + dir + slides.length) % slides.length;
+    renderSlide(currentIndex);
+    resetAutoplay();
+  };
+
+  window.goToSlide = function (index) {
+    currentIndex = index;
+    renderSlide(currentIndex);
+    resetAutoplay();
+  };
+
+  function resetAutoplay() {
+    if (autoplayInterval) clearInterval(autoplayInterval);
+    autoplayInterval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      renderSlide(currentIndex);
+    }, 6000);
+  }
+
+  renderSlide(0);
+  resetAutoplay();
+}
+
+/* ==========================================================
+   FAQ / ACCORDION TOGGLE
+   ========================================================== */
+function initFaqToggle() {
+  document.querySelectorAll('.faq-question, .accordion-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item, .accordion-item');
+      if (!item) return;
+
+      const isOpen = item.classList.contains('open');
+
+      // Close all siblings
+      const parent = item.parentElement;
+      if (parent) {
+        parent.querySelectorAll('.faq-item.open, .accordion-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          const icon = openItem.querySelector('.faq-icon, .accordion-icon');
+          if (icon) icon.className = icon.className.replace('fa-minus', 'fa-plus').replace('fa-chevron-up', 'fa-chevron-down');
+        });
+      }
+
+      // Toggle current
+      if (!isOpen) {
+        item.classList.add('open');
+        const icon = item.querySelector('.faq-icon, .accordion-icon');
+        if (icon) icon.className = icon.className.replace('fa-plus', 'fa-minus').replace('fa-chevron-down', 'fa-chevron-up');
+      }
+    });
+  });
+}
+
+/* ==========================================================
+   PASSWORD TOGGLE
+   ========================================================== */
+function togglePasswordVisibility(inputId, toggleEl) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+
+  const isPassword = input.type === 'password';
+  input.type = isPassword ? 'text' : 'password';
+
+  const icon = typeof toggleEl === 'string' ? document.querySelector(toggleEl) : toggleEl;
+  if (icon) {
+    const i = icon.querySelector('i') || icon;
+    i.className = isPassword
+      ? 'fa-solid fa-eye-slash'
+      : 'fa-solid fa-eye';
+  }
+}
+
+/* ==========================================================
+   AUTH PAGE INIT
+   ========================================================== */
+function initAuthPage() {
+  initDarkMode();
+  initRTL();
+
+  // Social login buttons HTML helper
+  window.getSocialLoginHTML = function () {
+    return `
+      <div class="social-login-grid">
+        <button type="button" class="btn btn-social" onclick="showToast('Google sign-in coming soon', 'info')">
+          ${GOOGLE_SVG}
+          <span>Google</span>
+        </button>
+        <button type="button" class="btn btn-social" onclick="showToast('Apple sign-in coming soon', 'info')">
+          ${APPLE_SVG}
+          <span>Apple</span>
+        </button>
+        <button type="button" class="btn btn-social" onclick="showToast('Facebook sign-in coming soon', 'info')">
+          ${FACEBOOK_SVG}
+          <span>Facebook</span>
+        </button>
+      </div>
+    `;
+  };
+
+  window.getAuthDividerHTML = function (text = 'or continue with') {
+    return `
+      <div class="auth-divider">
+        <span class="auth-divider-line"></span>
+        <span class="auth-divider-text">${text}</span>
+        <span class="auth-divider-line"></span>
+      </div>
+    `;
+  };
+}
+
+/* ==========================================================
+   TAB SWITCHING
+   ========================================================== */
+function initTabs() {
+  document.querySelectorAll('[data-tab-group]').forEach(group => {
+    const tabs = group.querySelectorAll('[data-tab]');
+    const panels = group.querySelectorAll('[data-tab-panel]');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        tab.classList.add('active');
+        const targetPanel = group.querySelector(`[data-tab-panel="${target}"]`);
+        if (targetPanel) targetPanel.classList.add('active');
+      });
+    });
+  });
+}
+
+/* ==========================================================
+   SMOOTH SCROLL FOR ANCHOR LINKS
+   ========================================================== */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (targetId === '#') return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+}
+
+/* ==========================================================
+   DASHBOARD SIDEBAR TOGGLE
+   ========================================================== */
+function toggleDashboardSidebar() {
+  const sidebar = document.getElementById('dashboard-sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if (sidebar) sidebar.classList.toggle('open');
+  if (overlay) overlay.classList.toggle('visible');
+}
+
+function closeDashboardSidebar() {
+  const sidebar = document.getElementById('dashboard-sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  if (sidebar) sidebar.classList.remove('open');
+  if (overlay) overlay.classList.remove('visible');
+}
+
+/* ==========================================================
+   GENERIC TABLE SEARCH
+   ========================================================== */
+function initTableSearch(inputId, tableId) {
+  const input = document.getElementById(inputId);
+  const table = document.getElementById(tableId);
+  if (!input || !table) return;
+
+  input.addEventListener('input', () => {
+    const filter = input.value.toLowerCase();
+    const rows = table.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      row.style.display = text.includes(filter) ? '' : 'none';
+    });
+  });
+}
+
+/* ==========================================================
+   PARALLAX EFFECT (subtle)
+   ========================================================== */
+function initParallax() {
+  const elements = document.querySelectorAll('[data-parallax]');
+  if (!elements.length) return;
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    elements.forEach(el => {
+      const speed = parseFloat(el.getAttribute('data-parallax')) || 0.3;
+      el.style.transform = `translateY(${scrollY * speed}px)`;
+    });
+  }, { passive: true });
+}
+
+/* ==========================================================
+   TYPED TEXT EFFECT
+   ========================================================== */
+function initTypedText(elementId, texts, speed = 80, pause = 2000) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+
+  let textIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function type() {
+    const current = texts[textIndex];
+
+    if (isDeleting) {
+      el.textContent = current.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      el.textContent = current.substring(0, charIndex + 1);
+      charIndex++;
+    }
+
+    let delay = isDeleting ? speed / 2 : speed;
+
+    if (!isDeleting && charIndex === current.length) {
+      delay = pause;
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      textIndex = (textIndex + 1) % texts.length;
+      delay = 400;
+    }
+
+    setTimeout(type, delay);
+  }
+
+  type();
+}
+
+/* ==========================================================
+   LIGHTBOX / MODAL
+   ========================================================== */
+function openLightbox(src, alt = '') {
+  let lb = document.getElementById('cv-lightbox');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'cv-lightbox';
+    lb.className = 'lightbox-overlay';
+    lb.innerHTML = `
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <img class="lightbox-img" src="" alt="" />
+    `;
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.body.appendChild(lb);
+  }
+
+  const img = lb.querySelector('.lightbox-img');
+  img.src = src;
+  img.alt = alt;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const lb = document.getElementById('cv-lightbox');
+  if (lb) {
+    lb.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+/* ==========================================================
+   FORM VALIDATION HELPER
+   ========================================================== */
+function validateForm(formEl) {
+  let isValid = true;
+  const inputs = formEl.querySelectorAll('[required]');
+
+  inputs.forEach(input => {
+    removeFieldError(input);
+
+    if (!input.value.trim()) {
+      showFieldError(input, 'This field is required');
+      isValid = false;
+    } else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+      showFieldError(input, 'Please enter a valid email');
+      isValid = false;
+    }
+  });
+
+  return isValid;
+}
+
+function showFieldError(input, message) {
+  input.classList.add('input-error');
+  const err = document.createElement('span');
+  err.className = 'field-error-msg';
+  err.textContent = message;
+  input.parentElement.appendChild(err);
+}
+
+function removeFieldError(input) {
+  input.classList.remove('input-error');
+  const existing = input.parentElement.querySelector('.field-error-msg');
+  if (existing) existing.remove();
+}
+
+/* ==========================================================
+   PRICING TOGGLE
+   ========================================================== */
+function initPricingToggle() {
+  const toggle = document.getElementById('pricing-toggle');
+  if (!toggle) return;
+
+  toggle.addEventListener('change', () => {
+    const isAnnual = toggle.checked;
+    document.querySelectorAll('[data-monthly]').forEach(el => {
+      el.textContent = isAnnual
+        ? el.getAttribute('data-annual')
+        : el.getAttribute('data-monthly');
+    });
+    document.querySelectorAll('[data-billing-period]').forEach(el => {
+      el.textContent = isAnnual ? '/year' : '/month';
+    });
+  });
+}
+
+/* ==========================================================
+   FILTER / SORT HELPERS
+   ========================================================== */
+function filterCards(filterValue, containerSelector = '.cards-grid', cardSelector = '.card') {
+  const container = document.querySelector(containerSelector);
+  if (!container) return;
+
+  const cards = container.querySelectorAll(cardSelector);
+  cards.forEach(card => {
+    const category = card.getAttribute('data-category') || '';
+    if (filterValue === 'all' || category === filterValue) {
+      card.style.display = '';
+      card.classList.add('fade-up', 'animated');
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+/* ==========================================================
+   INITIALIZE ALL (called by pages)
+   ========================================================== */
+function initComponents(options = {}) {
+  const {
+    skipNavbar = false,
+    skipFooter = false,
+    skipBackToTop = false,
+    isAuth = false,
+    isDashboard = false,
+    isFullscreen = false
+  } = options;
+
+  // Always init dark mode & RTL
+  initDarkMode();
+  initRTL();
+
+  // Auth pages: minimal init
+  if (isAuth) {
+    initAuthPage();
+    return;
+  }
+
+  // Fullscreen pages (404, coming-soon): might skip nav/footer
+  if (isFullscreen) {
+    if (!skipNavbar) renderNavbar();
+    if (!skipFooter) renderFooter();
+    if (!skipBackToTop) renderBackToTop();
+    initScrollAnimations();
+    return;
+  }
+
+  // Dashboard has its own layout
+  if (isDashboard) {
+    renderBackToTop();
+    initScrollAnimations();
+    initCounterAnimation();
+    initTabs();
+    initSmoothScroll();
+    return;
+  }
+
+  // Standard pages
+  if (!skipNavbar) renderNavbar();
+  if (!skipFooter) renderFooter();
+  if (!skipBackToTop) renderBackToTop();
+
+  initScrollAnimations();
+  initCounterAnimation();
+  initFaqToggle();
+  initTabs();
+  initSmoothScroll();
+  initParallax();
+  initPricingToggle();
+}
+
+/* ==========================================================
+   DOM READY
+   ========================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  // Auto-init if page has data attributes
+  const body = document.body;
+  if (body.hasAttribute('data-auto-init')) {
+    const options = {
+      skipNavbar: body.getAttribute('data-skip-navbar') === 'true',
+      skipFooter: body.getAttribute('data-skip-footer') === 'true',
+      isAuth: body.getAttribute('data-auth') === 'true',
+      isDashboard: body.getAttribute('data-dashboard') === 'true',
+      isFullscreen: body.getAttribute('data-fullscreen') === 'true'
+    };
+    initComponents(options);
+  }
+});

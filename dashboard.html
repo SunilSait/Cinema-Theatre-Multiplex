@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — CineVerse Cinema Theatre & Multiplex</title>
+    <meta name="description" content="Manage your bookings, explore showtimes, and access exclusive offers from your CineVerse dashboard.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){try{if(localStorage.getItem('cv-dark')==='true'){document.documentElement.classList.add('dark')}if(localStorage.getItem('cv-rtl')==='true'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+</head>
+<body data-auto-init="true" data-dashboard="true">
+
+<div class="dash-layout">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="dashboard-sidebar" id="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <a href="index.html" class="sidebar-logo">
+                <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="logoBgDash" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E50914"/><stop offset="100%" stop-color="#B20710"/></linearGradient></defs>
+                    <rect width="100" height="100" rx="18" fill="url(#logoBgDash)"/>
+                    <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3.5"/>
+                    <circle cx="50" cy="50" r="8" fill="white"/>
+                    <circle cx="50" cy="26" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                    <circle cx="50" cy="74" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                    <circle cx="26" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                    <circle cx="74" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                </svg>
+                <span class="sidebar-brand-text">CineVerse</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="sidebar-link active" data-tab="overview" onclick="switchTab('overview', this)">
+                <i class="fa-solid fa-house"></i><span>Overview</span>
+            </button>
+            <button class="sidebar-link" data-tab="bookings" onclick="switchTab('bookings', this)">
+                <i class="fa-solid fa-ticket"></i><span>My Bookings</span>
+            </button>
+            <button class="sidebar-link" data-tab="showtimes" onclick="switchTab('showtimes', this)">
+                <i class="fa-solid fa-calendar-days"></i><span>Showtimes</span>
+            </button>
+            <button class="sidebar-link" data-tab="offers" onclick="switchTab('offers', this)">
+                <i class="fa-solid fa-gift"></i><span>Offers & Rewards</span>
+            </button>
+            <button class="sidebar-link" data-tab="settings" onclick="switchTab('settings', this)">
+                <i class="fa-solid fa-gear"></i><span>Settings</span>
+            </button>
+            <button class="sidebar-link" data-tab="help" onclick="switchTab('help', this)">
+                <i class="fa-solid fa-circle-question"></i><span>Help & Support</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="login.html" class="sidebar-link sidebar-logout">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeDashboardSidebar()"></div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="dash-main">
+        <!-- Header -->
+        <header class="dash-header">
+            <div class="dash-header-left">
+                <button class="hamburger-btn dash-hamburger" onclick="toggleDashboardSidebar()" aria-label="Toggle Sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2 class="dash-page-title" id="dash-page-title">Overview</h2>
+            </div>
+            <div class="dash-header-right">
+                <button class="nav-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon dark-toggle-icon"></i>
+                </button>
+                <button class="nav-toggle-btn rtl-btn" onclick="toggleRTL()" title="Toggle RTL" aria-label="Toggle RTL">
+                    <i class="fa-solid fa-right-left rtl-toggle-icon" aria-hidden="true"></i>
+                </button>
+                <!-- Notifications -->
+                <div class="dash-notification-wrap">
+                    <button class="nav-toggle-btn" onclick="toggleNotifications()" aria-label="Notifications" id="notif-btn">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notif-badge">3</span>
+                    </button>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-dropdown-header">
+                            <h4>Notifications</h4>
+                            <button onclick="clearNotifications()">Clear All</button>
+                        </div>
+                        <div class="notif-list">
+                            <div class="notif-item unread">
+                                <i class="fa-solid fa-ticket notif-item-icon"></i>
+                                <div><strong>Booking Confirmed</strong><p>Midnight Horizon — Screen 3, 7:30 PM</p><span class="notif-time">2 hours ago</span></div>
+                            </div>
+                            <div class="notif-item unread">
+                                <i class="fa-solid fa-gift notif-item-icon"></i>
+                                <div><strong>New Offer Available</strong><p>Get 30% off on IMAX shows this weekend!</p><span class="notif-time">5 hours ago</span></div>
+                            </div>
+                            <div class="notif-item unread">
+                                <i class="fa-solid fa-star notif-item-icon"></i>
+                                <div><strong>Points Earned</strong><p>You earned 150 reward points from your last booking</p><span class="notif-time">1 day ago</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Profile -->
+                <div class="dash-profile-wrap">
+                    <button class="dash-profile-btn" onclick="toggleProfileMenu()">
+                        <img src="https://picsum.photos/seed/dash-avatar-cv/80/80" alt="Profile" class="dash-avatar">
+                        <span class="dash-profile-name">Rahul M.</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <a href="#" onclick="switchTab('settings', document.querySelector('[data-tab=settings]'));return false;"><i class="fa-solid fa-user"></i> My Profile</a>
+                        <a href="#" onclick="switchTab('settings', document.querySelector('[data-tab=settings]'));return false;"><i class="fa-solid fa-gear"></i> Settings</a>
+                        <hr>
+                        <a href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dash-content">
+            <!-- ========== TAB 1: OVERVIEW ========== -->
+            <div class="dash-tab-content active" id="tab-overview">
+                <div class="welcome-banner fade-up">
+                    <div class="welcome-info">
+                        <h2>Welcome back, <span class="text-primary">Rahul!</span></h2>
+                        <p>Here's what's happening with your CineVerse account. You have 2 upcoming shows and 1,250 reward points.</p>
+                        <a href="showtimes.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Book New Tickets</a>
+                    </div>
+                    <img src="https://picsum.photos/seed/dash-welcome-cv/400/200" alt="Welcome" class="welcome-img" loading="lazy">
+                </div>
+
+                <!-- Metrics -->
+                <div class="metrics-grid fade-up">
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background:rgba(229,9,20,0.1);color:var(--primary);"><i class="fa-solid fa-ticket"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" data-count="24">0</span>
+                            <span class="metric-label">Total Bookings</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background:rgba(16,185,129,0.1);color:#10b981;"><i class="fa-solid fa-film"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" data-count="2">0</span>
+                            <span class="metric-label">Upcoming Shows</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background:rgba(245,158,11,0.1);color:#f59e0b;"><i class="fa-solid fa-star"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" data-count="1250">0</span>
+                            <span class="metric-label">Reward Points</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="background:rgba(99,102,241,0.1);color:#6366f1;"><i class="fa-solid fa-gift"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-value" data-count="5">0</span>
+                            <span class="metric-label">Active Offers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings Table -->
+                <div class="dash-card fade-up">
+                    <div class="dash-card-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Bookings</h3>
+                        <button class="btn btn-outline btn-sm" onclick="switchTab('bookings', document.querySelector('[data-tab=bookings]'))">View All</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dash-table">
+                            <thead>
+                                <tr><th>Movie</th><th>Date</th><th>Time</th><th>Screen</th><th>Seats</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Midnight Horizon</strong></td>
+                                    <td>Nov 28, 2026</td>
+                                    <td>7:30 PM</td>
+                                    <td>IMAX 1</td>
+                                    <td>H7, H8</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Galactic Siege</strong></td>
+                                    <td>Nov 30, 2026</td>
+                                    <td>6:50 PM</td>
+                                    <td>Dolby 2</td>
+                                    <td>E12, E13, E14</td>
+                                    <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Love in Rewind</strong></td>
+                                    <td>Nov 22, 2026</td>
+                                    <td>4:30 PM</td>
+                                    <td>Screen 5</td>
+                                    <td>D4, D5</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>The Last Confession</strong></td>
+                                    <td>Nov 18, 2026</td>
+                                    <td>5:15 PM</td>
+                                    <td>Screen 3</td>
+                                    <td>G9</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions-grid fade-up">
+                    <a href="showtimes.html" class="quick-action-card">
+                        <i class="fa-solid fa-ticket"></i>
+                        <span>Book Tickets</span>
+                    </a>
+                    <a href="coming-soon-movies.html" class="quick-action-card">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <span>Coming Soon</span>
+                    </a>
+                    <a href="#" class="quick-action-card" onclick="switchTab('offers', document.querySelector('[data-tab=offers]'));return false;">
+                        <i class="fa-solid fa-gift"></i>
+                        <span>View Offers</span>
+                    </a>
+                    <a href="contact.html" class="quick-action-card">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Get Help</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========== TAB 2: MY BOOKINGS ========== -->
+            <div class="dash-tab-content" id="tab-bookings">
+                <div class="dash-card fade-up">
+                    <div class="dash-card-header">
+                        <h3><i class="fa-solid fa-ticket"></i> My Bookings</h3>
+                        <div class="dash-search-wrap">
+                            <i class="fa-solid fa-search"></i>
+                            <input type="text" class="dash-search-input" id="bookings-search" placeholder="Search bookings..." oninput="searchBookings()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dash-table" id="bookings-table">
+                            <thead>
+                                <tr><th>Booking ID</th><th>Movie</th><th>Date</th><th>Time</th><th>Screen</th><th>Seats</th><th>Amount</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>#CV-10241</td><td><strong>Midnight Horizon</strong></td><td>Nov 28, 2026</td><td>7:30 PM</td><td>IMAX 1</td><td>H7, H8</td><td>₹1,500</td><td><span class="status-badge status-confirmed">Confirmed</span></td></tr>
+                                <tr><td>#CV-10238</td><td><strong>Galactic Siege</strong></td><td>Nov 30, 2026</td><td>6:50 PM</td><td>Dolby 2</td><td>E12-E14</td><td>₹1,350</td><td><span class="status-badge status-confirmed">Confirmed</span></td></tr>
+                                <tr><td>#CV-10215</td><td><strong>Love in Rewind</strong></td><td>Nov 22, 2026</td><td>4:30 PM</td><td>Screen 5</td><td>D4, D5</td><td>₹400</td><td><span class="status-badge status-completed">Completed</span></td></tr>
+                                <tr><td>#CV-10198</td><td><strong>The Last Confession</strong></td><td>Nov 18, 2026</td><td>5:15 PM</td><td>Screen 3</td><td>G9</td><td>₹250</td><td><span class="status-badge status-completed">Completed</span></td></tr>
+                                <tr><td>#CV-10172</td><td><strong>Echoes of Silence</strong></td><td>Nov 10, 2026</td><td>8:00 PM</td><td>Dolby 1</td><td>F5, F6</td><td>₹900</td><td><span class="status-badge status-completed">Completed</span></td></tr>
+                                <tr><td>#CV-10155</td><td><strong>Paws of Thunder</strong></td><td>Nov 5, 2026</td><td>12:45 PM</td><td>4DX</td><td>B3, B4, B5</td><td>₹1,500</td><td><span class="status-badge status-completed">Completed</span></td></tr>
+                                <tr><td>#CV-10130</td><td><strong>Velvet Dreams</strong></td><td>Oct 28, 2026</td><td>3:00 PM</td><td>Screen 4</td><td>C8</td><td>₹200</td><td><span class="status-badge status-completed">Completed</span></td></tr>
+                                <tr><td>#CV-10098</td><td><strong>Iron Circuit</strong></td><td>Oct 15, 2026</td><td>7:00 PM</td><td>IMAX 1</td><td>J2, J3</td><td>₹1,000</td><td><span class="status-badge status-cancelled">Cancelled</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== TAB 3: SHOWTIMES ========== -->
+            <div class="dash-tab-content" id="tab-showtimes">
+                <div class="section-header fade-up" style="margin-bottom:2rem;">
+                    <h3><i class="fa-solid fa-calendar-days"></i> Today's Showtimes</h3>
+                    <p>Quick access to book tickets for movies playing today.</p>
+                </div>
+                <div class="dash-movies-grid fade-up">
+                    <div class="dash-movie-card">
+                        <img src="https://picsum.photos/seed/dash-sh1-cv/300/400" alt="Midnight Horizon" loading="lazy">
+                        <div class="dash-movie-info">
+                            <h4>Midnight Horizon</h4>
+                            <p><span class="genre-tag">Action</span> <span class="format-pill imax">IMAX</span></p>
+                            <div class="time-slots" style="margin-top:0.75rem;">
+                                <button class="time-slot" onclick="showToast('Booking Midnight Horizon at 10:30 AM','info')">10:30</button>
+                                <button class="time-slot" onclick="showToast('Booking at 1:15 PM','info')">01:15</button>
+                                <button class="time-slot filling" onclick="showToast('Filling fast!','warning')">04:00</button>
+                                <button class="time-slot" onclick="showToast('Booking at 7:30 PM','info')">07:30</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-movie-card">
+                        <img src="https://picsum.photos/seed/dash-sh2-cv/300/400" alt="Galactic Siege" loading="lazy">
+                        <div class="dash-movie-info">
+                            <h4>Galactic Siege</h4>
+                            <p><span class="genre-tag">Sci-Fi</span> <span class="format-pill dolby">Dolby</span></p>
+                            <div class="time-slots" style="margin-top:0.75rem;">
+                                <button class="time-slot" onclick="showToast('Booking at 9:45 AM','info')">09:45</button>
+                                <button class="time-slot filling" onclick="showToast('Filling fast!','warning')">12:30</button>
+                                <button class="time-slot" onclick="showToast('Booking at 6:50 PM','info')">06:50</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-movie-card">
+                        <img src="https://picsum.photos/seed/dash-sh3-cv/300/400" alt="Paws of Thunder" loading="lazy">
+                        <div class="dash-movie-info">
+                            <h4>Paws of Thunder</h4>
+                            <p><span class="genre-tag">Animation</span> <span class="format-pill fourdx">4DX</span></p>
+                            <div class="time-slots" style="margin-top:0.75rem;">
+                                <button class="time-slot" onclick="showToast('Booking at 10:15 AM','info')">10:15</button>
+                                <button class="time-slot" onclick="showToast('Booking at 12:45 PM','info')">12:45</button>
+                                <button class="time-slot" onclick="showToast('Booking at 3:30 PM','info')">03:30</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dash-movie-card">
+                        <img src="https://picsum.photos/seed/dash-sh4-cv/300/400" alt="Echoes of Silence" loading="lazy">
+                        <div class="dash-movie-info">
+                            <h4>Echoes of Silence</h4>
+                            <p><span class="genre-tag">Thriller</span> <span class="format-pill dolby">Dolby</span></p>
+                            <div class="time-slots" style="margin-top:0.75rem;">
+                                <button class="time-slot" onclick="showToast('Booking at 1:30 PM','info')">01:30</button>
+                                <button class="time-slot filling" onclick="showToast('Filling fast!','warning')">04:45</button>
+                                <button class="time-slot" onclick="showToast('Booking at 8:00 PM','info')">08:00</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center fade-up" style="margin-top:2rem;">
+                    <a href="showtimes.html" class="btn btn-primary"><i class="fa-solid fa-calendar-days"></i> View All Showtimes</a>
+                </div>
+            </div>
+
+            <!-- ========== TAB 4: OFFERS & REWARDS ========== -->
+            <div class="dash-tab-content" id="tab-offers">
+                <!-- Points Balance -->
+                <div class="rewards-banner fade-up">
+                    <div class="rewards-info">
+                        <h3>Your Reward Points</h3>
+                        <div class="rewards-points-display">
+                            <span class="rewards-points-value" data-count="1250">0</span>
+                            <span class="rewards-points-label">Points</span>
+                        </div>
+                        <p>Earn 50 points per booking. Redeem 500 points for a free ticket!</p>
+                        <button class="btn btn-primary btn-sm" onclick="showToast('Visit the box office to redeem points.','info')"><i class="fa-solid fa-gift"></i> Redeem Points</button>
+                    </div>
+                    <div class="rewards-tier">
+                        <span class="tier-badge gold"><i class="fa-solid fa-crown"></i> Gold Member</span>
+                        <p>250 more points to reach Platinum tier!</p>
+                    </div>
+                </div>
+
+                <!-- Offers -->
+                <div class="section-header fade-up" style="margin-bottom:1.5rem;margin-top:2rem;">
+                    <h3><i class="fa-solid fa-gift"></i> Active Offers</h3>
+                </div>
+                <div class="offers-grid fade-up">
+                    <div class="offer-card">
+                        <div class="offer-badge">30% OFF</div>
+                        <h4>IMAX Weekend Special</h4>
+                        <p>Get 30% off on all IMAX shows this Saturday & Sunday. Use code <strong>IMAX30</strong>.</p>
+                        <span class="offer-expiry"><i class="fa-solid fa-clock"></i> Expires: Dec 1, 2026</span>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Code IMAX30 copied!','success')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-badge">BUY 1 GET 1</div>
+                        <h4>Weekday BOGO</h4>
+                        <p>Book 1 ticket for any weekday show and get the second one free. Valid Mon–Thu.</p>
+                        <span class="offer-expiry"><i class="fa-solid fa-clock"></i> Expires: Dec 15, 2026</span>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Code BOGO applied!','success')"><i class="fa-solid fa-copy"></i> Copy Code</button>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-badge">₹100 OFF</div>
+                        <h4>First Booking Bonus</h4>
+                        <p>Refer a friend and you both get ₹100 off your next booking. No minimum spend.</p>
+                        <span class="offer-expiry"><i class="fa-solid fa-clock"></i> Expires: Jan 31, 2027</span>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Referral link copied!','success')"><i class="fa-solid fa-share"></i> Share Referral</button>
+                    </div>
+                    <div class="offer-card">
+                        <div class="offer-badge">FREE POPCORN</div>
+                        <h4>Combo Deal</h4>
+                        <p>Get a free large popcorn with every VIP recliner booking. Available at the counter.</p>
+                        <span class="offer-expiry"><i class="fa-solid fa-clock"></i> Expires: Dec 31, 2026</span>
+                        <button class="btn btn-outline btn-sm btn-block" onclick="showToast('Show this at the counter!','info')"><i class="fa-solid fa-qrcode"></i> Show QR</button>
+                    </div>
+                </div>
+
+                <!-- Points History -->
+                <div class="dash-card fade-up" style="margin-top:2rem;">
+                    <div class="dash-card-header">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Points History</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dash-table">
+                            <thead><tr><th>Date</th><th>Activity</th><th>Points</th><th>Balance</th></tr></thead>
+                            <tbody>
+                                <tr><td>Nov 28</td><td>Booked Midnight Horizon</td><td class="text-success">+50</td><td>1,250</td></tr>
+                                <tr><td>Nov 22</td><td>Booked Love in Rewind</td><td class="text-success">+50</td><td>1,200</td></tr>
+                                <tr><td>Nov 18</td><td>Booked The Last Confession</td><td class="text-success">+50</td><td>1,150</td></tr>
+                                <tr><td>Nov 10</td><td>Booked Echoes of Silence</td><td class="text-success">+50</td><td>1,100</td></tr>
+                                <tr><td>Nov 5</td><td>Redeemed Free Ticket</td><td class="text-danger">-500</td><td>1,050</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== TAB 5: SETTINGS ========== -->
+            <div class="dash-tab-content" id="tab-settings">
+                <div class="dash-card fade-up">
+                    <div class="dash-card-header"><h3><i class="fa-solid fa-user"></i> Profile Settings</h3></div>
+                    <form class="settings-form" onsubmit="handleSettingsSave(event)">
+                        <div class="settings-avatar-row">
+                            <img src="https://picsum.photos/seed/dash-avatar-cv/80/80" alt="Profile" class="settings-avatar">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Photo upload coming soon','info')"><i class="fa-solid fa-camera"></i> Change Photo</button>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-input" value="Rahul" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-input" value="Mehta" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-input" value="rahul.mehta@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-input" value="+91 98765 43210">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date of Birth</label>
+                            <input type="date" class="form-input" value="1995-06-15">
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+                    </form>
+                </div>
+
+                <!-- Password Change -->
+                <div class="dash-card fade-up" style="margin-top:1.5rem;">
+                    <div class="dash-card-header"><h3><i class="fa-solid fa-lock"></i> Change Password</h3></div>
+                    <form class="settings-form" onsubmit="handlePasswordChange(event)">
+                        <div class="form-group">
+                            <label class="form-label">Current Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="current-pw" class="form-input" placeholder="Enter current password" required>
+                                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('current-pw', this)"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="new-pw" class="form-input" placeholder="Enter new password" required>
+                                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('new-pw', this)"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm New Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" id="confirm-pw" class="form-input" placeholder="Confirm new password" required>
+                                <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirm-pw', this)"><i class="fa-solid fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-key"></i> Update Password</button>
+                    </form>
+                </div>
+
+                <!-- Notification Preferences -->
+                <div class="dash-card fade-up" style="margin-top:1.5rem;">
+                    <div class="dash-card-header"><h3><i class="fa-solid fa-bell"></i> Notification Preferences</h3></div>
+                    <div class="notification-prefs">
+                        <label class="toggle-pref">
+                            <span><strong>Email Notifications</strong><br><small>Receive booking confirmations and updates via email</small></span>
+                            <input type="checkbox" class="toggle-switch" checked>
+                        </label>
+                        <label class="toggle-pref">
+                            <span><strong>Promotional Offers</strong><br><small>Get notified about discounts, deals, and exclusive offers</small></span>
+                            <input type="checkbox" class="toggle-switch" checked>
+                        </label>
+                        <label class="toggle-pref">
+                            <span><strong>New Release Alerts</strong><br><small>Be the first to know when new movies are added</small></span>
+                            <input type="checkbox" class="toggle-switch" checked>
+                        </label>
+                        <label class="toggle-pref">
+                            <span><strong>SMS Notifications</strong><br><small>Receive booking confirmations via SMS</small></span>
+                            <input type="checkbox" class="toggle-switch">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== TAB 6: HELP & SUPPORT ========== -->
+            <div class="dash-tab-content" id="tab-help">
+                <div class="section-header fade-up" style="margin-bottom:1.5rem;">
+                    <h3><i class="fa-solid fa-circle-question"></i> Help & Support</h3>
+                    <p>Find answers to common questions or reach out to our support team.</p>
+                </div>
+
+                <!-- FAQ -->
+                <div class="dash-card fade-up">
+                    <div class="dash-card-header"><h3>Frequently Asked Questions</h3></div>
+                    <div class="faq-list">
+                        <div class="faq-item open">
+                            <button class="faq-question"><span>How do I cancel my booking?</span><i class="fa-solid fa-minus faq-icon"></i></button>
+                            <div class="faq-answer"><p>Go to My Bookings, find the booking you want to cancel, and click "Cancel". Cancellations are allowed up to 2 hours before showtime for a full refund.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question"><span>How do reward points work?</span><i class="fa-solid fa-plus faq-icon"></i></button>
+                            <div class="faq-answer"><p>You earn 50 points for every booking. Accumulate 500 points to redeem a free Standard ticket. Points never expire as long as your account is active.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question"><span>Can I change my seat after booking?</span><i class="fa-solid fa-plus faq-icon"></i></button>
+                            <div class="faq-answer"><p>Seat changes are allowed up to 4 hours before the show, subject to availability. Visit My Bookings and select "Change Seats" on the relevant booking.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question"><span>What is the refund policy?</span><i class="fa-solid fa-plus faq-icon"></i></button>
+                            <div class="faq-answer"><p>Full refund for cancellations 2+ hours before showtime. 50% refund for cancellations 1-2 hours before. No refund within 1 hour of showtime. Refunds are processed within 5-7 business days.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Support -->
+                <div class="dash-card fade-up" style="margin-top:1.5rem;">
+                    <div class="dash-card-header"><h3><i class="fa-solid fa-headset"></i> Contact Support</h3></div>
+                    <form class="settings-form" onsubmit="handleSupportForm(event)">
+                        <div class="form-group">
+                            <label class="form-label">Subject</label>
+                            <select class="form-input form-select">
+                                <option value="">Select a topic</option>
+                                <option>Booking Issue</option>
+                                <option>Refund Request</option>
+                                <option>Technical Problem</option>
+                                <option>Feedback</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Describe your issue</label>
+                            <textarea class="form-input form-textarea" rows="4" placeholder="Please describe your issue in detail..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Ticket</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="components.js"></script>
+<script>
+    // Tab switching
+    function switchTab(tabName, btnEl) {
+        // Hide all tabs
+        document.querySelectorAll('.dash-tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+
+        // Show selected
+        const target = document.getElementById('tab-' + tabName);
+        if (target) {
+            target.classList.add('active');
+            target.querySelectorAll('.fade-up, .slide-left, .slide-right, .scale-in, [data-animate]').forEach(el => {
+                el.classList.add('animated');
+            });
+        }
+        if (btnEl) btnEl.classList.add('active');
+
+        // Update title
+        const titles = {
+            overview: 'Overview',
+            bookings: 'My Bookings',
+            showtimes: 'Showtimes',
+            offers: 'Offers & Rewards',
+            settings: 'Settings',
+            help: 'Help & Support'
+        };
+        document.getElementById('dash-page-title').textContent = titles[tabName] || 'Dashboard';
+
+        // Re-init counters and interactions for newly visible tab
+        initScrollAnimations();
+        initCounterAnimation();
+        initFaqToggle();
+
+        // Close mobile sidebar
+        closeDashboardSidebar();
+    }
+
+    // Notifications
+    function toggleNotifications() {
+        const dd = document.getElementById('notif-dropdown');
+        dd.classList.toggle('show');
+        document.getElementById('profile-dropdown').classList.remove('show');
+    }
+
+    function clearNotifications() {
+        document.querySelector('.notif-list').innerHTML = '<p style="padding:1rem;text-align:center;color:var(--text-muted);">No new notifications</p>';
+        document.querySelector('.notif-badge').style.display = 'none';
+    }
+
+    // Profile menu
+    function toggleProfileMenu() {
+        const dd = document.getElementById('profile-dropdown');
+        dd.classList.toggle('show');
+        document.getElementById('notif-dropdown').classList.remove('show');
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dash-notification-wrap')) {
+            document.getElementById('notif-dropdown')?.classList.remove('show');
+        }
+        if (!e.target.closest('.dash-profile-wrap')) {
+            document.getElementById('profile-dropdown')?.classList.remove('show');
+        }
+    });
+
+    // Bookings search
+    function searchBookings() {
+        const filter = document.getElementById('bookings-search').value.toLowerCase();
+        document.querySelectorAll('#bookings-table tbody tr').forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(filter) ? '' : 'none';
+        });
+    }
+
+    // Form handlers
+    function handleSettingsSave(e) {
+        e.preventDefault();
+        showToast('Profile updated successfully!', 'success');
+    }
+
+    function handlePasswordChange(e) {
+        e.preventDefault();
+        const newPw = document.getElementById('new-pw').value;
+        const confirmPw = document.getElementById('confirm-pw').value;
+        if (newPw !== confirmPw) {
+            showToast('Passwords do not match', 'error');
+            return;
+        }
+        showToast('Password updated successfully!', 'success');
+        e.target.reset();
+    }
+
+    function handleSupportForm(e) {
+        e.preventDefault();
+        showToast('Support ticket submitted! We\'ll respond within 24 hours.', 'success');
+        e.target.reset();
+    }
+
+    // Init dark/RTL icons
+    document.addEventListener('DOMContentLoaded', () => {
+        updateDarkToggleIcon();
+        updateRTLToggleText();
+    });
+</script>
+</body>
+</html>

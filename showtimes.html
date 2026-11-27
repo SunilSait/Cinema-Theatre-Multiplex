@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showtimes — CineVerse Cinema Theatre & Multiplex</title>
+    <meta name="description" content="Browse showtimes, pick your screen format, and book tickets for the latest movies at CineVerse.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){try{if(localStorage.getItem('cv-dark')==='true'){document.documentElement.classList.add('dark')}if(localStorage.getItem('cv-rtl')==='true'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+</head>
+<body data-auto-init="true">
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- ===== 1. HERO ===== -->
+    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(26,26,46,0.9), rgba(26,26,46,0.65)), url('https://picsum.photos/seed/show-hero-cv/1600/700');">
+        <div class="container text-center">
+            <span class="hero-badge fade-up"><i class="fa-solid fa-calendar-days"></i> Showtimes</span>
+            <h1 class="page-hero-title fade-up">Find Your <span class="text-primary">Perfect Showtime</span></h1>
+            <p class="page-hero-desc fade-up">Browse by date, format, or genre. Reserve your favourite seats in seconds with our seamless booking experience.</p>
+            <div class="hero-breadcrumb fade-up">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Showtimes</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 2. DATE SELECTOR & FILTER BAR ===== -->
+    <section class="section" style="padding-bottom:0;">
+        <div class="container">
+            <div class="showtime-controls fade-up">
+                <div class="date-tabs" data-tab-group="showtime-dates">
+                    <button class="date-tab active" data-tab="today" onclick="filterShowtimeDate('today')">
+                        <span class="date-tab-day">Today</span>
+                        <span class="date-tab-date" id="date-today"></span>
+                    </button>
+                    <button class="date-tab" data-tab="tomorrow" onclick="filterShowtimeDate('tomorrow')">
+                        <span class="date-tab-day">Tomorrow</span>
+                        <span class="date-tab-date" id="date-tomorrow"></span>
+                    </button>
+                    <button class="date-tab" data-tab="day3" onclick="filterShowtimeDate('day3')">
+                        <span class="date-tab-day" id="day3-name"></span>
+                        <span class="date-tab-date" id="date-day3"></span>
+                    </button>
+                    <button class="date-tab" data-tab="day4" onclick="filterShowtimeDate('day4')">
+                        <span class="date-tab-day" id="day4-name"></span>
+                        <span class="date-tab-date" id="date-day4"></span>
+                    </button>
+                    <button class="date-tab" data-tab="day5" onclick="filterShowtimeDate('day5')">
+                        <span class="date-tab-day" id="day5-name"></span>
+                        <span class="date-tab-date" id="date-day5"></span>
+                    </button>
+                </div>
+                <div class="showtime-filters">
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fa-solid fa-film"></i> Format</label>
+                        <select class="form-select filter-select" onchange="filterShowtimeFormat(this.value)">
+                            <option value="all">All Formats</option>
+                            <option value="imax">IMAX</option>
+                            <option value="dolby">Dolby Atmos</option>
+                            <option value="4dx">4DX</option>
+                            <option value="standard">Standard</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label"><i class="fa-solid fa-masks-theater"></i> Genre</label>
+                        <select class="form-select filter-select" onchange="filterShowtimeGenre(this.value)">
+                            <option value="all">All Genres</option>
+                            <option value="action">Action</option>
+                            <option value="drama">Drama</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="thriller">Thriller</option>
+                            <option value="animation">Animation</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3. MOVIE SCHEDULE CARDS ===== -->
+    <section class="section" style="padding-top: 2rem;">
+        <div class="container">
+            <div class="showtime-movies-list">
+                <!-- Movie 1 -->
+                <div class="showtime-movie-card fade-up" data-genre="action" data-format="imax">
+                    <div class="showtime-movie-poster">
+                        <img src="https://picsum.photos/seed/show-m1-cv/300/450" alt="Midnight Horizon" loading="lazy">
+                        <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.7</span>
+                    </div>
+                    <div class="showtime-movie-info">
+                        <div class="showtime-movie-header">
+                            <h3>Midnight Horizon</h3>
+                            <div class="movie-meta-tags">
+                                <span class="genre-tag">Action</span>
+                                <span class="genre-tag">Thriller</span>
+                                <span class="format-pill imax">IMAX</span>
+                            </div>
+                            <p class="showtime-movie-meta"><i class="fa-solid fa-clock"></i> 2h 24m &nbsp;·&nbsp; <i class="fa-solid fa-language"></i> English &nbsp;·&nbsp; UA</p>
+                        </div>
+                        <div class="time-slots">
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">10:30 AM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">01:15 PM</button>
+                            <button class="time-slot filling" onclick="showToast('Filling fast! Hurry up.','warning')">04:00 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">07:30 PM</button>
+                            <button class="time-slot sold-out" disabled>10:15 PM</button>
+                        </div>
+                        <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                    </div>
+                </div>
+
+                <!-- Movie 2 -->
+                <div class="showtime-movie-card fade-up" data-genre="sci-fi" data-format="dolby">
+                    <div class="showtime-movie-poster">
+                        <img src="https://picsum.photos/seed/show-m2-cv/300/450" alt="Galactic Siege" loading="lazy">
+                        <span class="movie-rating"><i class="fa-solid fa-star"></i> 9.2</span>
+                    </div>
+                    <div class="showtime-movie-info">
+                        <div class="showtime-movie-header">
+                            <h3>Galactic Siege</h3>
+                            <div class="movie-meta-tags">
+                                <span class="genre-tag">Sci-Fi</span>
+                                <span class="genre-tag">War</span>
+                                <span class="format-pill dolby">Dolby Atmos</span>
+                            </div>
+                            <p class="showtime-movie-meta"><i class="fa-solid fa-clock"></i> 2h 48m &nbsp;·&nbsp; <i class="fa-solid fa-language"></i> English &nbsp;·&nbsp; UA</p>
+                        </div>
+                        <div class="time-slots">
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">09:45 AM</button>
+                            <button class="time-slot filling" onclick="showToast('Filling fast! Hurry up.','warning')">12:30 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">03:45 PM</button>
+                            <button class="time-slot filling" onclick="showToast('Filling fast! Hurry up.','warning')">06:50 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">10:00 PM</button>
+                        </div>
+                        <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                    </div>
+                </div>
+
+                <!-- Movie 3 -->
+                <div class="showtime-movie-card fade-up" data-genre="drama" data-format="standard">
+                    <div class="showtime-movie-poster">
+                        <img src="https://picsum.photos/seed/show-m3-cv/300/450" alt="The Last Confession" loading="lazy">
+                        <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.4</span>
+                    </div>
+                    <div class="showtime-movie-info">
+                        <div class="showtime-movie-header">
+                            <h3>The Last Confession</h3>
+                            <div class="movie-meta-tags">
+                                <span class="genre-tag">Drama</span>
+                                <span class="genre-tag">Mystery</span>
+                                <span class="format-pill standard">Standard</span>
+                            </div>
+                            <p class="showtime-movie-meta"><i class="fa-solid fa-clock"></i> 2h 10m &nbsp;·&nbsp; <i class="fa-solid fa-language"></i> English &nbsp;·&nbsp; U</p>
+                        </div>
+                        <div class="time-slots">
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">11:00 AM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">02:00 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">05:15 PM</button>
+                            <button class="time-slot sold-out" disabled>08:30 PM</button>
+                        </div>
+                        <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                    </div>
+                </div>
+
+                <!-- Movie 4 -->
+                <div class="showtime-movie-card fade-up" data-genre="comedy" data-format="standard">
+                    <div class="showtime-movie-poster">
+                        <img src="https://picsum.photos/seed/show-m4-cv/300/450" alt="Love in Rewind" loading="lazy">
+                        <span class="movie-rating"><i class="fa-solid fa-star"></i> 7.6</span>
+                    </div>
+                    <div class="showtime-movie-info">
+                        <div class="showtime-movie-header">
+                            <h3>Love in Rewind</h3>
+                            <div class="movie-meta-tags">
+                                <span class="genre-tag">Comedy</span>
+                                <span class="genre-tag">Romance</span>
+                                <span class="format-pill standard">Standard</span>
+                            </div>
+                            <p class="showtime-movie-meta"><i class="fa-solid fa-clock"></i> 1h 55m &nbsp;·&nbsp; <i class="fa-solid fa-language"></i> Hindi &nbsp;·&nbsp; U</p>
+                        </div>
+                        <div class="time-slots">
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">10:00 AM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">01:00 PM</button>
+                            <button class="time-slot filling" onclick="showToast('Filling fast! Hurry up.','warning')">04:30 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">07:15 PM</button>
+                        </div>
+                        <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                    </div>
+                </div>
+
+                <!-- Movie 5 -->
+                <div class="showtime-movie-card fade-up" data-genre="animation" data-format="4dx">
+                    <div class="showtime-movie-poster">
+                        <img src="https://picsum.photos/seed/show-m5-cv/300/450" alt="Paws of Thunder" loading="lazy">
+                        <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.1</span>
+                    </div>
+                    <div class="showtime-movie-info">
+                        <div class="showtime-movie-header">
+                            <h3>Paws of Thunder</h3>
+                            <div class="movie-meta-tags">
+                                <span class="genre-tag">Animation</span>
+                                <span class="genre-tag">Adventure</span>
+                                <span class="format-pill fourdx">4DX</span>
+                            </div>
+                            <p class="showtime-movie-meta"><i class="fa-solid fa-clock"></i> 1h 42m &nbsp;·&nbsp; <i class="fa-solid fa-language"></i> English &nbsp;·&nbsp; U</p>
+                        </div>
+                        <div class="time-slots">
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">10:15 AM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">12:45 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">03:30 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">06:00 PM</button>
+                        </div>
+                        <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                    </div>
+                </div>
+
+                <!-- Movie 6 -->
+                <div class="showtime-movie-card fade-up" data-genre="thriller" data-format="dolby">
+                    <div class="showtime-movie-poster">
+                        <img src="https://picsum.photos/seed/show-m6-cv/300/450" alt="Echoes of Silence" loading="lazy">
+                        <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.9</span>
+                    </div>
+                    <div class="showtime-movie-info">
+                        <div class="showtime-movie-header">
+                            <h3>Echoes of Silence</h3>
+                            <div class="movie-meta-tags">
+                                <span class="genre-tag">Thriller</span>
+                                <span class="genre-tag">Horror</span>
+                                <span class="format-pill dolby">Dolby Atmos</span>
+                            </div>
+                            <p class="showtime-movie-meta"><i class="fa-solid fa-clock"></i> 2h 05m &nbsp;·&nbsp; <i class="fa-solid fa-language"></i> English &nbsp;·&nbsp; A</p>
+                        </div>
+                        <div class="time-slots">
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">01:30 PM</button>
+                            <button class="time-slot filling" onclick="showToast('Filling fast! Hurry up.','warning')">04:45 PM</button>
+                            <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">08:00 PM</button>
+                            <button class="time-slot sold-out" disabled>10:45 PM</button>
+                        </div>
+                        <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4. OUR SCREENS INFO ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-display"></i> Our Screens</span>
+                <h2 class="section-title">Choose Your Format</h2>
+                <p class="section-desc">Every format delivers a unique sensory experience. Pick the one that matches your mood.</p>
+            </div>
+            <div class="screen-info-grid fade-up">
+                <div class="screen-card">
+                    <img src="https://picsum.photos/seed/show-scr1-cv/500/300" alt="IMAX Screen" loading="lazy">
+                    <div class="screen-card-body">
+                        <h4><i class="fa-solid fa-display"></i> IMAX with Laser</h4>
+                        <p>The largest screen format with crystal-clear 4K resolution, 12-channel sound, and 1.43:1 expanded aspect ratio for total immersion.</p>
+                        <ul class="screen-features">
+                            <li><i class="fa-solid fa-check"></i> 4K Dual Laser Projection</li>
+                            <li><i class="fa-solid fa-check"></i> 12-Channel Sound System</li>
+                            <li><i class="fa-solid fa-check"></i> 300+ Recliner Seats</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="https://picsum.photos/seed/show-scr2-cv/500/300" alt="Dolby Cinema" loading="lazy">
+                    <div class="screen-card-body">
+                        <h4><i class="fa-solid fa-volume-high"></i> Dolby Cinema</h4>
+                        <p>Dolby Vision HDR combined with Dolby Atmos spatial audio for the most vivid colors and three-dimensional soundscape.</p>
+                        <ul class="screen-features">
+                            <li><i class="fa-solid fa-check"></i> Dolby Vision HDR</li>
+                            <li><i class="fa-solid fa-check"></i> 128-Channel Atmos Audio</li>
+                            <li><i class="fa-solid fa-check"></i> Luxury Recliners</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="https://picsum.photos/seed/show-scr3-cv/500/300" alt="4DX Theatre" loading="lazy">
+                    <div class="screen-card-body">
+                        <h4><i class="fa-solid fa-wind"></i> 4DX Experience</h4>
+                        <p>Motion-synchronized seats with environmental effects — wind, rain, fog, lightning, and scent — to bring the movie to life around you.</p>
+                        <ul class="screen-features">
+                            <li><i class="fa-solid fa-check"></i> Motion Seats (21 effects)</li>
+                            <li><i class="fa-solid fa-check"></i> Environmental Effects</li>
+                            <li><i class="fa-solid fa-check"></i> 3D Compatible</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5. PRICING GUIDE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-indian-rupee-sign"></i> Pricing</span>
+                <h2 class="section-title">Ticket Pricing Guide</h2>
+                <p class="section-desc">Transparent pricing with no hidden charges. Early bird and weekday discounts available.</p>
+            </div>
+            <div class="pricing-table-wrap fade-up">
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Standard</th>
+                            <th>Dolby Atmos</th>
+                            <th>IMAX</th>
+                            <th>4DX</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Classic (Weekday)</strong></td>
+                            <td>₹150</td>
+                            <td>₹250</td>
+                            <td>₹350</td>
+                            <td>₹400</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Classic (Weekend)</strong></td>
+                            <td>₹200</td>
+                            <td>₹300</td>
+                            <td>₹450</td>
+                            <td>₹500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium (Weekday)</strong></td>
+                            <td>₹250</td>
+                            <td>₹350</td>
+                            <td>₹500</td>
+                            <td>₹550</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Premium (Weekend)</strong></td>
+                            <td>₹300</td>
+                            <td>₹450</td>
+                            <td>₹600</td>
+                            <td>₹650</td>
+                        </tr>
+                        <tr>
+                            <td><strong>VIP Recliner</strong></td>
+                            <td>₹400</td>
+                            <td>₹550</td>
+                            <td>₹750</td>
+                            <td>₹800</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="pricing-note"><i class="fa-solid fa-circle-info"></i> Prices are inclusive of all taxes. Children under 3 enter free. Student discounts available with valid ID.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6. BOOKING STEPS ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> How It Works</span>
+                <h2 class="section-title">Book in 4 Simple Steps</h2>
+                <p class="section-desc">From choosing a movie to picking your seat — it takes less than 2 minutes.</p>
+            </div>
+            <div class="steps-grid fade-up">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fa-solid fa-film"></i></div>
+                    <h4>Choose a Movie</h4>
+                    <p>Browse our now showing and upcoming releases to find the perfect film for your mood.</p>
+                </div>
+                <div class="step-connector"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h4>Pick Date & Time</h4>
+                    <p>Select your preferred showtime, format, and language from available options.</p>
+                </div>
+                <div class="step-connector"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fa-solid fa-chair"></i></div>
+                    <h4>Select Your Seat</h4>
+                    <p>Choose from our interactive seat map — classic, premium, or VIP recliner zones.</p>
+                </div>
+                <div class="step-connector"><i class="fa-solid fa-arrow-right"></i></div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fa-solid fa-credit-card"></i></div>
+                    <h4>Pay & Enjoy</h4>
+                    <p>Complete payment securely and receive your e-ticket instantly. That's it!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 7. FAQ ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Find quick answers to common queries about booking, screenings, and more.</p>
+            </div>
+            <div class="faq-list fade-up" style="max-width:800px;margin:0 auto;">
+                <div class="faq-item open">
+                    <button class="faq-question">
+                        <span>Can I cancel or reschedule my booking?</span>
+                        <i class="fa-solid fa-minus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, cancellations are allowed up to 2 hours before showtime for a full refund. Rescheduling is free for the same movie within 24 hours, subject to availability.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept all major credit/debit cards, UPI, net banking, and digital wallets (Paytm, PhonePe, Google Pay). Cash is accepted at our box office counters.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Are there discounts for students or seniors?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! Students get 15% off on weekday shows with a valid ID. Senior citizens (60+) enjoy 20% off on all shows. These discounts are available at the box office and online.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I bring outside food into the theatre?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Outside food and beverages are not permitted inside the auditoriums. However, our concession stands offer a wide variety of snacks, beverages, and gourmet options at competitive prices.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is wheelchair access available?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. All our auditoriums are wheelchair accessible with dedicated seating spaces, ramp access, and accessible restrooms. Please contact us in advance for companion seating.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-banner" style="background-image: linear-gradient(rgba(229,9,20,0.9), rgba(229,9,20,0.85)), url('https://picsum.photos/seed/show-cta-cv/1600/400');">
+        <div class="container text-center">
+            <h2 class="cta-title fade-up">Can't Decide? Let Us Help!</h2>
+            <p class="cta-desc fade-up">Contact our team for group bookings, birthday celebrations, or corporate events at CineVerse.</p>
+            <div class="cta-actions fade-up">
+                <a href="contact.html" class="btn btn-light btn-lg"><i class="fa-solid fa-phone"></i> Contact Us</a>
+                <a href="coming-soon-movies.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-clapperboard"></i> Coming Soon</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+    // Populate date tabs dynamically
+    document.addEventListener('DOMContentLoaded', () => {
+        const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+        for (let i = 0; i < 5; i++) {
+            const d = new Date();
+            d.setDate(d.getDate() + i);
+            const dateStr = `${d.getDate()} ${months[d.getMonth()]}`;
+            if (i === 0) document.getElementById('date-today').textContent = dateStr;
+            else if (i === 1) document.getElementById('date-tomorrow').textContent = dateStr;
+            else {
+                document.getElementById(`day${i+1}-name`).textContent = days[d.getDay()];
+                document.getElementById(`date-day${i+1}`).textContent = dateStr;
+            }
+        }
+    });
+
+    function filterShowtimeDate(tab) {
+        document.querySelectorAll('.date-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+        showToast('Showing results for selected date', 'info');
+    }
+
+    function filterShowtimeFormat(val) {
+        const cards = document.querySelectorAll('.showtime-movie-card');
+        cards.forEach(card => {
+            if (val === 'all' || card.dataset.format === val) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function filterShowtimeGenre(val) {
+        const cards = document.querySelectorAll('.showtime-movie-card');
+        cards.forEach(card => {
+            if (val === 'all' || card.dataset.genre === val) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

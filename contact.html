@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — CineVerse Cinema Theatre & Multiplex</title>
+    <meta name="description" content="Get in touch with CineVerse for inquiries, group bookings, feedback, or corporate events.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){try{if(localStorage.getItem('cv-dark')==='true'){document.documentElement.classList.add('dark')}if(localStorage.getItem('cv-rtl')==='true'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+</head>
+<body data-auto-init="true">
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- ===== 1. HERO ===== -->
+    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(26,26,46,0.88), rgba(26,26,46,0.6)), url('https://picsum.photos/seed/contact-hero-cv/1600/700');">
+        <div class="container text-center">
+            <span class="hero-badge fade-up"><i class="fa-solid fa-headset"></i> Contact Us</span>
+            <h1 class="page-hero-title fade-up">We'd Love to <span class="text-primary">Hear From You</span></h1>
+            <p class="page-hero-desc fade-up">Have a question, feedback, or want to plan a corporate event? Reach out and our team will respond within 24 hours.</p>
+            <div class="hero-breadcrumb fade-up">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Contact</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 2. QUICK CONTACT CARDS ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-cards-grid fade-up">
+                <div class="contact-info-card">
+                    <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h4>Visit Us</h4>
+                    <p>CineVerse Multiplex, Level 3<br>Phoenix Mall, MG Road<br>Bengaluru, Karnataka 560001</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <h4>Call Us</h4>
+                    <p><a href="tel:+918001234567">+91 800 123 4567</a><br><a href="tel:+918009876543">+91 800 987 6543</a><br>Mon–Sun: 9 AM – 11 PM</p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <h4>Email Us</h4>
+                    <p><a href="mailto:info@cineverse.com">info@cineverse.com</a><br><a href="mailto:bookings@cineverse.com">bookings@cineverse.com</a><br><a href="mailto:events@cineverse.com">events@cineverse.com</a></p>
+                </div>
+                <div class="contact-info-card">
+                    <div class="contact-info-icon"><i class="fa-solid fa-clock"></i></div>
+                    <h4>Operating Hours</h4>
+                    <p>Box Office: 9:00 AM – 11:30 PM<br>First Show: 9:30 AM<br>Last Show: 10:30 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3. CONTACT FORM + INFO SPLIT ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="contact-split fade-up">
+                <div class="contact-form-wrap">
+                    <span class="section-badge"><i class="fa-solid fa-paper-plane"></i> Send a Message</span>
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+                    <form class="contact-form" onsubmit="handleContactForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="contact-name">Full Name</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-user input-icon"></i>
+                                    <input type="text" id="contact-name" class="form-input" placeholder="Your full name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contact-email">Email Address</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-envelope input-icon"></i>
+                                    <input type="email" id="contact-email" class="form-input" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="contact-phone">Phone Number</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-phone input-icon"></i>
+                                    <input type="tel" id="contact-phone" class="form-input" placeholder="+91 XXXXX XXXXX">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contact-subject">Subject</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-tag input-icon"></i>
+                                    <select id="contact-subject" class="form-input form-select">
+                                        <option value="">Select a topic</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="booking">Booking Issue</option>
+                                        <option value="group">Group Booking</option>
+                                        <option value="corporate">Corporate Events</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-message">Message</label>
+                            <textarea id="contact-message" class="form-input form-textarea" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-side-info">
+                    <img src="https://picsum.photos/seed/contact-side-cv/600/400" alt="CineVerse Theatre" loading="lazy" class="contact-side-img">
+                    <div class="contact-side-box">
+                        <h4><i class="fa-solid fa-ticket"></i> Group Bookings</h4>
+                        <p>Planning a movie outing for 20+ people? Get special group rates and reserved seating. Contact our events team for a custom quote.</p>
+                        <a href="mailto:events@cineverse.com" class="btn btn-outline btn-sm"><i class="fa-solid fa-envelope"></i> Email Events Team</a>
+                    </div>
+                    <div class="contact-side-box">
+                        <h4><i class="fa-solid fa-building"></i> Corporate Partnerships</h4>
+                        <p>Host team outings, product launches, or private screenings at CineVerse. We provide tailored packages for businesses of all sizes.</p>
+                        <a href="mailto:corporate@cineverse.com" class="btn btn-outline btn-sm"><i class="fa-solid fa-handshake"></i> Partner With Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4. MAP ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-map-location-dot"></i> Find Us</span>
+                <h2 class="section-title">Our Location</h2>
+                <p class="section-desc">Conveniently located at Phoenix Mall with ample parking and metro connectivity.</p>
+            </div>
+            <div class="map-container fade-up">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5979847397356!2d77.60788431482152!3d12.934499790877953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae15c4e1e34e59%3A0x68cd4ee82b2a0f20!2sPhoenix%20Marketcity%20Bengaluru!5e0!3m2!1sen!2sin!4v1700000000000" width="100%" height="450" style="border:0;border-radius:16px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="CineVerse Location"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5. FAQ ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-circle-question"></i> FAQ</span>
+                <h2 class="section-title">Common Questions</h2>
+                <p class="section-desc">Quick answers to help you before reaching out.</p>
+            </div>
+            <div class="faq-list fade-up" style="max-width:800px;margin:0 auto;">
+                <div class="faq-item open">
+                    <button class="faq-question">
+                        <span>How do I report a problem with my booking?</span>
+                        <i class="fa-solid fa-minus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Email us at <a href="mailto:bookings@cineverse.com">bookings@cineverse.com</a> with your booking ID and issue details. Our support team typically responds within 2 hours during operating hours.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you offer private screening rentals?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! You can rent any of our screens for private events, birthday parties, or corporate screenings. Minimum booking is 50 seats. Contact our events team for pricing and availability.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is parking available?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we have 500+ parking spots at Phoenix Mall. First 2 hours free with any CineVerse ticket. Additional parking at ₹30/hour. Valet parking available for Premium members.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How can I apply for a job at CineVerse?</span>
+                        <i class="fa-solid fa-plus faq-icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Visit our Careers page (coming soon) or email your resume to <a href="mailto:careers@cineverse.com">careers@cineverse.com</a>. We're always looking for cinema enthusiasts to join our team!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6. SOCIAL CONNECT ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-share-nodes"></i> Social</span>
+                <h2 class="section-title">Connect With Us Online</h2>
+                <p class="section-desc">Follow us on social media for the latest updates, behind-the-scenes content, and exclusive promotions.</p>
+            </div>
+            <div class="social-connect-grid fade-up">
+                <a href="#" class="social-connect-card" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <strong>Facebook</strong>
+                    <span>125K followers</span>
+                </a>
+                <a href="#" class="social-connect-card" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                    <strong>Instagram</strong>
+                    <span>200K followers</span>
+                </a>
+                <a href="#" class="social-connect-card" aria-label="Twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                    <strong>X (Twitter)</strong>
+                    <span>85K followers</span>
+                </a>
+                <a href="#" class="social-connect-card" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                    <strong>YouTube</strong>
+                    <span>50K subscribers</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 7. FEEDBACK FORM WITH STAR RATING ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-comment-dots"></i> Feedback</span>
+                <h2 class="section-title">Rate Your Experience</h2>
+                <p class="section-desc">Your feedback helps us improve. Rate your latest visit and share your thoughts.</p>
+            </div>
+            <div class="feedback-form-wrap fade-up" style="max-width:650px;margin:0 auto;">
+                <form class="contact-form" onsubmit="handleFeedback(event)">
+                    <div class="form-group text-center">
+                        <label class="form-label">How was your experience?</label>
+                        <div class="star-rating" id="star-rating">
+                            <i class="fa-regular fa-star star" data-value="1" onclick="setRating(1)"></i>
+                            <i class="fa-regular fa-star star" data-value="2" onclick="setRating(2)"></i>
+                            <i class="fa-regular fa-star star" data-value="3" onclick="setRating(3)"></i>
+                            <i class="fa-regular fa-star star" data-value="4" onclick="setRating(4)"></i>
+                            <i class="fa-regular fa-star star" data-value="5" onclick="setRating(5)"></i>
+                        </div>
+                        <input type="hidden" id="rating-value" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="feedback-name">Your Name</label>
+                        <input type="text" id="feedback-name" class="form-input" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="feedback-email">Email</label>
+                        <input type="email" id="feedback-email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="feedback-text">Your Feedback</label>
+                        <textarea id="feedback-text" class="form-input form-textarea" rows="4" placeholder="Tell us what you loved or what we can improve..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+    let currentRating = 0;
+
+    function setRating(value) {
+        currentRating = value;
+        document.getElementById('rating-value').value = value;
+        const stars = document.querySelectorAll('#star-rating .star');
+        stars.forEach(star => {
+            const v = parseInt(star.getAttribute('data-value'));
+            star.className = v <= value ? 'fa-solid fa-star star active' : 'fa-regular fa-star star';
+        });
+    }
+
+    function handleContactForm(e) {
+        e.preventDefault();
+        if (validateForm(e.target)) {
+            showToast('Message sent successfully! We\'ll respond within 24 hours.', 'success');
+            e.target.reset();
+        }
+    }
+
+    function handleFeedback(e) {
+        e.preventDefault();
+        if (currentRating === 0) {
+            showToast('Please select a rating', 'warning');
+            return;
+        }
+        showToast('Thank you for your feedback! ⭐', 'success');
+        e.target.reset();
+        setRating(0);
+    }
+</script>
+</body>
+</html>

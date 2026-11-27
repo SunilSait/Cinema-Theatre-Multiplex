@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon — CineVerse</title>
+    <meta name="description" content="Something exciting is coming to CineVerse. Stay tuned for updates.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){try{if(localStorage.getItem('cv-dark')==='true'){document.documentElement.classList.add('dark')}if(localStorage.getItem('cv-rtl')==='true'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+</head>
+<body data-auto-init="true" data-fullscreen="true" data-skip-navbar="true" data-skip-footer="true">
+
+    <div class="coming-soon-page">
+        <!-- Top Bar -->
+        <div class="auth-topbar auth-topbar-split">
+            <a href="index.html" class="auth-logo auth-topbar-logo">
+                <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs><linearGradient id="logoBgCS" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E50914"/><stop offset="100%" stop-color="#B20710"/></linearGradient></defs>
+                    <rect width="100" height="100" rx="18" fill="url(#logoBgCS)"/>
+                    <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3.5"/>
+                    <circle cx="50" cy="50" r="8" fill="white"/>
+                    <circle cx="50" cy="26" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                    <circle cx="50" cy="74" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                    <circle cx="26" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                    <circle cx="74" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                </svg>
+                <span class="auth-brand-name cs-brand-name">CineVerse</span>
+            </a>
+            <div class="auth-topbar-actions">
+                <button class="nav-toggle-btn cs-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon dark-toggle-icon"></i>
+                </button>
+                <button class="nav-toggle-btn rtl-btn cs-toggle-btn" onclick="toggleRTL()" title="Toggle RTL" aria-label="Toggle RTL">
+                    <i class="fa-solid fa-right-left rtl-toggle-icon" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="coming-soon-content">
+            <span class="section-badge"><i class="fa-solid fa-clapperboard"></i> Stay Tuned</span>
+            <h1 class="coming-soon-title">Something <span class="text-primary">Epic</span> Is Coming</h1>
+            <p class="coming-soon-desc">We're working behind the scenes to bring you an amazing new experience. Subscribe below to be the first to know when we launch.</p>
+
+            <!-- Countdown -->
+            <div class="countdown-row" id="cs-countdown"></div>
+
+            <!-- Email Signup -->
+            <form class="coming-soon-form" onsubmit="handleCSNotify(event)">
+                <div class="newsletter-input-wrap" style="max-width:480px;margin:0 auto;">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email for updates" required aria-label="Email for updates">
+                    <button type="submit" class="btn btn-primary newsletter-btn">
+                        <i class="fa-solid fa-bell"></i> Notify Me
+                    </button>
+                </div>
+            </form>
+
+            <!-- Social Links -->
+            <div class="coming-soon-socials">
+                <p>Follow us for updates</p>
+                <div class="footer-socials" style="justify-content:center;">
+                    <a href="#" class="footer-social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="footer-social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="components.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Set countdown to 90 days from now
+        const futureDate = new Date();
+        futureDate.setDate(futureDate.getDate() + 90);
+        initCountdown(futureDate.toISOString(), 'cs-countdown');
+        updateDarkToggleIcon();
+        updateRTLToggleText();
+    });
+
+    function handleCSNotify(e) {
+        e.preventDefault();
+        showToast('You\'ll be notified when we launch!', 'success');
+        e.target.reset();
+    }
+</script>
+</body>
+</html>

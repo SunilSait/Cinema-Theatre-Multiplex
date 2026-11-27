@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon Movies — CineVerse Cinema Theatre & Multiplex</title>
+    <meta name="description" content="Preview upcoming releases, watch trailers, and set reminders for the most anticipated movies coming to CineVerse.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>(function(){try{if(localStorage.getItem('cv-dark')==='true'){document.documentElement.classList.add('dark')}if(localStorage.getItem('cv-rtl')==='true'){document.documentElement.setAttribute('dir','rtl')}}catch(e){}})();</script>
+</head>
+<body data-auto-init="true">
+<div id="navbar-placeholder"></div>
+
+<main>
+    <!-- ===== 1. HERO ===== -->
+    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(26,26,46,0.9), rgba(26,26,46,0.6)), url('https://picsum.photos/seed/cs-hero-cv/1600/700');">
+        <div class="container text-center">
+            <span class="hero-badge fade-up"><i class="fa-solid fa-clapperboard"></i> Coming Soon</span>
+            <h1 class="page-hero-title fade-up">Movies <span class="text-primary">Worth Waiting For</span></h1>
+            <p class="page-hero-desc fade-up">Get a sneak peek at the most anticipated upcoming releases. Set reminders so you never miss a premiere.</p>
+            <div class="hero-breadcrumb fade-up">
+                <a href="index.html">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span>Coming Soon</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 2. FEATURED UPCOMING MOVIE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="featured-upcoming fade-up">
+                <div class="featured-upcoming-poster">
+                    <img src="https://picsum.photos/seed/cs-feat-cv/600/800" alt="Eclipse Protocol" loading="lazy">
+                    <div class="featured-play-btn" onclick="showToast('Trailer coming soon!','info')">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+                <div class="featured-upcoming-info">
+                    <span class="section-badge"><i class="fa-solid fa-fire"></i> Most Anticipated</span>
+                    <h2 class="section-title">Eclipse Protocol</h2>
+                    <div class="movie-meta-tags" style="margin-bottom:1rem;">
+                        <span class="genre-tag">Sci-Fi</span>
+                        <span class="genre-tag">Thriller</span>
+                        <span class="format-pill imax">IMAX 3D</span>
+                    </div>
+                    <p>When a rogue AI threatens to plunge the world into eternal night, a team of scientists and soldiers must race against time to decode an ancient signal from the stars. Directed by award-winning filmmaker Rohit Nair, this epic combines heart-pounding action with mind-bending science.</p>
+                    <div class="featured-meta-row">
+                        <div class="featured-meta-item"><i class="fa-solid fa-calendar"></i> <strong>Release:</strong> Jan 15, 2027</div>
+                        <div class="featured-meta-item"><i class="fa-solid fa-clock"></i> <strong>Runtime:</strong> 2h 35m</div>
+                        <div class="featured-meta-item"><i class="fa-solid fa-language"></i> <strong>Language:</strong> English, Hindi</div>
+                        <div class="featured-meta-item"><i class="fa-solid fa-user-tie"></i> <strong>Director:</strong> Rohit Nair</div>
+                    </div>
+                    <div class="countdown-row" id="featured-countdown"></div>
+                    <div class="featured-actions">
+                        <button class="btn btn-primary btn-lg" onclick="showToast('Reminder set! We\'ll notify you on release day.','success')"><i class="fa-solid fa-bell"></i> Set Reminder</button>
+                        <button class="btn btn-outline btn-lg" onclick="showToast('Trailer coming soon!','info')"><i class="fa-solid fa-play"></i> Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 3. UPCOMING MOVIES GRID ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-film"></i> Upcoming</span>
+                <h2 class="section-title">What's Coming Next</h2>
+                <p class="section-desc">Mark your calendars for these upcoming blockbusters and indie favorites.</p>
+            </div>
+            <div class="upcoming-grid fade-up">
+                <div class="upcoming-card">
+                    <div class="upcoming-poster">
+                        <img src="https://picsum.photos/seed/cs-up1-cv/400/560" alt="Crimson Shore" loading="lazy">
+                        <div class="upcoming-date-badge">Feb 7</div>
+                    </div>
+                    <div class="upcoming-body">
+                        <h4>Crimson Shore</h4>
+                        <div class="movie-meta-tags"><span class="genre-tag">Action</span><span class="genre-tag">Adventure</span></div>
+                        <p class="upcoming-release">February 7, 2027</p>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Reminder set for Crimson Shore!','success')"><i class="fa-solid fa-bell"></i> Remind Me</button>
+                    </div>
+                </div>
+                <div class="upcoming-card">
+                    <div class="upcoming-poster">
+                        <img src="https://picsum.photos/seed/cs-up2-cv/400/560" alt="Whispers in the Rain" loading="lazy">
+                        <div class="upcoming-date-badge">Feb 14</div>
+                    </div>
+                    <div class="upcoming-body">
+                        <h4>Whispers in the Rain</h4>
+                        <div class="movie-meta-tags"><span class="genre-tag">Romance</span><span class="genre-tag">Drama</span></div>
+                        <p class="upcoming-release">February 14, 2027</p>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Reminder set for Whispers in the Rain!','success')"><i class="fa-solid fa-bell"></i> Remind Me</button>
+                    </div>
+                </div>
+                <div class="upcoming-card">
+                    <div class="upcoming-poster">
+                        <img src="https://picsum.photos/seed/cs-up3-cv/400/560" alt="Neon Ronin" loading="lazy">
+                        <div class="upcoming-date-badge">Mar 1</div>
+                    </div>
+                    <div class="upcoming-body">
+                        <h4>Neon Ronin</h4>
+                        <div class="movie-meta-tags"><span class="genre-tag">Sci-Fi</span><span class="genre-tag">Action</span></div>
+                        <p class="upcoming-release">March 1, 2027</p>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Reminder set for Neon Ronin!','success')"><i class="fa-solid fa-bell"></i> Remind Me</button>
+                    </div>
+                </div>
+                <div class="upcoming-card">
+                    <div class="upcoming-poster">
+                        <img src="https://picsum.photos/seed/cs-up4-cv/400/560" alt="The Oracle's Vow" loading="lazy">
+                        <div class="upcoming-date-badge">Mar 14</div>
+                    </div>
+                    <div class="upcoming-body">
+                        <h4>The Oracle's Vow</h4>
+                        <div class="movie-meta-tags"><span class="genre-tag">Fantasy</span><span class="genre-tag">Mystery</span></div>
+                        <p class="upcoming-release">March 14, 2027</p>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Reminder set for The Oracle\'s Vow!','success')"><i class="fa-solid fa-bell"></i> Remind Me</button>
+                    </div>
+                </div>
+                <div class="upcoming-card">
+                    <div class="upcoming-poster">
+                        <img src="https://picsum.photos/seed/cs-up5-cv/400/560" alt="Tiger's Eye" loading="lazy">
+                        <div class="upcoming-date-badge">Apr 4</div>
+                    </div>
+                    <div class="upcoming-body">
+                        <h4>Tiger's Eye</h4>
+                        <div class="movie-meta-tags"><span class="genre-tag">Thriller</span><span class="genre-tag">Crime</span></div>
+                        <p class="upcoming-release">April 4, 2027</p>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Reminder set for Tiger\'s Eye!','success')"><i class="fa-solid fa-bell"></i> Remind Me</button>
+                    </div>
+                </div>
+                <div class="upcoming-card">
+                    <div class="upcoming-poster">
+                        <img src="https://picsum.photos/seed/cs-up6-cv/400/560" alt="Planet Zoo" loading="lazy">
+                        <div class="upcoming-date-badge">Apr 18</div>
+                    </div>
+                    <div class="upcoming-body">
+                        <h4>Planet Zoo</h4>
+                        <div class="movie-meta-tags"><span class="genre-tag">Animation</span><span class="genre-tag">Family</span></div>
+                        <p class="upcoming-release">April 18, 2027</p>
+                        <button class="btn btn-primary btn-sm btn-block" onclick="showToast('Reminder set for Planet Zoo!','success')"><i class="fa-solid fa-bell"></i> Remind Me</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4. RELEASE CALENDAR TIMELINE ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-timeline"></i> Release Calendar</span>
+                <h2 class="section-title">Upcoming Release Timeline</h2>
+                <p class="section-desc">Plan your movie calendar ahead with our release schedule for the next few months.</p>
+            </div>
+            <div class="release-timeline fade-up">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">January 2027</span>
+                        <h4>Eclipse Protocol</h4>
+                        <p>Sci-Fi epic in IMAX 3D — the most anticipated release of the season</p>
+                        <div class="movie-meta-tags"><span class="genre-tag">Sci-Fi</span><span class="format-pill imax">IMAX</span></div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">February 2027</span>
+                        <h4>Crimson Shore & Whispers in the Rain</h4>
+                        <p>Action-adventure and romantic drama double feature month</p>
+                        <div class="movie-meta-tags"><span class="genre-tag">Action</span><span class="genre-tag">Romance</span></div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">March 2027</span>
+                        <h4>Neon Ronin & The Oracle's Vow</h4>
+                        <p>Cyberpunk samurai action meets mystical fantasy — a month of genre-bending cinema</p>
+                        <div class="movie-meta-tags"><span class="genre-tag">Sci-Fi</span><span class="genre-tag">Fantasy</span></div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">April 2027</span>
+                        <h4>Tiger's Eye & Planet Zoo</h4>
+                        <p>Gripping crime thriller and heartwarming family animation for all ages</p>
+                        <div class="movie-meta-tags"><span class="genre-tag">Thriller</span><span class="genre-tag">Animation</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5. MOST ANTICIPATED POLL ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-fire-flame-curved"></i> Community</span>
+                <h2 class="section-title">Most Anticipated — Vote Now!</h2>
+                <p class="section-desc">Cast your vote for the movie you're most excited about. See real-time community picks.</p>
+            </div>
+            <div class="poll-grid fade-up">
+                <div class="poll-card" onclick="castVote(this, 'Eclipse Protocol')">
+                    <img src="https://picsum.photos/seed/cs-poll1-cv/300/200" alt="Eclipse Protocol" loading="lazy">
+                    <div class="poll-card-info">
+                        <h4>Eclipse Protocol</h4>
+                        <div class="poll-bar"><div class="poll-fill" style="width:72%;">72%</div></div>
+                        <span class="poll-votes">14,320 votes</span>
+                    </div>
+                </div>
+                <div class="poll-card" onclick="castVote(this, 'Neon Ronin')">
+                    <img src="https://picsum.photos/seed/cs-poll2-cv/300/200" alt="Neon Ronin" loading="lazy">
+                    <div class="poll-card-info">
+                        <h4>Neon Ronin</h4>
+                        <div class="poll-bar"><div class="poll-fill" style="width:58%;">58%</div></div>
+                        <span class="poll-votes">11,640 votes</span>
+                    </div>
+                </div>
+                <div class="poll-card" onclick="castVote(this, 'Crimson Shore')">
+                    <img src="https://picsum.photos/seed/cs-poll3-cv/300/200" alt="Crimson Shore" loading="lazy">
+                    <div class="poll-card-info">
+                        <h4>Crimson Shore</h4>
+                        <div class="poll-bar"><div class="poll-fill" style="width:45%;">45%</div></div>
+                        <span class="poll-votes">9,080 votes</span>
+                    </div>
+                </div>
+                <div class="poll-card" onclick="castVote(this, 'Tiger\'s Eye')">
+                    <img src="https://picsum.photos/seed/cs-poll4-cv/300/200" alt="Tiger's Eye" loading="lazy">
+                    <div class="poll-card-info">
+                        <h4>Tiger's Eye</h4>
+                        <div class="poll-bar"><div class="poll-fill" style="width:38%;">38%</div></div>
+                        <span class="poll-votes">7,620 votes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 6. TRAILERS ===== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header text-center fade-up">
+                <span class="section-badge"><i class="fa-solid fa-play-circle"></i> Trailers</span>
+                <h2 class="section-title">Watch the Latest Trailers</h2>
+                <p class="section-desc">Get a taste of the action before you book. Watch official trailers for all upcoming releases.</p>
+            </div>
+            <div class="trailers-grid fade-up">
+                <div class="trailer-card" onclick="showToast('Trailer playback coming soon!','info')">
+                    <div class="trailer-thumbnail">
+                        <img src="https://picsum.photos/seed/cs-trail1-cv/600/340" alt="Eclipse Protocol Trailer" loading="lazy">
+                        <div class="trailer-play-overlay">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <span class="trailer-duration">2:34</span>
+                    </div>
+                    <div class="trailer-info">
+                        <h4>Eclipse Protocol — Official Trailer</h4>
+                        <p>Experience the first look at the most anticipated sci-fi epic of 2027</p>
+                    </div>
+                </div>
+                <div class="trailer-card" onclick="showToast('Trailer playback coming soon!','info')">
+                    <div class="trailer-thumbnail">
+                        <img src="https://picsum.photos/seed/cs-trail2-cv/600/340" alt="Neon Ronin Trailer" loading="lazy">
+                        <div class="trailer-play-overlay">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <span class="trailer-duration">1:58</span>
+                    </div>
+                    <div class="trailer-info">
+                        <h4>Neon Ronin — Teaser Trailer</h4>
+                        <p>A cyberpunk samurai's quest through neon-lit streets of a dystopian future</p>
+                    </div>
+                </div>
+                <div class="trailer-card" onclick="showToast('Trailer playback coming soon!','info')">
+                    <div class="trailer-thumbnail">
+                        <img src="https://picsum.photos/seed/cs-trail3-cv/600/340" alt="Crimson Shore Trailer" loading="lazy">
+                        <div class="trailer-play-overlay">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <span class="trailer-duration">2:12</span>
+                    </div>
+                    <div class="trailer-info">
+                        <h4>Crimson Shore — Official Trailer</h4>
+                        <p>Treasure hunters face deadly traps on a volcanic island hiding an ancient secret</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 7. NEWSLETTER SIGNUP ===== -->
+    <section class="cta-banner" style="background-image: linear-gradient(rgba(26,26,46,0.95), rgba(26,26,46,0.9)), url('https://picsum.photos/seed/cs-news-cv/1600/400');">
+        <div class="container text-center">
+            <h2 class="cta-title fade-up">Never Miss a Premiere</h2>
+            <p class="cta-desc fade-up">Subscribe to our newsletter and be the first to know about new releases, exclusive early-access screenings, and special offers.</p>
+            <form class="coming-soon-form fade-up" onsubmit="handleCSNewsletter(event)" style="display:flex;justify-content:center;">
+                <div class="newsletter-input-wrap" style="max-width:500px;width:100%;">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email for newsletter">
+                    <button type="submit" class="btn btn-primary newsletter-btn"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Featured movie countdown — Jan 15, 2027
+        initCountdown('2027-01-15T00:00:00', 'featured-countdown');
+    });
+
+    function castVote(el, name) {
+        showToast(`Your vote for "${name}" has been recorded!`, 'success');
+    }
+
+    function handleCSNewsletter(e) {
+        e.preventDefault();
+        showToast('Subscribed! You\'ll get premiere alerts first.', 'success');
+        e.target.reset();
+    }
+</script>
+</body>
+</html>
