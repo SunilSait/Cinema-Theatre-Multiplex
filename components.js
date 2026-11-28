@@ -189,19 +189,23 @@ function renderNavbar() {
 
         <!-- Right Actions -->
         <div class="navbar-actions">
-          <!-- Dark Mode Toggle -->
-          <button class="nav-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
-            <i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} dark-toggle-icon"></i>
-          </button>
+          <div class="nav-toggles-group">
+            <!-- Dark Mode Toggle -->
+            <button class="nav-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+              <i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} dark-toggle-icon"></i>
+            </button>
 
-          <!-- RTL Toggle -->
-          <button class="nav-toggle-btn rtl-btn" onclick="toggleRTL()" title="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}" aria-label="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}">
-            <span class="rtl-toggle-text">${isRTL ? 'LTR' : 'RTL'}</span>
-          </button>
+            <!-- RTL Toggle -->
+            <button class="nav-toggle-btn rtl-btn" onclick="toggleRTL()" title="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}" aria-label="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}">
+              <span class="rtl-toggle-text">${isRTL ? 'LTR' : 'RTL'}</span>
+            </button>
+          </div>
 
           <!-- CTA Buttons -->
-          <a href="dashboard.html" class="btn btn-primary btn-sm nav-cta-btn">Dashboard</a>
-          <a href="signup.html" class="btn btn-secondary btn-sm nav-cta-btn">Sign Up</a>
+          <div class="nav-cta-group">
+            <a href="dashboard.html" class="btn btn-primary btn-sm nav-cta-btn">Dashboard</a>
+            <a href="signup.html" class="btn btn-secondary btn-sm nav-cta-btn">Sign Up</a>
+          </div>
 
           <!-- Mobile Hamburger -->
           <button class="hamburger-btn" id="hamburger-btn" onclick="toggleMobileMenu(event)" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -379,7 +383,7 @@ function renderFooter() {
                   </button>
                 </div>
               </form>
-              <p class="newsletter-hint"><i class="fa-solid fa-lock"></i> We respect your privacy. Unsubscribe anytime.</p>
+              <p class="newsletter-hint">We respect your privacy. Unsubscribe anytime.</p>
             </div>
           </div>
         </div>
@@ -482,7 +486,7 @@ function initScrollAnimations() {
     '.movies-scroll-row', '.features-grid', '.formats-grid', '.upcoming-grid',
     '.testimonials-grid', '.offers-grid', '.stats-grid', '.grid-3',
     '.hero-glass-cards', '.showcase-small-grid', '.journey-timeline',
-    '.panoramic-badges', '.pricing-grid', '.dp-side', '.food-grid',
+    '.pricing-grid', '.dp-side', '.program-ledger', '.food-grid',
     '.social-grid', '.mv-grid', '.team-grid', '.bento-grid', '.awards-grid',
     '.showtime-movies-list', '.screen-info-grid', '.steps-grid', '.poll-grid',
     '.trailers-grid', '.release-timeline', '.contact-cards-grid',
@@ -1132,6 +1136,603 @@ function togglePremiereReminder(btn, title) {
 }
 
 /* ==========================================================
+   HOME 2 — SIGNATURE SCREENING SUITES & EVENING PROGRAMME
+   ========================================================== */
+function initSignatureSuites() {
+  const section = document.getElementById('signature-suites');
+  const stage = document.getElementById('suites-visual-stage');
+  const stageImg = document.getElementById('suite-stage-img');
+  if (!section || !stage || !stageImg) return;
+
+  const tabs = Array.from(section.querySelectorAll('.suite-tab'));
+  const tagEl = document.getElementById('suite-stage-tag');
+  const descEl = document.getElementById('suite-active-desc');
+  const s1L = document.getElementById('suite-spec1-label');
+  const s1V = document.getElementById('suite-spec1-val');
+  const s2L = document.getElementById('suite-spec2-label');
+  const s2V = document.getElementById('suite-spec2-val');
+  const s3L = document.getElementById('suite-spec3-label');
+  const s3V = document.getElementById('suite-spec3-val');
+
+  function activateTab(tab, animate = true) {
+    tabs.forEach(btn => {
+      const active = btn === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (animate) {
+      stage.classList.remove('is-switching');
+      void stage.offsetWidth;
+      stage.classList.add('is-switching');
+    }
+
+    stageImg.src = tab.getAttribute('data-img') || '';
+    stageImg.alt = tab.getAttribute('data-alt') || '';
+    if (tagEl) tagEl.textContent = tab.getAttribute('data-tag') || '';
+    if (descEl) descEl.textContent = tab.getAttribute('data-desc') || '';
+    if (s1L) s1L.textContent = tab.getAttribute('data-spec1-label') || '';
+    if (s1V) s1V.textContent = tab.getAttribute('data-spec1-val') || '';
+    if (s2L) s2L.textContent = tab.getAttribute('data-spec2-label') || '';
+    if (s2V) s2V.textContent = tab.getAttribute('data-spec2-val') || '';
+    if (s3L) s3L.textContent = tab.getAttribute('data-spec3-label') || '';
+    if (s3V) s3V.textContent = tab.getAttribute('data-spec3-val') || '';
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab, true));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = tabs[(idx + 1) % tabs.length];
+        next.focus();
+        activateTab(next, true);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+        prev.focus();
+        activateTab(prev, true);
+      }
+    });
+  });
+}
+
+function initEveningProgram() {
+  const section = document.getElementById('evening-program');
+  const ledger = document.getElementById('program-ledger');
+  if (!section || !ledger) return;
+
+  const filters = Array.from(section.querySelectorAll('.program-filter-btn'));
+  const rows = Array.from(ledger.querySelectorAll('.program-row'));
+  const timeBtns = Array.from(ledger.querySelectorAll('.program-time-btn'));
+  const countEl = document.getElementById('program-count');
+  const selectionTextEl = document.getElementById('program-selection-text');
+
+  filters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-program-filter') || 'all';
+      filters.forEach(f => {
+        const active = f === btn;
+        f.classList.toggle('is-active', active);
+        f.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      let visible = 0;
+      rows.forEach(row => {
+        const match = target === 'all' || row.getAttribute('data-format') === target;
+        row.classList.toggle('is-hidden', !match);
+        if (match) visible += 1;
+      });
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} of ${rows.length} tonight`;
+      }
+    });
+  });
+
+  timeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      timeBtns.forEach(b => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      const movie = btn.getAttribute('data-movie') || '';
+      const time = btn.getAttribute('data-time') || '';
+      const hall = btn.getAttribute('data-hall') || '';
+      if (selectionTextEl) {
+        selectionTextEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Selected: <strong>${movie}</strong> &middot; ${time} in ${hall}`;
+      }
+      if (typeof showToast === 'function') {
+        showToast(`${movie} (${time}) highlighted — click Book Seats to reserve.`, 'info');
+      }
+    });
+  });
+}
+
+function initShowtimeConcierge() {
+  const section = document.getElementById('showtime-concierge');
+  if (!section) return;
+
+  const buttons = Array.from(section.querySelectorAll('.concierge-occasion-btn'));
+  const badgeEl = document.getElementById('concierge-photo-badge');
+  const noteEl = document.getElementById('concierge-rec-note');
+
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (badgeEl) badgeEl.textContent = btn.getAttribute('data-badge') || '';
+      if (noteEl) noteEl.textContent = btn.getAttribute('data-note') || '';
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const next = buttons[(idx + 1) % buttons.length];
+        next.focus();
+        next.click();
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const prev = buttons[(idx - 1 + buttons.length) % buttons.length];
+        prev.focus();
+        prev.click();
+      }
+    });
+  });
+}
+
+/* ==========================================================
+   INTERACTIVE HERO CINEMA STAGE (Home 1 Split Hero)
+   ========================================================== */
+function initHeroCinemaStage() {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroes = document.querySelectorAll('.hero-premium-split');
+
+  heroes.forEach((hero) => {
+    const canvas = hero.querySelector('.hero-cinema-canvas');
+    if (!canvas || !canvas.getContext || hero.dataset.cinemaBound === 'true') return;
+    hero.dataset.cinemaBound = 'true';
+
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, dpr = 1;
+    let isDark = document.documentElement.classList.contains('dark');
+    let isVisible = true;
+    let rafId = null;
+
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
+    let particles = [];
+    const ripples = [];
+    const sparks = [];
+
+    function seedParticles() {
+      const count = w < 768 ? 24 : 42;
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        const isOrb = i % 3 === 0;
+        const depth = 0.35 + Math.random() * 0.65;
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28 * depth,
+          vy: (-0.12 - Math.random() * 0.26) * depth,
+          r: isOrb ? 6 + Math.random() * 12 : 1.4 + Math.random() * 2.4,
+          isOrb,
+          depth,
+          phase: Math.random() * Math.PI * 2,
+          baseAlpha: isOrb ? (0.08 + Math.random() * 0.12) : (0.28 + Math.random() * 0.42)
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      const rect = hero.getBoundingClientRect();
+      const prevW = w, prevH = h;
+      w = Math.max(rect.width, 300);
+      h = Math.max(rect.height, 420);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!prevW || !prevH) {
+        pointer.x = pointer.tx = w * 0.5;
+        pointer.y = pointer.ty = h * 0.42;
+        seedParticles();
+      } else {
+        const sx = w / prevW, sy = h / prevH;
+        particles.forEach((p) => { p.x *= sx; p.y *= sy; });
+      }
+    }
+
+    function updateHeroCSSVars(px, py) {
+      const pctX = Math.max(0, Math.min(100, (px / w) * 100));
+      const pctY = Math.max(0, Math.min(100, (py / h) * 100));
+      const normX = (px / w) - 0.5;
+      const normY = (py / h) - 0.5;
+      hero.style.setProperty('--hx', pctX.toFixed(2) + '%');
+      hero.style.setProperty('--hy', pctY.toFixed(2) + '%');
+      hero.style.setProperty('--hpx', normX.toFixed(4));
+      hero.style.setProperty('--hpy', normY.toFixed(4));
+    }
+
+    function renderProjectorStage(t, rgbPrimary, rgbAccent) {
+      const beamLeftAlpha = isDark ? 0.15 : 0.085;
+      const beamRightAlpha = isDark ? 0.11 : 0.065;
+      const leftApexX = w * 0.15, rightApexX = w * 0.85, apexY = -36;
+      const spread = Math.min(w * 0.22, 260);
+
+      const gradL = ctx.createLinearGradient(leftApexX, 0, pointer.x, h);
+      gradL.addColorStop(0, `rgba(${rgbPrimary}, ${beamLeftAlpha})`);
+      gradL.addColorStop(0.58, `rgba(${rgbPrimary}, ${beamLeftAlpha * 0.35})`);
+      gradL.addColorStop(1, `rgba(${rgbPrimary}, 0)`);
+      ctx.fillStyle = gradL;
+      ctx.beginPath();
+      ctx.moveTo(leftApexX, apexY);
+      ctx.lineTo(pointer.x - spread * 0.45, h + 40);
+      ctx.lineTo(pointer.x + spread * 1.15, h + 40);
+      ctx.closePath();
+      ctx.fill();
+
+      const gradR = ctx.createLinearGradient(rightApexX, 0, pointer.x, h);
+      gradR.addColorStop(0, `rgba(${rgbAccent}, ${beamRightAlpha})`);
+      gradR.addColorStop(0.58, `rgba(${rgbAccent}, ${beamRightAlpha * 0.3})`);
+      gradR.addColorStop(1, `rgba(${rgbAccent}, 0)`);
+      ctx.fillStyle = gradR;
+      ctx.beginPath();
+      ctx.moveTo(rightApexX, apexY);
+      ctx.lineTo(pointer.x - spread * 1.15, h + 40);
+      ctx.lineTo(pointer.x + spread * 0.45, h + 40);
+      ctx.closePath();
+      ctx.fill();
+
+      const illuminated = [];
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!prefersReduced) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -24) p.x = w + 24;
+          if (p.x > w + 24) p.x = -24;
+          if (p.y < -24) p.y = h + 24;
+          if (p.y > h + 24) p.y = -24;
+        }
+
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        const radiusFocus = w < 768 ? 150 : 210;
+        const boost = dist < radiusFocus ? (1 - dist / radiusFocus) : 0;
+
+        if (!prefersReduced && boost > 0 && dist > 1) {
+          const push = boost * 0.55 * p.depth;
+          p.x += (dx / dist) * push - (dy / dist) * push * 0.35;
+          p.y += (dy / dist) * push + (dx / dist) * push * 0.35;
+        }
+
+        const twinkle = prefersReduced ? 1 : (0.78 + 0.22 * Math.sin(t * 0.002 + p.phase));
+        const alpha = Math.min(0.85, p.baseAlpha * twinkle + boost * (p.isOrb ? 0.16 : 0.42));
+        const drawR = p.r * (1 + boost * 0.35);
+
+        if (!p.isOrb && dist < radiusFocus * 1.05) {
+          illuminated.push({ x: p.x, y: p.y, boost });
+        }
+
+        if (p.isOrb) {
+          const orbGrad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, drawR * 2.2);
+          orbGrad.addColorStop(0, `rgba(${rgbAccent}, ${alpha})`);
+          orbGrad.addColorStop(0.55, `rgba(${rgbPrimary}, ${alpha * 0.45})`);
+          orbGrad.addColorStop(1, `rgba(${rgbPrimary}, 0)`);
+          ctx.fillStyle = orbGrad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, drawR * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(${rgbAccent}, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < illuminated.length; i++) {
+        for (let j = i + 1; j < illuminated.length; j++) {
+          const a = illuminated[i], b = illuminated[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 125) {
+            const lineAlpha = (1 - d / 125) * (0.14 + (a.boost + b.boost) * 0.12) * (isDark ? 1.25 : 0.95);
+            ctx.strokeStyle = `rgba(${rgbPrimary}, ${lineAlpha.toFixed(3)})`;
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function drawFrame(now) {
+      if (!w || !h) return;
+      const t = now || performance.now();
+
+      if (!prefersReduced) {
+        if (!pointer.active) {
+          pointer.tx = w * (0.5 + 0.22 * Math.sin(t * 0.00048));
+          pointer.ty = h * (0.4 + 0.13 * Math.cos(t * 0.00068));
+        }
+        pointer.x += (pointer.tx - pointer.x) * 0.085;
+        pointer.y += (pointer.ty - pointer.y) * 0.085;
+        updateHeroCSSVars(pointer.x, pointer.y);
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      const rgbPrimary = isDark ? '139, 92, 246' : '124, 58, 237';
+      const rgbAccent = isDark ? '196, 181, 253' : '109, 40, 217';
+
+      renderProjectorStage(t, rgbPrimary, rgbAccent);
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += rp.speed;
+        rp.alpha *= 0.955;
+        if (rp.alpha < 0.02 || rp.r > rp.maxR) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(${rgbAccent}, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vx *= 0.96;
+        sp.vy *= 0.96;
+        sp.alpha *= 0.94;
+        if (sp.alpha < 0.03) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = `rgba(${rgbAccent}, ${sp.alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function tick(now) {
+      if (!isVisible || prefersReduced) {
+        rafId = null;
+        return;
+      }
+      drawFrame(now);
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (prefersReduced) {
+        drawFrame(performance.now());
+        return;
+      }
+      if (!rafId && isVisible) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    resizeCanvas();
+    startLoop();
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeCanvas();
+        if (prefersReduced) drawFrame(performance.now());
+      }, 120);
+    }, { passive: true });
+
+    if (!prefersReduced) {
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        pointer.tx = e.clientX - rect.left;
+        pointer.ty = e.clientY - rect.top;
+        pointer.active = true;
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      hero.addEventListener('pointerdown', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        ripples.push({ x: cx, y: cy, r: 8, maxR: 220, speed: 3.8, alpha: isDark ? 0.65 : 0.45 });
+        ripples.push({ x: cx, y: cy, r: 4, maxR: 150, speed: 2.6, alpha: isDark ? 0.42 : 0.3 });
+        for (let k = 0; k < 12; k++) {
+          const ang = (Math.PI * 2 * k) / 12 + Math.random() * 0.35;
+          const spd = 1.6 + Math.random() * 2.4;
+          sparks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.5 + Math.random() * 1.6,
+            alpha: isDark ? 0.85 : 0.65
+          });
+        }
+      }, { passive: true });
+
+      hero.querySelectorAll('.glass-card, .hero-collage-card, .hero-stat-item').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+          card.style.setProperty('--cgx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--cgy', (py * 100).toFixed(1) + '%');
+          card.style.setProperty('--cmx', ((px - 0.5) * 2).toFixed(3));
+          card.style.setProperty('--cmy', ((py - 0.5) * 2).toFixed(3));
+        }, { passive: true });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--cgx', '50%');
+          card.style.setProperty('--cgy', '50%');
+          card.style.setProperty('--cmx', '0');
+          card.style.setProperty('--cmy', '0');
+        });
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const visObs = new IntersectionObserver((entries) => {
+        isVisible = entries[0] ? entries[0].isIntersecting : true;
+        if (isVisible) startLoop();
+        else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }, { threshold: 0.05 });
+      visObs.observe(hero);
+    }
+
+    const themeObs = new MutationObserver(() => {
+      isDark = document.documentElement.classList.contains('dark');
+      if (prefersReduced) drawFrame(performance.now());
+    });
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  });
+}
+
+/* ==========================================================
+   INTERACTIVE 3D MOVIE PREVIEW DECK (Home 2 Split Hero)
+   ========================================================== */
+function initHero3DDeck() {
+  const stage = document.getElementById('hero-3d-deck');
+  if (!stage || stage.dataset.deckBound === 'true') return;
+  stage.dataset.deckBound = 'true';
+
+  const stack = stage.querySelector('.hero-3d-stack');
+  const cards = Array.from(stage.querySelectorAll('.hero-deck-card'));
+  const dots = Array.from(stage.querySelectorAll('.hero-deck-dot'));
+  const prevBtn = stage.querySelector('#deck-prev-btn');
+  const nextBtn = stage.querySelector('#deck-next-btn');
+  if (!stack || cards.length < 2) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = cards.length;
+  let activeIndex = 0;
+  let autoTimer = null;
+  let isHovered = false;
+  let isVisible = true;
+
+  function applyPositions() {
+    cards.forEach((card, i) => {
+      card.classList.remove('is-front', 'is-next', 'is-back');
+      const offset = (i - activeIndex + count) % count;
+      if (offset === 0) card.classList.add('is-front');
+      else if (offset === 1) card.classList.add('is-next');
+      else card.classList.add('is-back');
+    });
+    dots.forEach((dot, i) => {
+      const active = i === activeIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function stepDeck(delta) {
+    activeIndex = (activeIndex + delta + count) % count;
+    applyPositions();
+  }
+
+  function startAuto() {
+    if (prefersReduced || autoTimer || isHovered || !isVisible) return;
+    autoTimer = window.setInterval(() => stepDeck(1), 4600);
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => {
+      if (idx !== activeIndex) {
+        activeIndex = idx;
+        applyPositions();
+      }
+    });
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      activeIndex = idx;
+      applyPositions();
+    });
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => stepDeck(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => stepDeck(1));
+
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepDeck(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepDeck(-1);
+    }
+  });
+
+  if (!prefersReduced) {
+    stack.addEventListener('pointermove', (e) => {
+      const r = stack.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      const nx = px - 0.5;
+      const ny = py - 0.5;
+      stack.style.setProperty('--dx', (-ny * 15).toFixed(2) + 'deg');
+      stack.style.setProperty('--dy', (nx * 18).toFixed(2) + 'deg');
+      stack.style.setProperty('--px', (nx * 26).toFixed(1) + 'px');
+      stack.style.setProperty('--py', (ny * 16).toFixed(1) + 'px');
+      stack.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      stack.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+    }, { passive: true });
+
+    stack.addEventListener('pointerleave', () => {
+      stack.style.setProperty('--dx', '0deg');
+      stack.style.setProperty('--dy', '0deg');
+      stack.style.setProperty('--px', '0px');
+      stack.style.setProperty('--py', '0px');
+      stack.style.setProperty('--gx', '50%');
+      stack.style.setProperty('--gy', '50%');
+    });
+  }
+
+  stage.addEventListener('pointerenter', () => { isHovered = true; stopAuto(); });
+  stage.addEventListener('pointerleave', () => { isHovered = false; startAuto(); });
+  stage.addEventListener('focusin', stopAuto);
+  stage.addEventListener('focusout', startAuto);
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      isVisible = entries[0] ? entries[0].isIntersecting : true;
+      if (isVisible) startAuto();
+      else stopAuto();
+    }, { threshold: 0.1 });
+    obs.observe(stage);
+  }
+
+  applyPositions();
+  startAuto();
+}
+
+/* ==========================================================
    INITIALIZE ALL (called by pages)
    ========================================================== */
 function initComponents(options = {}) {
@@ -1185,6 +1786,11 @@ function initComponents(options = {}) {
   initParallax();
   initPricingToggle();
   initPremiereCountdowns();
+  initSignatureSuites();
+  initEveningProgram();
+  initShowtimeConcierge();
+  initHeroCinemaStage();
+  initHero3DDeck();
 }
 
 /* ==========================================================
