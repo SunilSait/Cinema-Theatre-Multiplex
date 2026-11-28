@@ -15,7 +15,7 @@
 
 <main>
     <!-- ===== 1. HERO ===== -->
-    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(26,26,46,0.88), rgba(26,26,46,0.6)), url('https://picsum.photos/seed/contact-hero-cv/1600/700');">
+    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(24,20,44,0.88), rgba(24,20,44,0.6)), url('https://picsum.photos/seed/contact-hero-cv/1600/700');">
         <div class="container text-center">
             <span class="hero-badge fade-up"><i class="fa-solid fa-headset"></i> Contact Us</span>
             <h1 class="page-hero-title fade-up">We'd Love to <span class="text-primary">Hear From You</span></h1>
@@ -63,7 +63,7 @@
                 <div class="contact-form-wrap">
                     <span class="section-badge"><i class="fa-solid fa-paper-plane"></i> Send a Message</span>
                     <h2 class="section-title">Get in Touch</h2>
-                    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+                    <p class="contact-form-desc">Fill out the form below and our concierge team will get back to you within 24 hours.</p>
                     <form class="contact-form" onsubmit="handleContactForm(event)">
                         <div class="form-row">
                             <div class="form-group">
@@ -109,20 +109,66 @@
                             <label class="form-label" for="contact-message">Message</label>
                             <textarea id="contact-message" class="form-input form-textarea" rows="5" placeholder="Tell us how we can help you..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                        <div class="contact-form-footer">
+                            <button type="submit" class="btn btn-primary btn-lg"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                            <span class="contact-response-note"><i class="fa-solid fa-clock"></i> Replies under 2 hrs</span>
+                        </div>
                     </form>
                 </div>
+
                 <div class="contact-side-info">
-                    <img src="https://picsum.photos/seed/contact-side-cv/600/400" alt="CineVerse Theatre" loading="lazy" class="contact-side-img">
-                    <div class="contact-side-box">
-                        <h4><i class="fa-solid fa-ticket"></i> Group Bookings</h4>
-                        <p>Planning a movie outing for 20+ people? Get special group rates and reserved seating. Contact our events team for a custom quote.</p>
-                        <a href="mailto:events@cineverse.com" class="btn btn-outline btn-sm"><i class="fa-solid fa-envelope"></i> Email Events Team</a>
+                    <div class="contact-concierge-hero">
+                        <span class="contact-concierge-badge"><i class="fa-solid fa-crown"></i> VIP &amp; Events Desk</span>
+                        <h3>Private Screenings &amp; Group Hospitality</h3>
+                        <p>Planning a team outing, birthday celebration, or film premiere? Reserve an auditorium with bespoke dining and concierge support.</p>
+                        <div class="contact-concierge-stats">
+                            <div class="contact-concierge-stat">
+                                <strong>20+</strong>
+                                <span>Group Size</span>
+                            </div>
+                            <div class="contact-concierge-stat">
+                                <strong>7</strong>
+                                <span>Audis Ready</span>
+                            </div>
+                            <div class="contact-concierge-stat">
+                                <strong>4K</strong>
+                                <span>IMAX &amp; Atmos</span>
+                            </div>
+                        </div>
                     </div>
+
                     <div class="contact-side-box">
-                        <h4><i class="fa-solid fa-building"></i> Corporate Partnerships</h4>
-                        <p>Host team outings, product launches, or private screenings at CineVerse. We provide tailored packages for businesses of all sizes.</p>
-                        <a href="mailto:corporate@cineverse.com" class="btn btn-outline btn-sm"><i class="fa-solid fa-handshake"></i> Partner With Us</a>
+                        <div class="contact-channel-item">
+                            <div class="contact-channel-icon"><i class="fa-solid fa-ticket"></i></div>
+                            <div class="contact-channel-body">
+                                <h4>Group Bookings</h4>
+                                <p>Special rates, reserved recliner rows, and curated combos for 20+ guests.</p>
+                                <a href="mailto:events@cineverse.com" class="contact-channel-link">
+                                    <span>events@cineverse.com</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="contact-channel-divider"></div>
+                        <div class="contact-channel-item">
+                            <div class="contact-channel-icon"><i class="fa-solid fa-building"></i></div>
+                            <div class="contact-channel-body">
+                                <h4>Corporate Partnerships</h4>
+                                <p>Host launches, town halls, and client screenings with dedicated AV setup.</p>
+                                <a href="mailto:corporate@cineverse.com" class="contact-channel-link">
+                                    <span>corporate@cineverse.com</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-instant-card">
+                        <div class="contact-instant-icon"><i class="fa-solid fa-headset"></i></div>
+                        <div class="contact-instant-text">
+                            <h4>Need an Immediate Answer?</h4>
+                            <p>Call <a href="tel:+918001234567">+91 800 123 4567</a> &bull; Open daily 9 AM – 11 PM</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -294,7 +340,7 @@
             showToast('Please select a rating', 'warning');
             return;
         }
-        showToast('Thank you for your feedback! ⭐', 'success');
+        showToast('Thank you for your feedback!', 'success');
         e.target.reset();
         setRating(0);
     }

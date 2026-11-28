@@ -15,7 +15,7 @@
 
 <main>
     <!-- ===== 1. HERO ===== -->
-    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(26,26,46,0.9), rgba(26,26,46,0.65)), url('https://picsum.photos/seed/show-hero-cv/1600/700');">
+    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(24,20,44,0.9), rgba(24,20,44,0.65)), url('https://picsum.photos/seed/show-hero-cv/1600/700');">
         <div class="container text-center">
             <span class="hero-badge fade-up"><i class="fa-solid fa-calendar-days"></i> Showtimes</span>
             <h1 class="page-hero-title fade-up">Find Your <span class="text-primary">Perfect Showtime</span></h1>
@@ -56,8 +56,8 @@
                 </div>
                 <div class="showtime-filters">
                     <div class="filter-group">
-                        <label class="filter-label"><i class="fa-solid fa-film"></i> Format</label>
-                        <select class="form-select filter-select" onchange="filterShowtimeFormat(this.value)">
+                        <label class="filter-label" for="filter-format"><i class="fa-solid fa-film"></i> Format</label>
+                        <select id="filter-format" class="form-select filter-select" onchange="filterShowtimeFormat(this.value)">
                             <option value="all">All Formats</option>
                             <option value="imax">IMAX</option>
                             <option value="dolby">Dolby Atmos</option>
@@ -66,8 +66,8 @@
                         </select>
                     </div>
                     <div class="filter-group">
-                        <label class="filter-label"><i class="fa-solid fa-masks-theater"></i> Genre</label>
-                        <select class="form-select filter-select" onchange="filterShowtimeGenre(this.value)">
+                        <label class="filter-label" for="filter-genre"><i class="fa-solid fa-masks-theater"></i> Genre</label>
+                        <select id="filter-genre" class="form-select filter-select" onchange="filterShowtimeGenre(this.value)">
                             <option value="all">All Genres</option>
                             <option value="action">Action</option>
                             <option value="drama">Drama</option>
@@ -85,9 +85,12 @@
     <!-- ===== 3. MOVIE SCHEDULE CARDS ===== -->
     <section class="section" style="padding-top: 2rem;">
         <div class="container">
+            <div class="showtime-status-bar">
+                <span id="showtime-status-text">Showing <strong>6</strong> movies for <strong>Today</strong></span>
+            </div>
             <div class="showtime-movies-list">
                 <!-- Movie 1 -->
-                <div class="showtime-movie-card fade-up" data-genre="action" data-format="imax">
+                <div class="showtime-movie-card fade-up" data-movie="midnight-horizon" data-genre="action" data-format="imax">
                     <div class="showtime-movie-poster">
                         <img src="https://picsum.photos/seed/show-m1-cv/300/450" alt="Midnight Horizon" loading="lazy">
                         <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.7</span>
@@ -110,11 +113,15 @@
                             <button class="time-slot sold-out" disabled>10:15 PM</button>
                         </div>
                         <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                        <div class="showtime-card-footer">
+                            <span class="showtime-selected-time">Select a showtime</span>
+                            <button type="button" class="btn btn-primary btn-sm showtime-book-btn" onclick="bookMovieShow(this)"><i class="fa-solid fa-ticket"></i> Book Now</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Movie 2 -->
-                <div class="showtime-movie-card fade-up" data-genre="sci-fi" data-format="dolby">
+                <div class="showtime-movie-card fade-up" data-movie="galactic-siege" data-genre="sci-fi" data-format="dolby">
                     <div class="showtime-movie-poster">
                         <img src="https://picsum.photos/seed/show-m2-cv/300/450" alt="Galactic Siege" loading="lazy">
                         <span class="movie-rating"><i class="fa-solid fa-star"></i> 9.2</span>
@@ -137,11 +144,15 @@
                             <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">10:00 PM</button>
                         </div>
                         <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                        <div class="showtime-card-footer">
+                            <span class="showtime-selected-time">Select a showtime</span>
+                            <button type="button" class="btn btn-primary btn-sm showtime-book-btn" onclick="bookMovieShow(this)"><i class="fa-solid fa-ticket"></i> Book Now</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Movie 3 -->
-                <div class="showtime-movie-card fade-up" data-genre="drama" data-format="standard">
+                <div class="showtime-movie-card fade-up" data-movie="last-confession" data-genre="drama" data-format="standard">
                     <div class="showtime-movie-poster">
                         <img src="https://picsum.photos/seed/show-m3-cv/300/450" alt="The Last Confession" loading="lazy">
                         <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.4</span>
@@ -163,11 +174,15 @@
                             <button class="time-slot sold-out" disabled>08:30 PM</button>
                         </div>
                         <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                        <div class="showtime-card-footer">
+                            <span class="showtime-selected-time">Select a showtime</span>
+                            <button type="button" class="btn btn-primary btn-sm showtime-book-btn" onclick="bookMovieShow(this)"><i class="fa-solid fa-ticket"></i> Book Now</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Movie 4 -->
-                <div class="showtime-movie-card fade-up" data-genre="comedy" data-format="standard">
+                <div class="showtime-movie-card fade-up" data-movie="love-in-rewind" data-genre="comedy" data-format="standard">
                     <div class="showtime-movie-poster">
                         <img src="https://picsum.photos/seed/show-m4-cv/300/450" alt="Love in Rewind" loading="lazy">
                         <span class="movie-rating"><i class="fa-solid fa-star"></i> 7.6</span>
@@ -189,11 +204,15 @@
                             <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">07:15 PM</button>
                         </div>
                         <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                        <div class="showtime-card-footer">
+                            <span class="showtime-selected-time">Select a showtime</span>
+                            <button type="button" class="btn btn-primary btn-sm showtime-book-btn" onclick="bookMovieShow(this)"><i class="fa-solid fa-ticket"></i> Book Now</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Movie 5 -->
-                <div class="showtime-movie-card fade-up" data-genre="animation" data-format="4dx">
+                <div class="showtime-movie-card fade-up" data-movie="paws-of-thunder" data-genre="animation" data-format="4dx">
                     <div class="showtime-movie-poster">
                         <img src="https://picsum.photos/seed/show-m5-cv/300/450" alt="Paws of Thunder" loading="lazy">
                         <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.1</span>
@@ -215,11 +234,15 @@
                             <button class="time-slot" onclick="showToast('Redirecting to seat selection...','info')">06:00 PM</button>
                         </div>
                         <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                        <div class="showtime-card-footer">
+                            <span class="showtime-selected-time">Select a showtime</span>
+                            <button type="button" class="btn btn-primary btn-sm showtime-book-btn" onclick="bookMovieShow(this)"><i class="fa-solid fa-ticket"></i> Book Now</button>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Movie 6 -->
-                <div class="showtime-movie-card fade-up" data-genre="thriller" data-format="dolby">
+                <div class="showtime-movie-card fade-up" data-movie="echoes-of-silence" data-genre="thriller" data-format="dolby">
                     <div class="showtime-movie-poster">
                         <img src="https://picsum.photos/seed/show-m6-cv/300/450" alt="Echoes of Silence" loading="lazy">
                         <span class="movie-rating"><i class="fa-solid fa-star"></i> 8.9</span>
@@ -241,8 +264,18 @@
                             <button class="time-slot sold-out" disabled>10:45 PM</button>
                         </div>
                         <p class="time-slot-legend"><span class="legend-dot available"></span> Available <span class="legend-dot filling"></span> Filling Fast <span class="legend-dot sold-out"></span> Sold Out</p>
+                        <div class="showtime-card-footer">
+                            <span class="showtime-selected-time">Select a showtime</span>
+                            <button type="button" class="btn btn-primary btn-sm showtime-book-btn" onclick="bookMovieShow(this)"><i class="fa-solid fa-ticket"></i> Book Now</button>
+                        </div>
                     </div>
                 </div>
+            </div>
+            <div id="showtime-empty" class="showtime-empty" style="display:none;">
+                <i class="fa-solid fa-film"></i>
+                <h3>No screenings match your filters</h3>
+                <p>Try clearing the format or genre filter or picking another date.</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="resetShowtimeFilters()"><i class="fa-solid fa-rotate-left"></i> Reset Filters</button>
             </div>
         </div>
     </section>
@@ -456,14 +489,25 @@
         </div>
     </section>
 
-    <!-- ===== CTA ===== -->
-    <section class="cta-banner" style="background-image: linear-gradient(rgba(229,9,20,0.9), rgba(229,9,20,0.85)), url('https://picsum.photos/seed/show-cta-cv/1600/400');">
-        <div class="container text-center">
-            <h2 class="cta-title fade-up">Can't Decide? Let Us Help!</h2>
-            <p class="cta-desc fade-up">Contact our team for group bookings, birthday celebrations, or corporate events at CineVerse.</p>
-            <div class="cta-actions fade-up">
-                <a href="contact.html" class="btn btn-light btn-lg"><i class="fa-solid fa-phone"></i> Contact Us</a>
-                <a href="coming-soon-movies.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-clapperboard"></i> Coming Soon</a>
+    <!-- ===== 8. CTA ===== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="vip-cta-banner fade-up">
+                <div class="vip-cta-glow"></div>
+                <div class="vip-cta-content">
+                    <span class="vip-cta-badge"><i class="fa-solid fa-concierge-bell"></i> Concierge &amp; Events</span>
+                    <h2 class="vip-cta-title">Can't Decide? Let Us Help!</h2>
+                    <p class="vip-cta-desc">Contact our team for group bookings, birthday celebrations, or corporate events at CineVerse — we'll help match the right format, screen, and seats.</p>
+                    <div class="vip-cta-actions">
+                        <a href="contact.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-phone"></i> Contact Us</a>
+                        <a href="coming-soon-movies.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-clapperboard"></i> Coming Soon</a>
+                    </div>
+                    <div class="vip-cta-highlights">
+                        <span><i class="fa-solid fa-users"></i> 20+ Group Discounts</span>
+                        <span><i class="fa-solid fa-film"></i> IMAX, Dolby &amp; 4DX</span>
+                        <span><i class="fa-solid fa-clock"></i> Quick Support: Under 2 Hrs</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -472,6 +516,149 @@
 <div id="footer-placeholder"></div>
 <script src="components.js"></script>
 <script>
+    let activeDate = 'today';
+    let activeFormat = 'all';
+    let activeGenre = 'all';
+
+    const DATE_SCHEDULES = {
+        today: {
+            'midnight-horizon': [['10:30 AM','available'], ['01:15 PM','available'], ['04:00 PM','filling'], ['07:30 PM','available'], ['10:15 PM','sold-out']],
+            'galactic-siege': [['09:45 AM','available'], ['12:30 PM','filling'], ['03:45 PM','available'], ['06:50 PM','filling'], ['10:00 PM','available']],
+            'last-confession': [['11:00 AM','available'], ['02:00 PM','available'], ['05:15 PM','available'], ['08:30 PM','sold-out']],
+            'love-in-rewind': [['10:00 AM','available'], ['01:00 PM','available'], ['04:30 PM','filling'], ['07:15 PM','available']],
+            'paws-of-thunder': [['10:15 AM','available'], ['12:45 PM','available'], ['03:30 PM','available'], ['06:00 PM','available']],
+            'echoes-of-silence': [['01:30 PM','available'], ['04:45 PM','filling'], ['08:00 PM','available'], ['10:45 PM','sold-out']]
+        },
+        tomorrow: {
+            'midnight-horizon': [['10:00 AM','available'], ['01:30 PM','available'], ['04:45 PM','available'], ['07:45 PM','filling'], ['10:30 PM','available']],
+            'galactic-siege': [['09:30 AM','available'], ['12:45 PM','available'], ['04:00 PM','filling'], ['07:15 PM','available'], ['10:15 PM','available']],
+            'last-confession': [['11:15 AM','available'], ['02:30 PM','available'], ['05:45 PM','filling'], ['08:45 PM','available']],
+            'love-in-rewind': [['10:30 AM','available'], ['01:15 PM','available'], ['04:15 PM','available'], ['07:30 PM','filling']],
+            'paws-of-thunder': [['09:45 AM','available'], ['12:15 PM','filling'], ['03:15 PM','available'], ['06:15 PM','available']],
+            'echoes-of-silence': [['02:00 PM','available'], ['05:15 PM','available'], ['08:30 PM','filling'], ['11:00 PM','available']]
+        },
+        day3: {
+            'midnight-horizon': [['09:45 AM','available'], ['12:45 PM','filling'], ['03:45 PM','available'], ['07:00 PM','filling'], ['10:00 PM','available']],
+            'galactic-siege': [['10:15 AM','filling'], ['01:15 PM','available'], ['04:30 PM','filling'], ['07:45 PM','sold-out'], ['10:45 PM','available']],
+            'last-confession': [['11:30 AM','available'], ['02:45 PM','filling'], ['06:00 PM','available'], ['09:15 PM','available']],
+            'love-in-rewind': [['10:45 AM','filling'], ['01:45 PM','available'], ['05:00 PM','filling'], ['08:15 PM','available']],
+            'paws-of-thunder': [['09:30 AM','filling'], ['12:00 PM','available'], ['02:45 PM','filling'], ['05:30 PM','available']],
+            'echoes-of-silence': [['01:45 PM','available'], ['05:00 PM','filling'], ['08:15 PM','available'], ['11:00 PM','available']]
+        },
+        day4: {
+            'midnight-horizon': [['11:00 AM','available'], ['02:15 PM','available'], ['06:00 PM','available'], ['09:30 PM','available']],
+            'galactic-siege': [['10:30 AM','available'], ['01:45 PM','available'], ['05:15 PM','available'], ['08:45 PM','filling']],
+            'last-confession': [['12:00 PM','available'], ['03:15 PM','available'], ['06:45 PM','available'], ['09:15 PM','available']],
+            'love-in-rewind': [['11:30 AM','available'], ['02:45 PM','available'], ['06:15 PM','available'], ['08:30 PM','available']],
+            'paws-of-thunder': [['10:30 AM','available'], ['01:15 PM','available'], ['04:15 PM','available'], ['07:00 PM','available']],
+            'echoes-of-silence': [['03:30 PM','available'], ['07:00 PM','available'], ['10:00 PM','available']]
+        },
+        day5: {
+            'midnight-horizon': [['11:15 AM','available'], ['02:30 PM','available'], ['06:15 PM','filling'], ['09:45 PM','available']],
+            'galactic-siege': [['10:45 AM','available'], ['02:00 PM','available'], ['05:30 PM','available'], ['09:00 PM','available']],
+            'last-confession': [['11:45 AM','available'], ['03:00 PM','available'], ['06:30 PM','available'], ['09:30 PM','available']],
+            'love-in-rewind': [['11:00 AM','available'], ['02:15 PM','available'], ['05:45 PM','available'], ['08:45 PM','available']],
+            'paws-of-thunder': [['10:30 AM','available'], ['01:15 PM','available'], ['04:00 PM','available']],
+            'echoes-of-silence': [['03:00 PM','available'], ['06:30 PM','available'], ['09:45 PM','filling']]
+        }
+    };
+
+    function renderCardSlots(card, slots) {
+        const wrap = card.querySelector('.time-slots');
+        if (!wrap || !slots) return;
+        const statusLabel = card.querySelector('.showtime-selected-time');
+        if (statusLabel) statusLabel.innerHTML = 'Select a showtime';
+        const bookBtn = card.querySelector('.showtime-book-btn');
+        if (bookBtn) bookBtn.innerHTML = '<i class="fa-solid fa-ticket"></i> Book Now';
+
+        wrap.innerHTML = slots.map(([time, state]) => {
+            if (state === 'sold-out') {
+                return `<button type="button" class="time-slot sold-out" disabled>${time}</button>`;
+            }
+            if (state === 'filling') {
+                return `<button type="button" class="time-slot filling" data-time="${time}" onclick="selectTimeSlot(this)">${time}</button>`;
+            }
+            return `<button type="button" class="time-slot" data-time="${time}" onclick="selectTimeSlot(this)">${time}</button>`;
+        }).join('');
+    }
+
+    function selectTimeSlot(slotBtn) {
+        const card = slotBtn.closest('.showtime-movie-card');
+        if (!card) return;
+        card.querySelectorAll('.time-slot').forEach(btn => btn.classList.remove('active'));
+        slotBtn.classList.add('active');
+
+        const selectedTime = slotBtn.getAttribute('data-time') || slotBtn.textContent.trim();
+        const statusLabel = card.querySelector('.showtime-selected-time');
+        if (statusLabel) statusLabel.innerHTML = `Selected: <strong>${selectedTime}</strong>`;
+
+        const bookBtn = card.querySelector('.showtime-book-btn');
+        if (bookBtn) bookBtn.innerHTML = `<i class="fa-solid fa-ticket"></i> Book ${selectedTime}`;
+    }
+
+    function bookMovieShow(bookBtn) {
+        const card = bookBtn.closest('.showtime-movie-card');
+        if (!card) return;
+        const title = card.querySelector('h3')?.textContent.trim() || 'Movie';
+        let activeSlot = card.querySelector('.time-slot.active:not(:disabled)');
+
+        if (!activeSlot) {
+            activeSlot = card.querySelector('.time-slot:not(:disabled)');
+            if (activeSlot) {
+                selectTimeSlot(activeSlot);
+            }
+        }
+
+        const timeText = activeSlot ? activeSlot.textContent.trim() : '';
+        const activeTab = document.querySelector(`.date-tab[data-tab="${activeDate}"]`);
+        const dayText = activeTab?.querySelector('.date-tab-day')?.textContent.trim() || 'Today';
+        const dateText = activeTab?.querySelector('.date-tab-date')?.textContent.trim() || '';
+        const dayLabel = dateText ? `${dayText}, ${dateText}` : dayText;
+
+        if (!timeText) {
+            showToast(`All showtimes for ${title} are currently sold out.`, 'warning');
+            return;
+        }
+        showToast(`Booking ${title} for ${dayLabel} at ${timeText}...`, 'success');
+    }
+
+    function applyShowtimeFilters() {
+        const cards = document.querySelectorAll('.showtime-movie-card');
+        const schedule = DATE_SCHEDULES[activeDate] || DATE_SCHEDULES.today;
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const key = card.dataset.movie;
+            const slots = schedule[key];
+            const matchesDate = Array.isArray(slots) && slots.length > 0;
+            const matchesFormat = activeFormat === 'all' || card.dataset.format === activeFormat;
+            const matchesGenre = activeGenre === 'all' || card.dataset.genre === activeGenre;
+
+            if (matchesDate) {
+                renderCardSlots(card, slots);
+            }
+
+            if (matchesDate && matchesFormat && matchesGenre) {
+                card.style.display = '';
+                visibleCount += 1;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        const emptyEl = document.getElementById('showtime-empty');
+        if (emptyEl) emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+
+        const activeBtn = document.querySelector(`.date-tab[data-tab="${activeDate}"]`);
+        const dayText = activeBtn?.querySelector('.date-tab-day')?.textContent || 'Today';
+        const dateText = activeBtn?.querySelector('.date-tab-date')?.textContent || '';
+        const statusEl = document.getElementById('showtime-status-text');
+        if (statusEl) {
+            const label = dateText ? `${dayText}, ${dateText}` : dayText;
+            statusEl.innerHTML = `Showing <strong>${visibleCount}</strong> ${visibleCount === 1 ? 'movie' : 'movies'} for <strong>${label}</strong>`;
+        }
+    }
+
     // Populate date tabs dynamically
     document.addEventListener('DOMContentLoaded', () => {
         const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -488,34 +675,37 @@
                 document.getElementById(`date-day${i+1}`).textContent = dateStr;
             }
         }
+        applyShowtimeFilters();
     });
 
     function filterShowtimeDate(tab) {
+        activeDate = tab;
         document.querySelectorAll('.date-tab').forEach(t => t.classList.remove('active'));
-        document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
-        showToast('Showing results for selected date', 'info');
+        document.querySelector(`.date-tab[data-tab="${tab}"]`)?.classList.add('active');
+        applyShowtimeFilters();
     }
 
     function filterShowtimeFormat(val) {
-        const cards = document.querySelectorAll('.showtime-movie-card');
-        cards.forEach(card => {
-            if (val === 'all' || card.dataset.format === val) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
+        activeFormat = val;
+        applyShowtimeFilters();
     }
 
     function filterShowtimeGenre(val) {
-        const cards = document.querySelectorAll('.showtime-movie-card');
-        cards.forEach(card => {
-            if (val === 'all' || card.dataset.genre === val) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
+        activeGenre = val;
+        applyShowtimeFilters();
+    }
+
+    function resetShowtimeFilters() {
+        activeDate = 'today';
+        activeFormat = 'all';
+        activeGenre = 'all';
+        const fmt = document.getElementById('filter-format');
+        const gen = document.getElementById('filter-genre');
+        if (fmt) fmt.value = 'all';
+        if (gen) gen.value = 'all';
+        document.querySelectorAll('.date-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('.date-tab[data-tab="today"]')?.classList.add('active');
+        applyShowtimeFilters();
     }
 </script>
 </body>

@@ -12,122 +12,210 @@
 </head>
 <body class="auth-page" data-auto-init="true" data-auth="true">
 
-    <div class="auth-wrapper">
-        <!-- Top Bar with Dark/RTL toggles -->
-        <div class="auth-topbar">
-            <div class="auth-topbar-actions">
-                <button class="nav-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
-                    <i class="fa-solid fa-moon dark-toggle-icon"></i>
-                </button>
-                <button class="nav-toggle-btn rtl-btn" onclick="toggleRTL()" title="Toggle RTL" aria-label="Toggle RTL">
-                    <i class="fa-solid fa-right-left rtl-toggle-icon" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
+    <div class="auth-split">
+        <!-- Left Cinema Showcase -->
+        <aside class="auth-showcase" aria-hidden="false">
+            <div class="auth-showcase-beams"></div>
+            <div class="auth-showcase-orb auth-orb-1"></div>
+            <div class="auth-showcase-orb auth-orb-2"></div>
 
-        <div class="auth-card">
-            <!-- Logo -->
-            <a href="index.html" class="auth-logo">
-                <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs><linearGradient id="logoBgAuth2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E50914"/><stop offset="100%" stop-color="#B20710"/></linearGradient></defs>
-                    <rect width="100" height="100" rx="18" fill="url(#logoBgAuth2)"/>
-                    <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3.5"/>
-                    <circle cx="50" cy="50" r="8" fill="white"/>
-                    <circle cx="50" cy="26" r="5" fill="none" stroke="white" stroke-width="2.5"/>
-                    <circle cx="50" cy="74" r="5" fill="none" stroke="white" stroke-width="2.5"/>
-                    <circle cx="26" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
-                    <circle cx="74" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
-                    <circle cx="33" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
-                    <circle cx="67" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
-                    <circle cx="33" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
-                    <circle cx="67" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
-                </svg>
-                <span class="auth-brand-name">CineVerse</span>
-            </a>
-
-            <h1 class="auth-title">Create Account</h1>
-            <p class="auth-subtitle">Join CineVerse for exclusive access to premieres and offers</p>
-
-            <!-- Social Login -->
-            <div class="social-login-grid" id="social-login"></div>
-
-            <div class="auth-divider">
-                <span class="auth-divider-line"></span>
-                <span class="auth-divider-text">or sign up with email</span>
-                <span class="auth-divider-line"></span>
+            <div class="auth-showcase-top">
+                <a href="index.html" class="auth-showcase-brand">
+                    <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs><linearGradient id="logoBgAuth2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient></defs>
+                        <rect width="100" height="100" rx="18" fill="url(#logoBgAuth2)"/>
+                        <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3.5"/>
+                        <circle cx="50" cy="50" r="8" fill="white"/>
+                        <circle cx="50" cy="26" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="50" cy="74" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="26" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="74" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="33" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="67" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="33" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="67" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-top">Cinema Theatre</span>
+                        <span class="brand-bottom">CineVerse</span>
+                    </div>
+                </a>
             </div>
 
-            <!-- Signup Form -->
-            <form class="auth-form" onsubmit="handleSignup(event)">
-                <div class="form-group">
-                    <label class="form-label" for="signup-firstname">First Name</label>
-                    <div class="input-icon-wrap">
-                        <i class="fa-solid fa-user input-icon"></i>
-                        <input type="text" id="signup-firstname" class="form-input" placeholder="Enter your first name" required autocomplete="given-name">
+            <div class="auth-showcase-center">
+                <span class="auth-showcase-badge"><i class="fa-solid fa-gift"></i> Member Benefits</span>
+                <h2 class="auth-showcase-heading">Join the Premiere <span class="auth-heading-accent">Experience</span></h2>
+                <p class="auth-showcase-desc">Create your free CineVerse account to earn points on every ticket, pre-order gourmet snacks, and get first access to blockbuster premieres.</p>
+
+                <!-- Ticket Pass Visual Card -->
+                <div class="auth-pass-card">
+                    <div class="auth-pass-header">
+                        <span class="auth-pass-tier"><i class="fa-solid fa-star"></i> Welcome Bonus</span>
+                        <span class="auth-pass-code">FREE JOIN</span>
+                    </div>
+                    <div class="auth-pass-body">
+                        <div class="auth-pass-stat">
+                            <small>Signup Bonus</small>
+                            <strong>150 Pts</strong>
+                        </div>
+                        <div class="auth-pass-stat">
+                            <small>Birthday Gift</small>
+                            <strong>Free Ticket</strong>
+                        </div>
+                        <div class="auth-pass-stat">
+                            <small>Check-in</small>
+                            <strong>Zero Wait</strong>
+                        </div>
+                    </div>
+                    <div class="auth-pass-perforation"></div>
+                    <div class="auth-pass-footer">
+                        <span><i class="fa-solid fa-bell"></i> Premiere Alerts</span>
+                        <span><i class="fa-solid fa-utensils"></i> In-Seat Dining</span>
                     </div>
                 </div>
+            </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="signup-lastname">Last Name</label>
-                    <div class="input-icon-wrap">
-                        <i class="fa-solid fa-user input-icon"></i>
-                        <input type="text" id="signup-lastname" class="form-input" placeholder="Enter your last name" required autocomplete="family-name">
+            <div class="auth-showcase-bottom">
+                <div class="auth-mini-metric"><i class="fa-solid fa-users"></i><span>50K+ Members</span></div>
+                <div class="auth-mini-metric"><i class="fa-solid fa-shield-halved"></i><span>Secure Checkout</span></div>
+                <div class="auth-mini-metric"><i class="fa-solid fa-bolt"></i><span>Instant QR</span></div>
+            </div>
+        </aside>
+
+        <!-- Right Form Workspace -->
+        <div class="auth-panel">
+            <header class="auth-panel-header">
+                <a href="index.html" class="auth-mobile-brand">
+                    <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs><linearGradient id="logoBgAuth2Mob" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient></defs>
+                        <rect width="100" height="100" rx="18" fill="url(#logoBgAuth2Mob)"/>
+                        <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3.5"/>
+                        <circle cx="50" cy="50" r="8" fill="white"/>
+                        <circle cx="50" cy="26" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="50" cy="74" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="26" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="74" cy="50" r="5" fill="none" stroke="white" stroke-width="2.5"/>
+                        <circle cx="33" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="67" cy="33" r="4" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="33" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
+                        <circle cx="67" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
+                    </svg>
+                    <div class="brand-text">
+                        <span class="brand-top">Cinema Theatre</span>
+                        <span class="brand-bottom">CineVerse</span>
                     </div>
+                </a>
+                <div class="auth-topbar-actions">
+                    <a href="index.html" class="auth-mobile-home" title="Back to Home" aria-label="Back to Home">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                    <button class="nav-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon dark-toggle-icon"></i>
+                    </button>
+                    <button class="nav-toggle-btn rtl-btn" onclick="toggleRTL()" title="Toggle RTL" aria-label="Toggle RTL">
+                        <span class="rtl-toggle-text">RTL</span>
+                    </button>
                 </div>
+            </header>
 
-                <div class="form-group">
-                    <label class="form-label" for="signup-email">Email Address</label>
-                    <div class="input-icon-wrap">
-                        <i class="fa-solid fa-envelope input-icon"></i>
-                        <input type="email" id="signup-email" class="form-input" placeholder="Enter your email" required autocomplete="email">
+            <main class="auth-panel-main">
+                <div class="auth-panel-body auth-panel-body-wide">
+                    <!-- Segmented Switcher -->
+                    <nav class="auth-mode-switch" aria-label="Authentication mode">
+                        <a href="login.html" class="auth-mode-tab">Sign In</a>
+                        <a href="signup.html" class="auth-mode-tab active">Create Account</a>
+                    </nav>
+
+                    <div class="auth-header-block">
+                        <h1 class="auth-title">Create Account</h1>
+                        <p class="auth-subtitle">Join CineVerse for exclusive access to premieres and offers.</p>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="signup-phone">Phone Number</label>
-                    <div class="input-icon-wrap">
-                        <i class="fa-solid fa-phone input-icon"></i>
-                        <input type="tel" id="signup-phone" class="form-input" placeholder="Enter your phone number" required autocomplete="tel">
-                    </div>
-                </div>
+                    <!-- Signup Form -->
+                    <form class="auth-form" onsubmit="handleSignup(event)">
+                        <div class="form-row auth-form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="signup-firstname">First Name</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-user input-icon"></i>
+                                    <input type="text" id="signup-firstname" class="form-input" placeholder="First name" required autocomplete="given-name">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="signup-lastname">Last Name</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-user input-icon"></i>
+                                    <input type="text" id="signup-lastname" class="form-input" placeholder="Last name" required autocomplete="family-name">
+                                </div>
+                            </div>
+                        </div>
 
-                <div class="form-group">
-                    <label class="form-label" for="signup-password">Password</label>
-                    <div class="input-icon-wrap">
-                        <i class="fa-solid fa-lock input-icon"></i>
-                        <input type="password" id="signup-password" class="form-input" placeholder="Create a password" required autocomplete="new-password">
-                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signup-password', this)" aria-label="Toggle password visibility">
-                            <i class="fa-solid fa-eye"></i>
+                        <div class="form-row auth-form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="signup-email">Email Address</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-envelope input-icon"></i>
+                                    <input type="email" id="signup-email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="signup-phone">Phone Number</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-phone input-icon"></i>
+                                    <input type="tel" id="signup-phone" class="form-input" placeholder="+91 XXXXX XXXXX" required autocomplete="tel">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row auth-form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="signup-password">Password</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-lock input-icon"></i>
+                                    <input type="password" id="signup-password" class="form-input" placeholder="Create password" required autocomplete="new-password">
+                                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signup-password', this)" aria-label="Toggle password visibility">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="signup-confirm">Confirm Password</label>
+                                <div class="input-icon-wrap">
+                                    <i class="fa-solid fa-shield-halved input-icon"></i>
+                                    <input type="password" id="signup-confirm" class="form-input" placeholder="Confirm password" required autocomplete="new-password">
+                                    <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signup-confirm', this)" aria-label="Toggle password visibility">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row-between auth-options-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" class="form-checkbox" required>
+                                <span>I agree to the <a href="coming-soon.html" class="form-link">Terms & Conditions</a></span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block auth-submit-btn">
+                            <i class="fa-solid fa-user-plus"></i> Create Account
                         </button>
+                    </form>
+
+                    <div class="auth-divider">
+                        <span class="auth-divider-line"></span>
+                        <span class="auth-divider-text">or sign up with</span>
+                        <span class="auth-divider-line"></span>
                     </div>
+
+                    <!-- Social Login -->
+                    <div class="social-login-grid" id="social-login"></div>
+
+                    <p class="auth-footer-text">
+                        Already have an account? <a href="login.html" class="form-link">Sign In</a>
+                    </p>
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="signup-confirm">Confirm Password</label>
-                    <div class="input-icon-wrap">
-                        <i class="fa-solid fa-shield-halved input-icon"></i>
-                        <input type="password" id="signup-confirm" class="form-input" placeholder="Confirm your password" required autocomplete="new-password">
-                        <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signup-confirm', this)" aria-label="Toggle password visibility">
-                            <i class="fa-solid fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="form-row-between">
-                    <label class="checkbox-label">
-                        <input type="checkbox" class="form-checkbox" required>
-                        <span>I agree to the <a href="coming-soon.html" class="form-link">Terms & Conditions</a></span>
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-block auth-submit-btn">
-                    <i class="fa-solid fa-user-plus"></i> Create Account
-                </button>
-            </form>
-
-            <p class="auth-footer-text">
-                Already have an account? <a href="login.html" class="form-link">Sign In</a>
-            </p>
+            </main>
         </div>
     </div>
 

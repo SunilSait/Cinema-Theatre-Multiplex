@@ -6,9 +6,10 @@
 /* ----------------------------------------------------------
    LOGO SVG
    ---------------------------------------------------------- */
-const LOGO_SVG = `<svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E50914"/><stop offset="100%" stop-color="#B20710"/></linearGradient></defs>
-  <rect width="100" height="100" rx="18" fill="url(#logoBg)"/>
+function getLogoSVG(gradId = 'logoBg') {
+  return `<svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#5B21B6"/></linearGradient></defs>
+  <rect width="100" height="100" rx="18" fill="url(#${gradId})"/>
   <circle cx="50" cy="50" r="28" fill="none" stroke="white" stroke-width="3.5"/>
   <circle cx="50" cy="50" r="8" fill="white"/>
   <circle cx="50" cy="26" r="5" fill="none" stroke="white" stroke-width="2.5"/>
@@ -20,6 +21,8 @@ const LOGO_SVG = `<svg width="38" height="38" viewBox="0 0 100 100" fill="none" 
   <circle cx="33" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
   <circle cx="67" cy="67" r="4" fill="none" stroke="white" stroke-width="2"/>
 </svg>`;
+}
+const LOGO_SVG = getLogoSVG('logoBg');
 
 /* ----------------------------------------------------------
    SOCIAL AUTH SVGs
@@ -48,8 +51,7 @@ const NAV_LINKS = [
   { text: 'About', href: 'about.html' },
   { text: 'Showtimes', href: 'showtimes.html' },
   { text: 'Coming Soon', href: 'coming-soon-movies.html' },
-  { text: 'Contact', href: 'contact.html' },
-  { text: 'Dashboard', href: 'dashboard.html' }
+  { text: 'Contact', href: 'contact.html' }
 ];
 
 /* ----------------------------------------------------------
@@ -173,7 +175,7 @@ function renderNavbar() {
       <div class="navbar-container">
         <!-- Brand -->
         <a href="index.html" class="navbar-brand">
-          ${LOGO_SVG}
+          ${getLogoSVG('logoBgNav')}
           <div class="brand-text">
             <span class="brand-top">Cinema Theatre</span>
             <span class="brand-bottom">CineVerse</span>
@@ -194,15 +196,15 @@ function renderNavbar() {
 
           <!-- RTL Toggle -->
           <button class="nav-toggle-btn rtl-btn" onclick="toggleRTL()" title="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}" aria-label="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}">
-            <i class="fa-solid fa-right-left rtl-toggle-icon" aria-hidden="true"></i>
+            <span class="rtl-toggle-text">${isRTL ? 'LTR' : 'RTL'}</span>
           </button>
 
           <!-- CTA Buttons -->
-          <a href="login.html" class="btn btn-primary btn-sm nav-cta-btn">Sign In</a>
+          <a href="dashboard.html" class="btn btn-primary btn-sm nav-cta-btn">Dashboard</a>
           <a href="signup.html" class="btn btn-secondary btn-sm nav-cta-btn">Sign Up</a>
 
           <!-- Mobile Hamburger -->
-          <button class="hamburger-btn" id="hamburger-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+          <button class="hamburger-btn" id="hamburger-btn" onclick="toggleMobileMenu(event)" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
             <i class="fa-solid fa-bars hamburger-icon"></i>
           </button>
         </div>
@@ -214,11 +216,20 @@ function renderNavbar() {
           ${mobileNavLinksHTML}
         </div>
         <div class="mobile-menu-actions">
-          <a href="login.html" class="btn btn-primary btn-block">Sign In</a>
+          <a href="dashboard.html" class="btn btn-primary btn-block">Dashboard</a>
           <a href="signup.html" class="btn btn-secondary btn-block">Sign Up</a>
+        </div>
+        <div class="mobile-menu-toggles">
+          <button onclick="toggleDarkMode()" class="nav-toggle-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <i class="fa-solid ${isDark ? 'fa-sun' : 'fa-moon'} dark-toggle-icon"></i>
+          </button>
+          <button onclick="toggleRTL()" class="nav-toggle-btn rtl-btn" title="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}" aria-label="${isRTL ? 'Switch to LTR' : 'Switch to RTL'}">
+            <span class="rtl-toggle-text">${isRTL ? 'LTR' : 'RTL'}</span>
+          </button>
         </div>
       </div>
     </nav>
+    <div class="mobile-backdrop" id="mobile-backdrop" onclick="toggleMobileMenu(event)"></div>
   `;
 
   initNavbarScroll();
@@ -227,12 +238,32 @@ function renderNavbar() {
 /* ----------------------------------------------------------
    Mobile Menu Toggle
    ---------------------------------------------------------- */
-function toggleMobileMenu() {
+function closeMobileMenu() {
   const menu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-backdrop');
+  const btn = document.getElementById('hamburger-btn');
+  if (menu) menu.classList.remove('open');
+  if (backdrop) backdrop.classList.remove('open');
+  if (btn) {
+    btn.setAttribute('aria-expanded', 'false');
+    const icon = btn.querySelector('.hamburger-icon');
+    if (icon) icon.className = 'fa-solid fa-bars hamburger-icon';
+  }
+}
+
+function toggleMobileMenu(e) {
+  if (e && e.stopPropagation) {
+    e.stopPropagation();
+  }
+  const menu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-backdrop');
   const btn = document.getElementById('hamburger-btn');
   if (!menu || !btn) return;
 
-  const isOpen = menu.classList.toggle('open');
+  const isOpen = !menu.classList.contains('open');
+  menu.classList.toggle('open', isOpen);
+  if (backdrop) backdrop.classList.toggle('open', isOpen);
+  btn.setAttribute('aria-expanded', String(isOpen));
   const icon = btn.querySelector('.hamburger-icon');
   if (icon) {
     icon.className = isOpen
@@ -240,6 +271,29 @@ function toggleMobileMenu() {
       : 'fa-solid fa-bars hamburger-icon';
   }
 }
+
+document.addEventListener('click', function (e) {
+  const menu = document.getElementById('mobile-menu');
+  const btn = document.getElementById('hamburger-btn');
+  if (!menu || !menu.classList.contains('open')) return;
+
+  if (btn && (btn === e.target || btn.contains(e.target))) return;
+  if (e.target.closest && e.target.closest('.mobile-nav-link, .mobile-menu-actions a')) {
+    closeMobileMenu();
+    return;
+  }
+  if (menu.contains(e.target)) return;
+
+  closeMobileMenu();
+});
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    closeMobileMenu();
+    closeDashboardSidebar();
+    if (typeof closeLogoutModal === 'function') closeLogoutModal();
+  }
+});
 
 /* ----------------------------------------------------------
    Navbar Scroll Effect
@@ -289,7 +343,7 @@ function renderFooter() {
             <!-- Column 1 — Brand & Socials -->
             <div class="footer-col footer-brand-col">
               <a href="index.html" class="footer-brand">
-                ${LOGO_SVG}
+                ${getLogoSVG('logoBgFooter')}
                 <div class="brand-text">
                   <span class="brand-top">Cinema Theatre</span>
                   <span class="brand-bottom">CineVerse</span>
@@ -424,17 +478,65 @@ function renderBackToTop() {
    SCROLL ANIMATIONS (Intersection Observer)
    ========================================================== */
 function initScrollAnimations() {
+  const staggerContainers = [
+    '.movies-scroll-row', '.features-grid', '.formats-grid', '.upcoming-grid',
+    '.testimonials-grid', '.offers-grid', '.stats-grid', '.grid-3',
+    '.hero-glass-cards', '.showcase-small-grid', '.journey-timeline',
+    '.panoramic-badges', '.pricing-grid', '.dp-side', '.food-grid',
+    '.social-grid', '.mv-grid', '.team-grid', '.bento-grid', '.awards-grid',
+    '.showtime-movies-list', '.screen-info-grid', '.steps-grid', '.poll-grid',
+    '.trailers-grid', '.release-timeline', '.contact-cards-grid',
+    '.social-connect-grid', '.metrics-grid', '.quick-actions-grid',
+    '.dash-movies-grid'
+  ];
+
+  staggerContainers.forEach(selector => {
+    document.querySelectorAll(selector).forEach(container => {
+      const inHiddenTab = Boolean(container.closest('.dash-tab-content:not(.active)'));
+      let idx = 0;
+      Array.from(container.children).forEach(child => {
+        if (child.nodeType !== 1) return;
+        const hasAnimClass = child.matches('.fade-up, .slide-left, .slide-right, .scale-in, [data-animate]');
+        if (!hasAnimClass) {
+          child.classList.add('fade-up');
+        }
+        if (!inHiddenTab && idx > 0) {
+          child.classList.add('stagger-' + Math.min((idx % 4) + 1, 4));
+        }
+        idx += 1;
+      });
+    });
+  });
+
   const animatedElements = document.querySelectorAll(
     '.fade-up, .slide-left, .slide-right, .scale-in, [data-animate]'
   );
 
   if (!animatedElements.length) return;
 
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function revealElement(el) {
+    el.classList.add('animated');
+    if (el.classList.contains('stagger-1') || el.classList.contains('stagger-2') ||
+        el.classList.contains('stagger-3') || el.classList.contains('stagger-4')) {
+      setTimeout(() => {
+        el.classList.remove('stagger-1', 'stagger-2', 'stagger-3', 'stagger-4');
+      }, 900);
+    }
+  }
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    animatedElements.forEach(revealElement);
+    return;
+  }
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('animated');
+          revealElement(entry.target);
           observer.unobserve(entry.target);
         }
       });
@@ -443,6 +545,19 @@ function initScrollAnimations() {
   );
 
   animatedElements.forEach(el => observer.observe(el));
+
+  requestAnimationFrame(() => {
+    const viewH = window.innerHeight || document.documentElement.clientHeight;
+    animatedElements.forEach(el => {
+      if (el.classList.contains('animated')) return;
+      if (el.closest('.dash-tab-content:not(.active)')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.top < viewH * 0.96 && rect.bottom > 0) {
+        revealElement(el);
+        observer.unobserve(el);
+      }
+    });
+  });
 }
 
 /* ==========================================================
@@ -550,7 +665,7 @@ function initHeroSlider(slides, containerId = 'hero-slider') {
   function renderSlide(index) {
     const slide = slides[index];
     container.innerHTML = `
-      <div class="hero-slide" style="background-image: linear-gradient(to right, rgba(15,15,35,0.85), rgba(15,15,35,0.4)), url('${slide.image}');">
+      <div class="hero-slide" style="background-image: linear-gradient(to right, rgba(13,11,26,0.85), rgba(13,11,26,0.4)), url('${slide.image}');">
         <div class="hero-slide-content">
           ${slide.badge ? `<span class="hero-badge">${slide.badge}</span>` : ''}
           <h1 class="hero-title">${slide.title}</h1>
@@ -605,6 +720,8 @@ function initHeroSlider(slides, containerId = 'hero-slider') {
    ========================================================== */
 function initFaqToggle() {
   document.querySelectorAll('.faq-question, .accordion-header').forEach(btn => {
+    if (btn.dataset.faqBound === 'true') return;
+    btn.dataset.faqBound = 'true';
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item, .accordion-item');
       if (!item) return;
@@ -959,7 +1076,6 @@ function initComponents(options = {}) {
 
   // Dashboard has its own layout
   if (isDashboard) {
-    renderBackToTop();
     initScrollAnimations();
     initCounterAnimation();
     initTabs();

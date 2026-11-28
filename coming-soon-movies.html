@@ -15,7 +15,7 @@
 
 <main>
     <!-- ===== 1. HERO ===== -->
-    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(26,26,46,0.9), rgba(26,26,46,0.6)), url('https://picsum.photos/seed/cs-hero-cv/1600/700');">
+    <section class="page-hero" style="background-image: linear-gradient(to bottom, rgba(24,20,44,0.9), rgba(24,20,44,0.6)), url('https://picsum.photos/seed/cs-hero-cv/1600/700');">
         <div class="container text-center">
             <span class="hero-badge fade-up"><i class="fa-solid fa-clapperboard"></i> Coming Soon</span>
             <h1 class="page-hero-title fade-up">Movies <span class="text-primary">Worth Waiting For</span></h1>
@@ -33,25 +33,42 @@
         <div class="container">
             <div class="featured-upcoming fade-up">
                 <div class="featured-upcoming-poster">
-                    <img src="https://picsum.photos/seed/cs-feat-cv/600/800" alt="Eclipse Protocol" loading="lazy">
-                    <div class="featured-play-btn" onclick="showToast('Trailer coming soon!','info')">
+                    <img src="assets/images/eclipse-protocol-poster.svg" alt="Eclipse Protocol">
+                    <span class="featured-poster-tag"><i class="fa-solid fa-film"></i> IMAX 3D Premiere</span>
+                    <button type="button" class="featured-play-btn" aria-label="Play Eclipse Protocol Trailer" onclick="showToast('Trailer coming soon!','info')">
                         <i class="fa-solid fa-play"></i>
+                    </button>
+                    <div class="featured-poster-caption">
+                        <span>Jan 15, 2027</span>
+                        <span>02:24 Teaser</span>
                     </div>
                 </div>
                 <div class="featured-upcoming-info">
                     <span class="section-badge"><i class="fa-solid fa-fire"></i> Most Anticipated</span>
                     <h2 class="section-title">Eclipse Protocol</h2>
-                    <div class="movie-meta-tags" style="margin-bottom:1rem;">
+                    <div class="movie-meta-tags">
                         <span class="genre-tag">Sci-Fi</span>
                         <span class="genre-tag">Thriller</span>
                         <span class="format-pill imax">IMAX 3D</span>
                     </div>
-                    <p>When a rogue AI threatens to plunge the world into eternal night, a team of scientists and soldiers must race against time to decode an ancient signal from the stars. Directed by award-winning filmmaker Rohit Nair, this epic combines heart-pounding action with mind-bending science.</p>
+                    <p class="featured-synopsis">When a rogue AI threatens to plunge the world into eternal night, a team of scientists and soldiers must race against time to decode an ancient signal from the stars. Directed by award-winning filmmaker Rohit Nair, this epic combines heart-pounding action with mind-bending science.</p>
                     <div class="featured-meta-row">
-                        <div class="featured-meta-item"><i class="fa-solid fa-calendar"></i> <strong>Release:</strong> Jan 15, 2027</div>
-                        <div class="featured-meta-item"><i class="fa-solid fa-clock"></i> <strong>Runtime:</strong> 2h 35m</div>
-                        <div class="featured-meta-item"><i class="fa-solid fa-language"></i> <strong>Language:</strong> English, Hindi</div>
-                        <div class="featured-meta-item"><i class="fa-solid fa-user-tie"></i> <strong>Director:</strong> Rohit Nair</div>
+                        <div class="featured-meta-item">
+                            <span class="featured-meta-icon"><i class="fa-solid fa-calendar"></i></span>
+                            <div><small>Release</small><strong>Jan 15, 2027</strong></div>
+                        </div>
+                        <div class="featured-meta-item">
+                            <span class="featured-meta-icon"><i class="fa-solid fa-clock"></i></span>
+                            <div><small>Runtime</small><strong>2h 35m</strong></div>
+                        </div>
+                        <div class="featured-meta-item">
+                            <span class="featured-meta-icon"><i class="fa-solid fa-language"></i></span>
+                            <div><small>Language</small><strong>English, Hindi</strong></div>
+                        </div>
+                        <div class="featured-meta-item">
+                            <span class="featured-meta-icon"><i class="fa-solid fa-user-tie"></i></span>
+                            <div><small>Director</small><strong>Rohit Nair</strong></div>
+                        </div>
                     </div>
                     <div class="countdown-row" id="featured-countdown"></div>
                     <div class="featured-actions">
@@ -295,7 +312,7 @@
     </section>
 
     <!-- ===== 7. NEWSLETTER SIGNUP ===== -->
-    <section class="cta-banner" style="background-image: linear-gradient(rgba(26,26,46,0.95), rgba(26,26,46,0.9)), url('https://picsum.photos/seed/cs-news-cv/1600/400');">
+    <section class="cta-banner" style="background-image: linear-gradient(rgba(24,20,44,0.95), rgba(24,20,44,0.9)), url('https://picsum.photos/seed/cs-news-cv/1600/400');">
         <div class="container text-center">
             <h2 class="cta-title fade-up">Never Miss a Premiere</h2>
             <p class="cta-desc fade-up">Subscribe to our newsletter and be the first to know about new releases, exclusive early-access screenings, and special offers.</p>
