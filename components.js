@@ -881,19 +881,51 @@ function initTableSearch(inputId, tableId) {
 }
 
 /* ==========================================================
-   PARALLAX EFFECT (subtle)
+   PARALLAX EFFECT (subtle viewport-centered rAF)
    ========================================================== */
 function initParallax() {
   const elements = document.querySelectorAll('[data-parallax]');
   if (!elements.length) return;
 
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
+  const prefersReducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  let ticking = false;
+
+  function updateParallax() {
+    ticking = false;
+    const viewH = window.innerHeight || document.documentElement.clientHeight;
+    if (!viewH) return;
+
     elements.forEach(el => {
-      const speed = parseFloat(el.getAttribute('data-parallax')) || 0.3;
-      el.style.transform = `translateY(${scrollY * speed}px)`;
+      const target = el.closest('.luxury-showcase-grid') || el.parentElement || el;
+      const rect = target.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > viewH + 120) return;
+
+      const centerOffset = ((rect.top + rect.height / 2) - (viewH / 2)) / viewH;
+      const clamped = Math.max(-1, Math.min(1, centerOffset));
+      const range = parseFloat(el.getAttribute('data-parallax')) || 20;
+      const shift = (clamped * range).toFixed(2);
+
+      if (el.getAttribute('data-parallax-mode') === 'var') {
+        el.style.setProperty('--parallax-y', `${shift}px`);
+      } else {
+        el.style.transform = `translate3d(0, ${shift}px, 0)`;
+      }
     });
-  }, { passive: true });
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  updateParallax();
 }
 
 /* ==========================================================
@@ -1043,6 +1075,63 @@ function filterCards(filterValue, containerSelector = '.cards-grid', cardSelecto
 }
 
 /* ==========================================================
+   UPCOMING FILM PREMIERES — LIVE COUNTDOWNS & REMINDERS
+   ========================================================== */
+function initPremiereCountdowns() {
+  const cards = document.querySelectorAll('.premiere-card[data-release]');
+  if (!cards.length) return;
+
+  function renderAll() {
+    const now = Date.now();
+    cards.forEach(card => {
+      const targetStr = card.getAttribute('data-release');
+      const targetMs = new Date(targetStr).getTime();
+      const box = card.querySelector('[data-premiere-countdown]');
+      if (!box || Number.isNaN(targetMs)) return;
+
+      const diff = targetMs - now;
+      if (diff <= 0) {
+        box.innerHTML = '<span class="premiere-cd-label"><i class="fa-solid fa-film"></i> Now Playing</span>';
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      const dEl = box.querySelector('.pc-days');
+      const hEl = box.querySelector('.pc-hours');
+      const mEl = box.querySelector('.pc-mins');
+      const sEl = box.querySelector('.pc-secs');
+      if (dEl) dEl.textContent = `${String(d).padStart(2, '0')}d`;
+      if (hEl) hEl.textContent = `${String(h).padStart(2, '0')}h`;
+      if (mEl) mEl.textContent = `${String(m).padStart(2, '0')}m`;
+      if (sEl) sEl.textContent = `${String(s).padStart(2, '0')}s`;
+    });
+  }
+
+  renderAll();
+  setInterval(renderAll, 1000);
+}
+
+function togglePremiereReminder(btn, title) {
+  if (!btn) return;
+  const active = btn.classList.toggle('is-reminded');
+  btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  const icon = btn.querySelector('i');
+  const text = btn.querySelector('span');
+  if (icon) icon.className = active ? 'fa-solid fa-check' : 'fa-regular fa-bell';
+  if (text) text.textContent = active ? 'Reminder Set' : 'Notify Me';
+  showToast(
+    active
+      ? `Reminder set! You'll be notified when ${title} premieres.`
+      : `Reminder removed for ${title}.`,
+    active ? 'success' : 'info'
+  );
+}
+
+/* ==========================================================
    INITIALIZE ALL (called by pages)
    ========================================================== */
 function initComponents(options = {}) {
@@ -1095,6 +1184,7 @@ function initComponents(options = {}) {
   initSmoothScroll();
   initParallax();
   initPricingToggle();
+  initPremiereCountdowns();
 }
 
 /* ==========================================================

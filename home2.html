@@ -13,8 +13,8 @@
 <body data-auto-init="true">
 <div id="navbar-placeholder"></div>
 <main>
-    <!-- 1. CINEMATIC PARALLAX HERO -->
-    <section class="hero-section hero-premium" style="background-image: linear-gradient(135deg, rgba(13,11,26,0.95) 0%, rgba(124,58,237,0.2) 50%, rgba(13,11,26,0.85) 100%), url('assets/images/home2-hero-lobby.jpg'); min-height: 100vh;">
+    <!-- 1. CINEMATIC HERO -->
+    <section class="hero-section hero-premium">
         <div class="hero-slide-content text-center">
             <span class="hero-badge"><i class="fa-solid fa-crown"></i> Premium Experience</span>
             <h1 class="hero-title" style="font-size: clamp(2.5rem, 6vw, 4.2rem);">The <span class="text-primary">Ultimate</span> Cinema Experience</h1>
@@ -315,6 +315,50 @@
 </main>
 <div id="footer-placeholder"></div>
 <script src="components.js"></script>
-<script>document.addEventListener('DOMContentLoaded', function() { initComponents(); });</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initComponents();
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+        document.querySelectorAll('.social-card').forEach(card => {
+            let rafId = null;
+
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('is-tilting');
+            });
+
+            card.addEventListener('mousemove', (e) => {
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width;
+                    const py = (e.clientY - rect.top) / rect.height;
+                    const nx = px - 0.5;
+                    const ny = py - 0.5;
+
+                    card.style.setProperty('--rx', `${(-ny * 16).toFixed(2)}deg`);
+                    card.style.setProperty('--ry', `${(nx * 16).toFixed(2)}deg`);
+                    card.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+                    card.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+                    card.style.setProperty('--px', `${(-nx * 16).toFixed(2)}px`);
+                    card.style.setProperty('--py', `${(-ny * 16).toFixed(2)}px`);
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                if (rafId) cancelAnimationFrame(rafId);
+                card.classList.remove('is-tilting');
+                card.style.removeProperty('--rx');
+                card.style.removeProperty('--ry');
+                card.style.removeProperty('--gx');
+                card.style.removeProperty('--gy');
+                card.style.removeProperty('--px');
+                card.style.removeProperty('--py');
+            });
+        });
+    }
+});
+</script>
 </body>
 </html>

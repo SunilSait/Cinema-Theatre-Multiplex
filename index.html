@@ -17,29 +17,56 @@
 <div id="navbar-placeholder"></div>
 
 <main>
-    <!-- ===== 1. HERO SLIDER ===== -->
-    <section class="hero-section" id="hero-slider">
-        <div class="hero-slide active" style="background-image: linear-gradient(to right, rgba(13,11,26,0.9), rgba(13,11,26,0.3)), url('assets/images/hero-cinema.jpg');">
+    <!-- ===== 1. HERO SPLIT SHOWCASE ===== -->
+    <section class="hero-section hero-premium-split" id="hero-slider">
+        <div class="hero-slide active">
             <div class="hero-slide-content">
-                <span class="hero-badge"><i class="fa-solid fa-star"></i> Now Showing</span>
-                <h1 class="hero-title">Experience Cinema <span class="text-primary">Like Never Before</span></h1>
-                <p class="hero-subtitle">Immerse yourself in stunning visuals with Dolby Atmos sound, laser projection, and luxurious recliner seating at CineVerse — where every frame tells a story.</p>
-                <div class="hero-actions">
-                    <a href="showtimes.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-ticket"></i> Book Tickets</a>
-                    <a href="showtimes.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-calendar-days"></i> View Showtimes</a>
-                </div>
-                <div class="hero-stats-row">
-                    <div class="hero-stat-item">
-                        <span class="hero-stat-num" data-count="10" data-suffix="+">10+</span>
-                        <span class="hero-stat-label">Premium Screens</span>
+                <div class="hero-split">
+                    <div class="hero-split-copy">
+                        <span class="hero-badge"><i class="fa-solid fa-star"></i> Now Showing</span>
+                        <h1 class="hero-title">Experience Cinema <span class="text-primary">Like Never Before</span></h1>
+                        <p class="hero-subtitle">Immerse yourself in stunning visuals with Dolby Atmos sound, laser projection, and luxurious recliner seating at CineVerse — where every frame tells a story.</p>
+                        <div class="hero-actions">
+                            <a href="showtimes.html" class="btn btn-primary btn-lg"><i class="fa-solid fa-ticket"></i> Book Tickets</a>
+                            <a href="showtimes.html" class="btn btn-outline-light btn-lg"><i class="fa-solid fa-calendar-days"></i> View Showtimes</a>
+                        </div>
+                        <div class="hero-stats-row">
+                            <div class="hero-stat-item">
+                                <span class="hero-stat-num" data-count="10" data-suffix="+">10+</span>
+                                <span class="hero-stat-label">Premium Screens</span>
+                            </div>
+                            <div class="hero-stat-item">
+                                <span class="hero-stat-num" data-count="500" data-suffix="+">500+</span>
+                                <span class="hero-stat-label">Daily Visitors</span>
+                            </div>
+                            <div class="hero-stat-item">
+                                <span class="hero-stat-num">4K</span>
+                                <span class="hero-stat-label">Dolby Vision</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="hero-stat-item">
-                        <span class="hero-stat-num" data-count="500" data-suffix="+">500+</span>
-                        <span class="hero-stat-label">Daily Visitors</span>
-                    </div>
-                    <div class="hero-stat-item">
-                        <span class="hero-stat-num">4K</span>
-                        <span class="hero-stat-label">Dolby Vision</span>
+
+                    <div class="hero-collage-grid">
+                        <div class="hero-collage-col">
+                            <div class="hero-collage-card hero-collage-short">
+                                <img src="assets/images/hero-imax-cosmic.jpg" alt="CineVerse IMAX Cosmic Screen">
+                                <span class="hero-collage-tag"><i class="fa-solid fa-film"></i> IMAX Laser</span>
+                            </div>
+                            <div class="hero-collage-card hero-collage-tall">
+                                <img src="assets/images/hero-cinema.jpg" alt="Dolby Atmos Cinema Auditorium">
+                                <span class="hero-collage-tag"><i class="fa-solid fa-volume-high"></i> Dolby Atmos</span>
+                            </div>
+                        </div>
+                        <div class="hero-collage-col hero-collage-col-offset">
+                            <div class="hero-collage-card hero-collage-tall">
+                                <img src="assets/images/home2-hero-lobby.jpg" alt="CineVerse Grand Luxury Lobby">
+                                <span class="hero-collage-tag"><i class="fa-solid fa-crown"></i> VIP Lobby</span>
+                            </div>
+                            <div class="hero-collage-card hero-collage-short">
+                                <img src="assets/images/hero-multiplex-hall.jpg" alt="Luxury Recliner Theatre Hall">
+                                <span class="hero-collage-tag"><i class="fa-solid fa-couch"></i> 4DX Recliners</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -173,140 +200,406 @@
         </div>
     </section>
 
-    <!-- ===== 3. WHY CHOOSE US ===== -->
-    <section class="section section-alt">
+    <!-- ===== 3. WHY CHOOSE US — EDITORIAL STORYTELLING ===== -->
+    <section class="section section-alt why-editorial" id="why-cineverse">
         <div class="container">
-            <div class="section-header text-center fade-up">
-                <span class="section-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Why CineVerse</span>
-                <h2 class="section-title">The Ultimate Cinema Experience</h2>
-                <p class="section-desc">Every visit to CineVerse is designed to captivate your senses and transport you into the world on screen.</p>
+            <!-- Editorial Masthead -->
+            <div class="editorial-masthead fade-up">
+                <div class="editorial-masthead-title">
+                    <span class="section-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Why CineVerse</span>
+                    <h2 class="editorial-display-title">Cinema, <span class="text-primary">Elevated</span> Beyond the Frame.</h2>
+                </div>
             </div>
-            <div class="features-grid">
-                <div class="feature-card fade-up">
-                    <div class="feature-icon"><i class="fa-solid fa-display"></i></div>
-                    <h3>Premium Screens</h3>
-                    <p>Crystal-clear 4K laser projection on screens up to 72 feet wide, delivering sharp clarity in every row.</p>
+
+            <!-- Swapped Two-Panel Editorial Chapters (01–04) -->
+            <div class="editorial-chapters">
+                <!-- 01. Premium Screens (Photo Left | Copy Right) -->
+                <article class="ed-chapter-spread">
+                    <div class="ed-media-frame slide-left">
+                        <img src="assets/images/why-screens.jpg" alt="72-foot curved 4K RGB laser cinema screen" loading="lazy">
+                        <span class="ed-float-label ed-float-tl"><i class="fa-solid fa-display"></i> Dual 4K RGB Laser</span>
+                        <div class="ed-float-stat ed-float-br">
+                            <strong data-count="72" data-suffix="ft">0</strong>
+                            <span>Curved Canvas</span>
+                        </div>
+                    </div>
+                    <div class="ed-copy-panel slide-right">
+                        <span class="ed-index" aria-hidden="true">01</span>
+                        <span class="ed-eyebrow">Visual Architecture</span>
+                        <h3>Premium Screens</h3>
+                        <p>Dual-laser 4K projection paints luminous HDR highlights and deep obsidian blacks across towering curved canvases calibrated for effortless edge-to-edge clarity from any row.</p>
+                        <div class="ed-chapter-metrics">
+                            <div class="ed-mini-stat">
+                                <strong data-count="60" data-suffix=" fps">0</strong>
+                                <span>High Frame Rate</span>
+                            </div>
+                            <div class="ed-mini-stat">
+                                <strong data-count="100" data-suffix="%">0</strong>
+                                <span>DCI-P3 Color</span>
+                            </div>
+                        </div>
+                        <a href="showtimes.html" class="btn btn-outline btn-sm ed-chapter-cta">Explore Formats <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- 02. Dolby Atmos Sound (Copy Left | Photo Right) -->
+                <article class="ed-chapter-spread ed-chapter-spread-reverse">
+                    <div class="ed-copy-panel slide-left">
+                        <span class="ed-index" aria-hidden="true">02</span>
+                        <span class="ed-eyebrow">360° Soundscape</span>
+                        <h3>Dolby Atmos Sound</h3>
+                        <p>128 individually addressable overhead and perimeter speakers move lifelike sound objects through three-dimensional space around your seat with pinpoint precision.</p>
+                        <div class="ed-chapter-metrics">
+                            <div class="ed-mini-stat">
+                                <strong data-count="360" data-suffix="°">0</strong>
+                                <span>Spatial Soundfield</span>
+                            </div>
+                            <div class="ed-mini-stat">
+                                <strong data-count="100" data-suffix="%">0</strong>
+                                <span>Acoustic Calibration</span>
+                            </div>
+                        </div>
+                        <a href="showtimes.html" class="btn btn-outline btn-sm ed-chapter-cta">View Audio Halls <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="ed-media-frame slide-right">
+                        <img src="assets/images/why-atmos.jpg" alt="Dolby Atmos surround sound auditorium acoustics" loading="lazy">
+                        <span class="ed-float-label ed-float-tl"><i class="fa-solid fa-volume-high"></i> Spatial 3D Audio</span>
+                        <div class="ed-float-stat ed-float-br">
+                            <strong data-count="128">0</strong>
+                            <span>Speakers Per Hall</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 03. Luxury Recliners (Photo Left | Copy Right) -->
+                <article class="ed-chapter-spread">
+                    <div class="ed-media-frame slide-left">
+                        <img src="assets/images/why-recliners.jpg" alt="Heated leather luxury cinema recliners with tables" loading="lazy">
+                        <span class="ed-float-label ed-float-tl"><i class="fa-solid fa-couch"></i> Heated + USB-C</span>
+                        <div class="ed-float-stat ed-float-br">
+                            <strong data-count="2000" data-suffix="+">0</strong>
+                            <span>Plush VIP Seats</span>
+                        </div>
+                    </div>
+                    <div class="ed-copy-panel slide-right">
+                        <span class="ed-index" aria-hidden="true">03</span>
+                        <span class="ed-eyebrow">Ergonomic Craft</span>
+                        <h3>Luxury Recliners</h3>
+                        <p>Heated supple leather seating pairs whisper-quiet motorized headrests with wide armrests, walnut swivel tables, and built-in fast charging for every showtime.</p>
+                        <div class="ed-chapter-metrics">
+                            <div class="ed-mini-stat">
+                                <strong data-count="155" data-suffix="°">0</strong>
+                                <span>Power Recline Angle</span>
+                            </div>
+                            <div class="ed-mini-stat">
+                                <strong data-count="100" data-suffix="%">0</strong>
+                                <span>Heated Leather</span>
+                            </div>
+                        </div>
+                        <a href="showtimes.html" class="btn btn-outline btn-sm ed-chapter-cta">Book VIP Seating <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <!-- 04. Gourmet Snacks & Dining (Copy Left | Photo Right) -->
+                <article class="ed-chapter-spread ed-chapter-spread-reverse">
+                    <div class="ed-copy-panel slide-left">
+                        <span class="ed-index" aria-hidden="true">04</span>
+                        <span class="ed-eyebrow">In-Seat Culinary</span>
+                        <h3>Gourmet Snacks &amp; Dining</h3>
+                        <p>Skip concession queues forever. Order truffle-butter popcorn, spicy loaded nachos, Wagyu sliders, and botanical mocktails delivered silently to your seat.</p>
+                        <div class="ed-chapter-metrics">
+                            <div class="ed-mini-stat">
+                                <strong data-count="100" data-suffix="%">0</strong>
+                                <span>Made to Order</span>
+                            </div>
+                            <div class="ed-mini-stat">
+                                <strong data-count="4" data-suffix=" min">0</strong>
+                                <span>Seatside Delivery</span>
+                            </div>
+                        </div>
+                        <a href="home2.html" class="btn btn-outline btn-sm ed-chapter-cta">Explore Dining Menu <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="ed-media-frame slide-right">
+                        <img src="assets/images/why-snacks.jpg" alt="Gourmet cinema popcorn buckets, loaded nachos, and drinks" loading="lazy">
+                        <span class="ed-float-label ed-float-tl"><i class="fa-solid fa-utensils"></i> Silent Seat Delivery</span>
+                        <div class="ed-float-stat ed-float-br">
+                            <strong data-count="35" data-suffix="+">0</strong>
+                            <span>Chef Creations</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 4. PREMIUM EXPERIENCE — LUXURY HOSPITALITY SHOWCASE ===== -->
+    <section class="section luxury-showcase-section" id="premium-experience">
+        <div class="container">
+            <div class="luxury-showcase-grid">
+                <!-- Large Cinematic Auditorium Canvas + Scroll Reveal & Parallax -->
+                <div class="luxury-media-stage">
+                    <div class="luxury-reveal-frame" data-animate>
+                        <div class="luxury-parallax-layer" data-parallax="-22" data-parallax-mode="var">
+                            <img src="assets/images/luxury-auditorium-showcase.jpg" alt="CineVerse flagship luxury VIP cinema auditorium" loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Subtle Top-Left Accolade Pill -->
+                    <div class="luxury-crest-badge fade-up" data-parallax="8" data-parallax-mode="var">
+                        <i class="fa-solid fa-award" aria-hidden="true"></i>
+                        <span>Award Winning — Best Multiplex 2024</span>
+                    </div>
+
+                    <!-- Overlapping Panel 1: Bottom-Left Floating Statistics Mount -->
+                    <div class="luxury-floating-stats fade-up stagger-2" data-parallax="12" data-parallax-mode="var">
+                        <div class="luxury-stat-pill">
+                            <strong data-count="2000" data-suffix="+">0</strong>
+                            <span>VIP Suite Seats</span>
+                        </div>
+                        <span class="luxury-stat-divider" aria-hidden="true"></span>
+                        <div class="luxury-stat-pill">
+                            <strong data-count="98" data-suffix="%">0</strong>
+                            <span>Guest Satisfaction</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="feature-card fade-up">
-                    <div class="feature-icon"><i class="fa-solid fa-volume-high"></i></div>
-                    <h3>Dolby Atmos Sound</h3>
-                    <p>128 individually addressable speakers create a 3D sound field that puts you inside the action with pure precision.</p>
-                </div>
-                <div class="feature-card fade-up">
-                    <div class="feature-icon"><i class="fa-solid fa-couch"></i></div>
-                    <h3>Luxury Recliners</h3>
-                    <p>Heated leather recliners feature power headrests, personal tables, ample legroom, and USB charging.</p>
-                </div>
-                <div class="feature-card fade-up">
-                    <div class="feature-icon"><i class="fa-solid fa-utensils"></i></div>
-                    <h3>Gourmet Snacks</h3>
-                    <p>Enjoy artisan popcorn and chef-crafted meals brought right to your seat with cocktails and mocktails.</p>
+
+                <!-- Overlapping Panel 2: Hospitality Manifesto Card -->
+                <div class="luxury-content-stack">
+                    <div class="luxury-hospitality-card slide-right">
+                        <span class="luxury-eyebrow"><i class="fa-solid fa-gem"></i> Premier Hospitality</span>
+                        <h2 class="luxury-title">Cinema, Crafted as <em>Private Sanctuary</em></h2>
+                        <div class="luxury-rule" aria-hidden="true"></div>
+                        <p class="luxury-narrative">Step out of the ordinary into a five-star cinematic retreat. From valet arrival and quiet lounges to dedicated seat-side concierge care, every evening unfolds effortlessly.</p>
+
+                        <ul class="luxury-amenity-list">
+                            <li>
+                                <i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Private VIP Lounges</strong>
+                                    <small>Complimentary seasonal refreshments</small>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-bell-concierge" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Personal Concierge</strong>
+                                    <small>Tailored guest care throughout</small>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-car" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Valet &amp; Suite Access</strong>
+                                    <small>Reserved arrival &amp; assistive audio</small>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                <div>
+                                    <strong>Premiere Galas</strong>
+                                    <small>Early invitations &amp; red-carpet nights</small>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="luxury-actions">
+                            <a href="about.html" class="btn btn-primary luxury-btn-primary">Discover Our Heritage <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="contact.html" class="btn btn-outline luxury-btn-secondary">Private Screenings</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== 4. EXPERIENCE SPLIT SECTION ===== -->
-    <section class="section">
-        <div class="container">
-            <div class="split-section">
-                <div class="split-media slide-left">
-                    <img src="assets/images/experience-lounge.jpg" alt="Premium cinema experience" loading="lazy">
-                    <div class="split-media-badge">
-                        <i class="fa-solid fa-award"></i>
-                        <div>
-                            <strong>Award Winning</strong>
-                            <small>Best Multiplex 2024</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="split-content slide-right">
-                    <span class="section-badge"><i class="fa-solid fa-gem"></i> Premium Experience</span>
-                    <h2 class="section-title">More Than Just a Movie Theatre</h2>
-                    <p>CineVerse transforms movie-watching into a full sensory journey. From the moment you step into our lobby, you're immersed in an atmosphere of elegance and excitement.</p>
-                    <ul class="check-list">
-                        <li><i class="fa-solid fa-check"></i> Private VIP lounges with complimentary refreshments</li>
-                        <li><i class="fa-solid fa-check"></i> Dedicated concierge for personalized service</li>
-                        <li><i class="fa-solid fa-check"></i> Reserved parking with valet options</li>
-                        <li><i class="fa-solid fa-check"></i> Accessible seating and assistive listening devices</li>
-                        <li><i class="fa-solid fa-check"></i> Exclusive premiere events and red carpet screenings</li>
-                    </ul>
-                    <div class="split-stats-row">
-                        <div class="split-stat">
-                            <span class="split-stat-num" data-count="2000" data-suffix="+">2000+</span>
-                            <span class="split-stat-label">Comfortable Seats</span>
-                        </div>
-                        <div class="split-stat">
-                            <span class="split-stat-num" data-count="98" data-suffix="%">98%</span>
-                            <span class="split-stat-label">Satisfaction Rate</span>
-                        </div>
-                    </div>
-                    <a href="about.html" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> Learn More</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== 5. UPCOMING MOVIES ===== -->
-    <section class="section section-alt">
+    <!-- ===== 5. UPCOMING MOVIES — CINEMATIC PREMIERE GALLERY ===== -->
+    <section class="section section-alt premiere-gallery-section" id="upcoming-premieres">
         <div class="container">
             <div class="section-header text-center fade-up">
                 <span class="section-badge"><i class="fa-solid fa-clock"></i> Coming Soon</span>
-                <h2 class="section-title">Upcoming Releases</h2>
-                <p class="section-desc">Get a sneak peek at the most anticipated movies arriving at CineVerse soon.</p>
+                <h2 class="section-title">Upcoming Film Premieres</h2>
+                <p class="section-desc">Mark your calendar for upcoming theatrical events arriving first in IMAX 4K laser and Dolby Atmos.</p>
             </div>
-            <div class="grid-3">
-                <div class="upcoming-card fade-up">
-                    <div class="upcoming-poster">
-                        <img src="assets/images/poster-nebula-rising.jpg" alt="Nebula Rising" loading="lazy">
-                        <div class="upcoming-overlay">
-                            <span class="release-date"><i class="fa-regular fa-calendar"></i> Dec 15, 2026</span>
+
+            <div class="premiere-grid" id="premiere-grid">
+                <!-- Premiere 1 -->
+                <article class="premiere-card fade-up stagger-1" data-release="2026-12-15T00:00:00">
+                        <img class="premiere-poster-img" src="assets/images/poster-nebula-rising.jpg" alt="Nebula Rising premiere poster" loading="lazy">
+                        <div class="premiere-scrim" aria-hidden="true"></div>
+                        <div class="premiere-top-row">
+                            <div class="premiere-date-hero">
+                                <span class="premiere-day">15</span>
+                                <span class="premiere-month">Dec<br>2026</span>
+                            </div>
+                            <span class="premiere-format-chip">IMAX 4K</span>
                         </div>
-                    </div>
-                    <div class="upcoming-body">
-                        <h3>Nebula Rising</h3>
-                        <div class="movie-meta">
-                            <span class="genre-tag">Sci-Fi</span>
-                            <span class="genre-tag">Action</span>
+                        <div class="premiere-bottom">
+                            <div class="premiere-countdown-bar" data-premiere-countdown aria-label="Time until premiere">
+                                <span class="premiere-cd-label"><i class="fa-solid fa-hourglass-half"></i> Premiere</span>
+                                <span class="premiere-cd-digits">
+                                    <b class="pc-days">--d</b> : <b class="pc-hours">--h</b> : <b class="pc-mins">--m</b> : <b class="pc-secs">--s</b>
+                                </span>
+                            </div>
+                            <h3>Nebula Rising</h3>
+                            <div class="premiere-genres">
+                                <span>Sci-Fi</span>
+                                <span>Action</span>
+                            </div>
+                            <button type="button" class="premiere-notify-btn" onclick="togglePremiereReminder(this, 'Nebula Rising')" aria-pressed="false">
+                                <i class="fa-regular fa-bell"></i> <span>Notify Me</span>
+                            </button>
                         </div>
-                        <button class="btn btn-outline btn-sm btn-block" onclick="showToast('You will be notified when Nebula Rising is released!', 'success')"><i class="fa-solid fa-bell"></i> Notify Me</button>
-                    </div>
+                    </article>
+
+                    <!-- Premiere 2 -->
+                    <article class="premiere-card fade-up stagger-2" data-release="2026-12-22T00:00:00">
+                        <img class="premiere-poster-img" src="assets/images/poster-whispers-in-the-dark.jpg" alt="Whispers in the Dark premiere poster" loading="lazy">
+                        <div class="premiere-scrim" aria-hidden="true"></div>
+                        <div class="premiere-top-row">
+                            <div class="premiere-date-hero">
+                                <span class="premiere-day">22</span>
+                                <span class="premiere-month">Dec<br>2026</span>
+                            </div>
+                            <span class="premiere-format-chip">Dolby Atmos</span>
+                        </div>
+                        <div class="premiere-bottom">
+                            <div class="premiere-countdown-bar" data-premiere-countdown aria-label="Time until premiere">
+                                <span class="premiere-cd-label"><i class="fa-solid fa-hourglass-half"></i> Premiere</span>
+                                <span class="premiere-cd-digits">
+                                    <b class="pc-days">--d</b> : <b class="pc-hours">--h</b> : <b class="pc-mins">--m</b> : <b class="pc-secs">--s</b>
+                                </span>
+                            </div>
+                            <h3>Whispers in the Dark</h3>
+                            <div class="premiere-genres">
+                                <span>Horror</span>
+                                <span>Suspense</span>
+                            </div>
+                            <button type="button" class="premiere-notify-btn" onclick="togglePremiereReminder(this, 'Whispers in the Dark')" aria-pressed="false">
+                                <i class="fa-regular fa-bell"></i> <span>Notify Me</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Premiere 3 -->
+                    <article class="premiere-card fade-up stagger-3" data-release="2027-01-05T00:00:00">
+                        <img class="premiere-poster-img" src="assets/images/poster-golden-harvest.jpg" alt="Golden Harvest premiere poster" loading="lazy">
+                        <div class="premiere-scrim" aria-hidden="true"></div>
+                        <div class="premiere-top-row">
+                            <div class="premiere-date-hero">
+                                <span class="premiere-day">05</span>
+                                <span class="premiere-month">Jan<br>2027</span>
+                            </div>
+                            <span class="premiere-format-chip">Laser 4K</span>
+                        </div>
+                        <div class="premiere-bottom">
+                            <div class="premiere-countdown-bar" data-premiere-countdown aria-label="Time until premiere">
+                                <span class="premiere-cd-label"><i class="fa-solid fa-hourglass-half"></i> Premiere</span>
+                                <span class="premiere-cd-digits">
+                                    <b class="pc-days">--d</b> : <b class="pc-hours">--h</b> : <b class="pc-mins">--m</b> : <b class="pc-secs">--s</b>
+                                </span>
+                            </div>
+                            <h3>Golden Harvest</h3>
+                            <div class="premiere-genres">
+                                <span>Drama</span>
+                                <span>Biography</span>
+                            </div>
+                            <button type="button" class="premiere-notify-btn" onclick="togglePremiereReminder(this, 'Golden Harvest')" aria-pressed="false">
+                                <i class="fa-regular fa-bell"></i> <span>Notify Me</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Premiere 4 -->
+                    <article class="premiere-card fade-up stagger-4" data-release="2027-01-18T00:00:00">
+                        <img class="premiere-poster-img" src="assets/images/premiere-neon-requiem.jpg" alt="Neon Requiem premiere poster" loading="lazy">
+                        <div class="premiere-scrim" aria-hidden="true"></div>
+                        <div class="premiere-top-row">
+                            <div class="premiere-date-hero">
+                                <span class="premiere-day">18</span>
+                                <span class="premiere-month">Jan<br>2027</span>
+                            </div>
+                            <span class="premiere-format-chip">4DX Motion</span>
+                        </div>
+                        <div class="premiere-bottom">
+                            <div class="premiere-countdown-bar" data-premiere-countdown aria-label="Time until premiere">
+                                <span class="premiere-cd-label"><i class="fa-solid fa-hourglass-half"></i> Premiere</span>
+                                <span class="premiere-cd-digits">
+                                    <b class="pc-days">--d</b> : <b class="pc-hours">--h</b> : <b class="pc-mins">--m</b> : <b class="pc-secs">--s</b>
+                                </span>
+                            </div>
+                            <h3>Neon Requiem</h3>
+                            <div class="premiere-genres">
+                                <span>Cyberpunk</span>
+                                <span>Action</span>
+                            </div>
+                            <button type="button" class="premiere-notify-btn" onclick="togglePremiereReminder(this, 'Neon Requiem')" aria-pressed="false">
+                                <i class="fa-regular fa-bell"></i> <span>Notify Me</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Premiere 5 -->
+                    <article class="premiere-card fade-up stagger-1" data-release="2027-02-04T00:00:00">
+                        <img class="premiere-poster-img" src="assets/images/premiere-abyssal-crown.jpg" alt="Abyssal Crown premiere poster" loading="lazy">
+                        <div class="premiere-scrim" aria-hidden="true"></div>
+                        <div class="premiere-top-row">
+                            <div class="premiere-date-hero">
+                                <span class="premiere-day">04</span>
+                                <span class="premiere-month">Feb<br>2027</span>
+                            </div>
+                            <span class="premiere-format-chip">IMAX 3D</span>
+                        </div>
+                        <div class="premiere-bottom">
+                            <div class="premiere-countdown-bar" data-premiere-countdown aria-label="Time until premiere">
+                                <span class="premiere-cd-label"><i class="fa-solid fa-hourglass-half"></i> Premiere</span>
+                                <span class="premiere-cd-digits">
+                                    <b class="pc-days">--d</b> : <b class="pc-hours">--h</b> : <b class="pc-mins">--m</b> : <b class="pc-secs">--s</b>
+                                </span>
+                            </div>
+                            <h3>Abyssal Crown</h3>
+                            <div class="premiere-genres">
+                                <span>Adventure</span>
+                                <span>Mystery</span>
+                            </div>
+                            <button type="button" class="premiere-notify-btn" onclick="togglePremiereReminder(this, 'Abyssal Crown')" aria-pressed="false">
+                                <i class="fa-regular fa-bell"></i> <span>Notify Me</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Premiere 6 -->
+                    <article class="premiere-card fade-up stagger-2" data-release="2027-02-19T00:00:00">
+                        <img class="premiere-poster-img" src="assets/images/premiere-velvet-symphony.jpg" alt="Velvet Symphony premiere poster" loading="lazy">
+                        <div class="premiere-scrim" aria-hidden="true"></div>
+                        <div class="premiere-top-row">
+                            <div class="premiere-date-hero">
+                                <span class="premiere-day">19</span>
+                                <span class="premiere-month">Feb<br>2027</span>
+                            </div>
+                            <span class="premiere-format-chip">Gala Screening</span>
+                        </div>
+                        <div class="premiere-bottom">
+                            <div class="premiere-countdown-bar" data-premiere-countdown aria-label="Time until premiere">
+                                <span class="premiere-cd-label"><i class="fa-solid fa-hourglass-half"></i> Premiere</span>
+                                <span class="premiere-cd-digits">
+                                    <b class="pc-days">--d</b> : <b class="pc-hours">--h</b> : <b class="pc-mins">--m</b> : <b class="pc-secs">--s</b>
+                                </span>
+                            </div>
+                            <h3>Velvet Symphony</h3>
+                            <div class="premiere-genres">
+                                <span>Drama</span>
+                                <span>Thriller</span>
+                            </div>
+                    <button type="button" class="premiere-notify-btn" onclick="togglePremiereReminder(this, 'Velvet Symphony')" aria-pressed="false">
+                        <i class="fa-regular fa-bell"></i> <span>Notify Me</span>
+                    </button>
                 </div>
-                <div class="upcoming-card fade-up">
-                    <div class="upcoming-poster">
-                        <img src="assets/images/poster-whispers-in-the-dark.jpg" alt="Whispers in the Dark" loading="lazy">
-                        <div class="upcoming-overlay">
-                            <span class="release-date"><i class="fa-regular fa-calendar"></i> Dec 22, 2026</span>
-                        </div>
-                    </div>
-                    <div class="upcoming-body">
-                        <h3>Whispers in the Dark</h3>
-                        <div class="movie-meta">
-                            <span class="genre-tag">Horror</span>
-                            <span class="genre-tag">Suspense</span>
-                        </div>
-                        <button class="btn btn-outline btn-sm btn-block" onclick="showToast('You will be notified when Whispers in the Dark is released!', 'success')"><i class="fa-solid fa-bell"></i> Notify Me</button>
-                    </div>
-                </div>
-                <div class="upcoming-card fade-up">
-                    <div class="upcoming-poster">
-                        <img src="assets/images/poster-golden-harvest.jpg" alt="Golden Harvest" loading="lazy">
-                        <div class="upcoming-overlay">
-                            <span class="release-date"><i class="fa-regular fa-calendar"></i> Jan 5, 2027</span>
-                        </div>
-                    </div>
-                    <div class="upcoming-body">
-                        <h3>Golden Harvest</h3>
-                        <div class="movie-meta">
-                            <span class="genre-tag">Drama</span>
-                            <span class="genre-tag">Biography</span>
-                        </div>
-                        <button class="btn btn-outline btn-sm btn-block" onclick="showToast('You will be notified when Golden Harvest is released!', 'success')"><i class="fa-solid fa-bell"></i> Notify Me</button>
-                    </div>
-                </div>
+            </article>
             </div>
-            <div class="text-center" style="margin-top: 2rem;">
-                <a href="coming-soon-movies.html" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> View All Upcoming</a>
+
+            <div class="premiere-footer fade-up">
+                <a href="coming-soon-movies.html" class="btn btn-primary premiere-calendar-btn">View All Upcoming <i class="fa-solid fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -325,11 +618,10 @@
                     <div class="format-card-body">
                         <span class="format-label">IMAX</span>
                         <h3>The IMAX Experience</h3>
-                        <p>72-foot screen with dual 4K laser projection and 12-channel surround sound. See every detail larger than life.</p>
+                        <p>72-foot screen with dual 4K laser projection and 12-channel surround sound for monumental scale.</p>
                         <div class="format-specs">
-                            <span><i class="fa-solid fa-expand"></i> 72ft Screen</span>
-                            <span><i class="fa-solid fa-wand-magic-sparkles"></i> Laser 4K</span>
-                            <span><i class="fa-solid fa-chair"></i> 350 Seats</span>
+                            <span><i class="fa-solid fa-expand"></i> 72ft Dual Laser 4K</span>
+                            <span><i class="fa-solid fa-chair"></i> 350-Seat IMAX Hall</span>
                         </div>
                     </div>
                 </div>
@@ -337,11 +629,11 @@
                     <img src="assets/images/format-dolby-cinema.jpg" alt="Dolby Cinema" loading="lazy">
                     <div class="format-card-body">
                         <span class="format-label">Dolby Cinema</span>
-                        <h3>Dolby Atmos & Vision</h3>
-                        <p>HDR imaging with Dolby Vision and 128-speaker Dolby Atmos for the most vivid cinematic experience.</p>
+                        <h3>Dolby Atmos &amp; Vision</h3>
+                        <p>Vibrant Dolby Vision HDR imaging paired with 128-speaker Dolby Atmos spatial sound precision.</p>
                         <div class="format-specs">
                             <span><i class="fa-solid fa-eye"></i> HDR Dolby Vision</span>
-                            <span><i class="fa-solid fa-volume-high"></i> 128 Speakers</span>
+                            <span><i class="fa-solid fa-volume-high"></i> 128-Speaker Atmos</span>
                         </div>
                     </div>
                 </div>
@@ -350,10 +642,10 @@
                     <div class="format-card-body">
                         <span class="format-label">4DX</span>
                         <h3>4DX Motion Seats</h3>
-                        <p>Motion seats, wind, rain, fog, and scents synchronized with the film for a fully immersive experience.</p>
+                        <p>Synchronized motion seating paired with wind, rain, fog, and scents for full sensory action.</p>
                         <div class="format-specs">
                             <span><i class="fa-solid fa-wind"></i> Environmental FX</span>
-                            <span><i class="fa-solid fa-arrows-up-down"></i> Motion Seats</span>
+                            <span><i class="fa-solid fa-arrows-up-down"></i> Synced Motion Seats</span>
                         </div>
                     </div>
                 </div>
@@ -362,10 +654,10 @@
                     <div class="format-card-body">
                         <span class="format-label">Standard</span>
                         <h3>Classic Cinema</h3>
-                        <p>Premium digital projection with 7.1 surround sound and comfortable stadium seating at an affordable price.</p>
+                        <p>Crisp digital projection paired with 7.1 surround sound and comfortable stadium-tiered seating.</p>
                         <div class="format-specs">
-                            <span><i class="fa-solid fa-display"></i> Digital 2K</span>
-                            <span><i class="fa-solid fa-volume-high"></i> 7.1 Surround</span>
+                            <span><i class="fa-solid fa-display"></i> Digital 2K Screen</span>
+                            <span><i class="fa-solid fa-volume-high"></i> 7.1 Surround Sound</span>
                         </div>
                     </div>
                 </div>
