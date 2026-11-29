@@ -12,6 +12,7 @@
    CSS CUSTOM PROPERTIES — LIGHT MODE (default)
    ========================================================== */
 :root {
+  color-scheme: light;
   /* Brand */
   --primary: #7C3AED;
   --primary-hover: #6D28D9;
@@ -89,6 +90,7 @@
    DARK MODE CUSTOM PROPERTIES
    ========================================================== */
 .dark {
+  color-scheme: dark;
   --bg: #0D0B1A;
   --bg-alt: #17142B;
   --surface: #17142B;
@@ -963,6 +965,107 @@ html:not(.dark) body:has(.hero-premium-split, .hero-premium) .navbar:not(.scroll
   position: relative;
   z-index: 3;
   padding: calc(var(--navbar-height) + 28px) var(--container-px) 44px;
+}
+
+.hero2-bg-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  --hx: 68%;
+  --hy: 48%;
+}
+
+[dir="rtl"] .hero2-bg-fx {
+  --hx: 32%;
+}
+
+.hero2-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(76px);
+  will-change: transform, opacity;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero2-aurora--left {
+  width: clamp(320px, 44vw, 620px);
+  height: clamp(320px, 44vw, 620px);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, rgba(167, 139, 250, 0.06) 52%, transparent 74%);
+  transform: translate3d(calc(var(--hpx, 0) * -28px), calc(var(--hpy, 0) * -22px), 0);
+  animation: hero2AuroraBreath 11s ease-in-out infinite alternate;
+}
+
+.hero2-aurora--right {
+  width: clamp(360px, 48vw, 680px);
+  height: clamp(360px, 48vw, 680px);
+  right: 2%;
+  bottom: -14%;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.24) 0%, rgba(124, 58, 237, 0.08) 54%, transparent 74%);
+  transform: translate3d(calc(var(--hpx, 0) * 30px), calc(var(--hpy, 0) * 24px), 0);
+  animation: hero2AuroraBreath 14s ease-in-out infinite alternate-reverse;
+}
+
+.dark .hero2-aurora--left {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.32) 0%, rgba(91, 33, 182, 0.12) 52%, transparent 74%);
+}
+
+.dark .hero2-aurora--right {
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.28) 0%, rgba(124, 58, 237, 0.14) 52%, transparent 74%);
+}
+
+@keyframes hero2AuroraBreath {
+  0% { opacity: 0.78; scale: 0.96; }
+  100% { opacity: 1; scale: 1.07; }
+}
+
+.hero2-acoustic-lattice {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(124, 58, 237, 0.3) 1.25px, transparent 1.45px);
+  background-size: 28px 28px;
+  background-position: center center;
+  mask-image: radial-gradient(500px circle at var(--hx, 68%) var(--hy, 48%), rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 48%, rgba(0, 0, 0, 0.14) 100%);
+  -webkit-mask-image: radial-gradient(500px circle at var(--hx, 68%) var(--hy, 48%), rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 48%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+.dark .hero2-acoustic-lattice {
+  background-image: radial-gradient(circle, rgba(167, 139, 250, 0.42) 1.25px, transparent 1.45px);
+}
+
+.hero2-cursor-torch {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    560px circle at var(--hx, 68%) var(--hy, 48%),
+    rgba(124, 58, 237, 0.13) 0%,
+    rgba(167, 139, 250, 0.05) 44%,
+    transparent 74%
+  );
+  transition: background 0.15s ease-out;
+}
+
+.dark .hero2-cursor-torch {
+  background: radial-gradient(
+    580px circle at var(--hx, 68%) var(--hy, 48%),
+    rgba(139, 92, 246, 0.24) 0%,
+    rgba(167, 139, 250, 0.09) 42%,
+    transparent 74%
+  );
+}
+
+.hero2-particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .hero-cinema-canvas,
@@ -7152,6 +7255,20 @@ div.cta-banner .btn-outline-light:hover {
   cursor: pointer;
 }
 
+.form-input[type="date"] {
+  cursor: pointer;
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity var(--transition-fast);
+}
+
+.form-input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
 .form-row { display: flex; gap: 16px; }
 .form-row .form-group { flex: 1; }
 
@@ -7973,9 +8090,10 @@ body.auth-page {
 .sidebar-link i { font-size: 1rem; width: 20px; text-align: center; }
 
 .sidebar-footer { padding: 12px; border-top: 1px solid var(--surface-border); }
-.sidebar-logout { color: var(--text-secondary); }
-.sidebar-logout:hover { background: var(--primary-light); color: var(--primary); }
-.dark .sidebar-logout:hover { color: #A78BFA; }
+.sidebar-logout { color: #DC2626; }
+.sidebar-logout:hover { background: var(--error-light); color: #B91C1C; }
+.dark .sidebar-logout { color: var(--danger); }
+.dark .sidebar-logout:hover { background: rgba(239, 68, 68, 0.14); color: #F87171; }
 
 .sidebar-overlay {
   display: none;
@@ -9480,6 +9598,7 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
   .hero-premium .hero-actions,
   .hero-premium .hero-glass-cards,
   .hero-lens-ring,
+  .hero2-aurora,
   .suites-visual-stage.is-switching .suites-media-box img {
     animation: none !important;
   }
@@ -9490,6 +9609,7 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
   .hero-lens-ring {
     transform: translate(-50%, -50%) !important;
   }
+  .hero2-aurora,
   .hero-deck-card.is-front {
     transform: none !important;
   }
@@ -10011,7 +10131,7 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
 
   .showtime-movies-list { grid-template-columns: 1fr; }
   .showtime-movie-card { flex-direction: column; }
-  .showtime-movie-poster { width: 100%; height: 240px; min-height: 240px; }
+  .showtime-movie-poster { width: 100%; height: clamp(320px, 60vw, 470px); min-height: 320px; }
   .showtime-movie-info { padding: 20px; align-items: center; text-align: center; }
   .movie-meta-tags, .time-slots, .time-slot-legend { justify-content: center; }
   .showtime-card-footer { justify-content: center; width: 100%; }
@@ -10308,6 +10428,11 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
   .hero-collage-tag { left: 8px; bottom: 8px; padding: 4px 9px; font-size: 0.68rem; }
   [dir="rtl"] .hero-collage-tag { left: auto; right: 8px; }
   .featured-meta-row { grid-template-columns: 1fr; }
+  .countdown-row { flex-wrap: nowrap; gap: 5px; justify-content: center; width: 100%; }
+  .countdown-block { min-width: 0; flex: 1 1 0; padding: 10px 4px; }
+  .countdown-value { font-size: clamp(1.2rem, 5vw, 1.55rem); }
+  .countdown-label { font-size: 0.62rem; letter-spacing: 0.25px; }
+  .countdown-separator { font-size: 1.1rem; padding-bottom: 10px; flex-shrink: 0; }
   .story-3d-float { padding: 9px 12px; gap: 8px; max-width: calc(100% - 24px); }
   .story-3d-card { padding: 84px 14px 84px; }
 }
@@ -10327,8 +10452,9 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
   .auth-panel-body { padding: 22px 16px; }
   .feedback-form-wrap { padding: 20px 16px; }
   .date-tab { min-width: 0; padding: 10px 8px; }
-  .countdown-block { min-width: 58px; padding: 10px 8px; }
-  .countdown-value { font-size: 1.65rem; }
+  .countdown-row { gap: 4px; }
+  .countdown-block { min-width: 0; padding: 9px 3px; }
+  .countdown-value { font-size: 1.25rem; }
   .time-slot { padding: 6px 12px; font-size: 0.8rem; }
   .dash-content { padding: 14px 16px; }
   .notif-dropdown { width: 270px; right: -78px; }
@@ -10351,6 +10477,21 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
 [dir="rtl"] .input-icon-wrap .password-toggle,
 [dir="rtl"] .password-wrapper .password-toggle { right: auto; left: 14px; }
 [dir="rtl"] .form-select { background-position: left 14px center; padding-left: 36px; padding-right: 14px; }
+[dir="rtl"] .form-input[type="date"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-left: 40px;
+  padding-right: 16px;
+}
+[dir="rtl"] .form-input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+}
 
 [dir="rtl"] .testimonial-card::after { transform-origin: right; }
 [dir="rtl"] .faq-question,

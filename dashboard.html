@@ -461,7 +461,7 @@
                     <div class="dash-card-header"><h3><i class="fa-solid fa-user"></i> Profile Settings</h3></div>
                     <form class="settings-form" onsubmit="handleSettingsSave(event)">
                         <div class="settings-avatar-row">
-                            <img src="assets/images/avatar-rahul-settings.jpg" alt="Profile" class="settings-avatar">
+                            <img src="assets/images/dash-avatar-rahul.jpg" alt="Profile" class="settings-avatar">
                             <button type="button" class="btn btn-outline btn-sm" onclick="showToast('Photo upload coming soon','info')"><i class="fa-solid fa-camera"></i> Change Photo</button>
                         </div>
                         <div class="form-row">
@@ -819,7 +819,8 @@
                 el.classList.add('animated');
             });
         }
-        if (btnEl) btnEl.classList.add('active');
+        const activeLink = btnEl || document.querySelector(`.sidebar-link[data-tab="${tabName}"]`);
+        if (activeLink) activeLink.classList.add('active');
 
         // Update title
         const titles = {
@@ -837,8 +838,17 @@
         initCounterAnimation();
         initFaqToggle();
 
-        // Close mobile sidebar
+        // Close notifications & mobile sidebar, then start newly selected tab at the top
+        document.getElementById('notif-dropdown')?.classList.remove('show');
         closeDashboardSidebar();
+
+        const dashMain = document.querySelector('.dash-main');
+        const dashContent = document.querySelector('.dash-content');
+        if (dashMain) dashMain.scrollTop = 0;
+        if (dashContent) dashContent.scrollTop = 0;
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
     }
 
     // Notifications

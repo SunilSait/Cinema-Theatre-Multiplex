@@ -1282,17 +1282,18 @@ function initShowtimeConcierge() {
 }
 
 /* ==========================================================
-   INTERACTIVE HERO CINEMA STAGE (Home 1 Split Hero)
+   INTERACTIVE HERO CINEMA STAGE (Home 1 Projectors & Home 2 Particle Nebula)
    ========================================================== */
 function initHeroCinemaStage() {
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const heroes = document.querySelectorAll('.hero-premium-split');
+  const heroes = document.querySelectorAll('.hero-premium-split, .hero-premium');
 
   heroes.forEach((hero) => {
     const canvas = hero.querySelector('.hero-cinema-canvas');
     if (!canvas || !canvas.getContext || hero.dataset.cinemaBound === 'true') return;
     hero.dataset.cinemaBound = 'true';
 
+    const isNebula = hero.classList.contains('hero-premium');
     const ctx = canvas.getContext('2d');
     let w = 0, h = 0, dpr = 1;
     let isDark = document.documentElement.classList.contains('dark');
@@ -1305,21 +1306,21 @@ function initHeroCinemaStage() {
     const sparks = [];
 
     function seedParticles() {
-      const count = w < 768 ? 24 : 42;
+      const count = isNebula ? (w < 768 ? 30 : 58) : (w < 768 ? 24 : 42);
       particles = [];
       for (let i = 0; i < count; i++) {
-        const isOrb = i % 3 === 0;
+        const isOrb = isNebula ? (i % 5 === 0) : (i % 3 === 0);
         const depth = 0.35 + Math.random() * 0.65;
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.28 * depth,
-          vy: (-0.12 - Math.random() * 0.26) * depth,
-          r: isOrb ? 6 + Math.random() * 12 : 1.4 + Math.random() * 2.4,
+          vx: (isNebula ? (Math.random() - 0.5) * 0.44 : (Math.random() - 0.5) * 0.28) * depth,
+          vy: (isNebula ? (-0.22 - Math.random() * 0.36) : (-0.12 - Math.random() * 0.26)) * depth,
+          r: isNebula ? (isOrb ? 4.5 + Math.random() * 6 : 1.5 + Math.random() * 2.2) : (isOrb ? 6 + Math.random() * 12 : 1.4 + Math.random() * 2.4),
           isOrb,
           depth,
           phase: Math.random() * Math.PI * 2,
-          baseAlpha: isOrb ? (0.08 + Math.random() * 0.12) : (0.28 + Math.random() * 0.42)
+          baseAlpha: isNebula ? (isOrb ? 0.22 + Math.random() * 0.16 : 0.42 + Math.random() * 0.44) : (isOrb ? (0.08 + Math.random() * 0.12) : (0.28 + Math.random() * 0.42))
         });
       }
     }
@@ -1334,8 +1335,9 @@ function initHeroCinemaStage() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!prevW || !prevH) {
-        pointer.x = pointer.tx = w * 0.5;
-        pointer.y = pointer.ty = h * 0.42;
+        const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+        pointer.x = pointer.tx = w * (isNebula ? (isRtl ? 0.32 : 0.68) : 0.5);
+        pointer.y = pointer.ty = h * (isNebula ? 0.48 : 0.42);
         seedParticles();
       } else {
         const sx = w / prevW, sy = h / prevH;
@@ -1352,6 +1354,95 @@ function initHeroCinemaStage() {
       hero.style.setProperty('--hy', pctY.toFixed(2) + '%');
       hero.style.setProperty('--hpx', normX.toFixed(4));
       hero.style.setProperty('--hpy', normY.toFixed(4));
+    }
+
+    function renderNebulaParticles(t, rgbPrimary, rgbAccent) {
+      const rgbSoft = isDark ? '221, 214, 254' : '124, 58, 237';
+      const maxLink = w < 768 ? 96 : 132;
+      const cursorRadius = w < 768 ? 130 : 185;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!prefersReduced) {
+          p.x += p.vx + Math.sin(t * 0.001 + p.phase) * 0.14;
+          p.y += p.vy;
+          if (p.x < -20) p.x = w + 20;
+          if (p.x > w + 20) p.x = -20;
+          if (p.y < -20) p.y = h + 20;
+          if (p.y > h + 20) p.y = -20;
+        }
+
+        const dx = pointer.x - p.x;
+        const dy = pointer.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        const focus = dist < cursorRadius ? (1 - dist / cursorRadius) : 0;
+
+        if (!prefersReduced && pointer.active && focus > 0 && dist > 1) {
+          // Gentle orbital attraction & swirl around cursor
+          const pull = focus * 0.34 * p.depth;
+          p.x += (dx / dist) * pull * 0.45 - (dy / dist) * pull * 0.65;
+          p.y += (dy / dist) * pull * 0.45 + (dx / dist) * pull * 0.65;
+        }
+
+        const twinkle = prefersReduced ? 1 : (0.7 + 0.3 * Math.sin(t * 0.0026 + p.phase));
+        const alpha = Math.min(0.95, p.baseAlpha * twinkle + focus * 0.36);
+        const drawR = p.r * (1 + focus * 0.45);
+
+        if (p.isOrb) {
+          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, drawR * 2.5);
+          glow.addColorStop(0, `rgba(${rgbSoft}, ${(alpha * 0.9).toFixed(3)})`);
+          glow.addColorStop(0.5, `rgba(${rgbPrimary}, ${(alpha * 0.42).toFixed(3)})`);
+          glow.addColorStop(1, `rgba(${rgbPrimary}, 0)`);
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, drawR * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Crisp star core + soft halo
+          const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, drawR * 3.2);
+          halo.addColorStop(0, `rgba(${rgbSoft}, ${alpha.toFixed(3)})`);
+          halo.addColorStop(0.45, `rgba(${rgbAccent}, ${(alpha * 0.38).toFixed(3)})`);
+          halo.addColorStop(1, `rgba(${rgbPrimary}, 0)`);
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, drawR * 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(${rgbSoft}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (pointer.active && focus > 0.08 && !p.isOrb) {
+          ctx.strokeStyle = `rgba(${rgbAccent}, ${(focus * (isDark ? 0.28 : 0.22)).toFixed(3)})`;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+
+      // Inter-particle constellation web
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        if (a.isOrb) continue;
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          if (b.isOrb) continue;
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < maxLink) {
+            const webAlpha = (1 - d / maxLink) * (isDark ? 0.22 : 0.16);
+            ctx.strokeStyle = `rgba(${rgbPrimary}, ${webAlpha.toFixed(3)})`;
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
     }
 
     function renderProjectorStage(t, rgbPrimary, rgbAccent) {
@@ -1728,8 +1819,260 @@ function initHero3DDeck() {
     obs.observe(stage);
   }
 
+  const hero = stage.closest('#hero-premium');
+  if (hero) {
+    initHero2Particles(hero, prefersReduced);
+
+    if (!prefersReduced) {
+      let bgRaf = null;
+      hero.addEventListener('pointermove', (e) => {
+        if (bgRaf) return;
+        const clientX = e.clientX;
+        const clientY = e.clientY;
+        bgRaf = window.requestAnimationFrame(() => {
+          bgRaf = null;
+          const r = hero.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          const px = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+          const py = Math.max(0, Math.min(1, (clientY - r.top) / r.height));
+          hero.style.setProperty('--hx', (px * 100).toFixed(2) + '%');
+          hero.style.setProperty('--hy', (py * 100).toFixed(2) + '%');
+          hero.style.setProperty('--hpx', (px - 0.5).toFixed(4));
+          hero.style.setProperty('--hpy', (py - 0.5).toFixed(4));
+        });
+      }, { passive: true });
+
+      hero.addEventListener('pointerleave', () => {
+        const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+        hero.style.setProperty('--hx', isRtl ? '32%' : '68%');
+        hero.style.setProperty('--hy', '48%');
+        hero.style.setProperty('--hpx', '0');
+        hero.style.setProperty('--hpy', '0');
+      });
+    }
+  }
+
   applyPositions();
   startAuto();
+}
+
+function initHero2Particles(hero, prefersReduced) {
+  const canvas = hero.querySelector('#hero2-particle-canvas');
+  if (!canvas || !canvas.getContext || canvas.dataset.particlesBound === 'true') return;
+  canvas.dataset.particlesBound = 'true';
+
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+  let isDark = document.documentElement.classList.contains('dark');
+  let isVisible = true;
+  let rafId = null;
+  let embers = [];
+  const trail = [];
+  const ptr = { x: -999, y: -999, active: false };
+
+  function seedEmbers() {
+    const count = w < 768 ? 26 : 48;
+    embers = [];
+    for (let i = 0; i < count; i++) {
+      const isWarmGold = i % 5 === 0;
+      const depth = 0.4 + Math.random() * 0.6;
+      embers.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22 * depth,
+        vy: (-0.18 - Math.random() * 0.34) * depth,
+        r: isWarmGold ? 1.8 + Math.random() * 2.2 : 1.5 + Math.random() * 2.8,
+        isWarmGold,
+        depth,
+        phase: Math.random() * Math.PI * 2,
+        amp: 0.25 + Math.random() * 0.45,
+        baseAlpha: 0.36 + Math.random() * 0.44
+      });
+    }
+  }
+
+  function resize() {
+    const r = hero.getBoundingClientRect();
+    const prevW = w, prevH = h;
+    w = Math.max(r.width, 300);
+    h = Math.max(r.height, 420);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!prevW || !prevH) seedEmbers();
+    else {
+      const sx = w / prevW, sy = h / prevH;
+      embers.forEach((p) => { p.x *= sx; p.y *= sy; });
+    }
+  }
+
+  function draw(now) {
+    if (!w || !h) return;
+    const t = now || performance.now();
+    ctx.clearRect(0, 0, w, h);
+
+    const rgbViolet = isDark ? '196, 181, 253' : '124, 58, 237';
+    const rgbDeep = isDark ? '139, 92, 246' : '109, 40, 217';
+    const rgbGold = isDark ? '253, 230, 138' : '217, 119, 6';
+
+    for (let i = 0; i < embers.length; i++) {
+      const p = embers[i];
+      if (!prefersReduced) {
+        p.x += p.vx + Math.sin(t * 0.0012 + p.phase) * p.amp * 0.35;
+        p.y += p.vy;
+        if (p.x < -20) p.x = w + 20;
+        if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) {
+          p.y = h + 16;
+          p.x = Math.random() * w;
+        }
+      }
+
+      let boost = 0;
+      if (!prefersReduced && ptr.active) {
+        const dx = p.x - ptr.x;
+        const dy = p.y - ptr.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 175 && dist > 1) {
+          boost = 1 - dist / 175;
+          const force = boost * 0.62 * p.depth;
+          p.x += (dx / dist) * force * 0.45 - (dy / dist) * force * 0.55;
+          p.y += (dy / dist) * force * 0.45 + (dx / dist) * force * 0.55;
+        }
+      }
+
+      const pulse = prefersReduced ? 1 : (0.58 + 0.42 * Math.sin(t * 0.0026 + p.phase));
+      const alpha = Math.min(0.95, p.baseAlpha * pulse + boost * 0.42);
+      const glowR = p.r * (3.2 + boost * 1.8);
+      const rgb = p.isWarmGold ? rgbGold : rgbViolet;
+
+      const bloom = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowR);
+      bloom.addColorStop(0, `rgba(${rgb}, ${alpha.toFixed(3)})`);
+      bloom.addColorStop(0.45, `rgba(${p.isWarmGold ? rgbGold : rgbDeep}, ${(alpha * 0.4).toFixed(3)})`);
+      bloom.addColorStop(1, `rgba(${rgbDeep}, 0)`);
+      ctx.fillStyle = bloom;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(${isDark ? '255, 255, 255' : rgb}, ${Math.min(1, alpha * 1.15).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * (0.48 + boost * 0.22), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (let i = trail.length - 1; i >= 0; i--) {
+      const sp = trail[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.vx *= 0.96;
+      sp.vy *= 0.96;
+      sp.alpha *= 0.935;
+      if (sp.alpha < 0.03) {
+        trail.splice(i, 1);
+        continue;
+      }
+      const rgb = sp.gold ? rgbGold : rgbViolet;
+      ctx.fillStyle = `rgba(${rgb}, ${sp.alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function tick(now) {
+    if (!isVisible || prefersReduced) {
+      rafId = null;
+      return;
+    }
+    draw(now);
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (prefersReduced) {
+      draw(performance.now());
+      return;
+    }
+    if (!rafId && isVisible) rafId = window.requestAnimationFrame(tick);
+  }
+
+  resize();
+  start();
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resize();
+      if (prefersReduced) draw(performance.now());
+    }, 120);
+  }, { passive: true });
+
+  if (!prefersReduced) {
+    let lastTrail = 0;
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      ptr.x = e.clientX - r.left;
+      ptr.y = e.clientY - r.top;
+      ptr.active = true;
+      const now = performance.now();
+      if (now - lastTrail > 28 && trail.length < 48) {
+        lastTrail = now;
+        trail.push({
+          x: ptr.x + (Math.random() - 0.5) * 10,
+          y: ptr.y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: -0.4 - Math.random() * 0.7,
+          r: 1.4 + Math.random() * 1.4,
+          gold: Math.random() < 0.28,
+          alpha: isDark ? 0.75 : 0.55
+        });
+      }
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', () => {
+      ptr.active = false;
+    });
+
+    hero.addEventListener('pointerdown', (e) => {
+      const r = hero.getBoundingClientRect();
+      const cx = e.clientX - r.left;
+      const cy = e.clientY - r.top;
+      for (let k = 0; k < 14 && trail.length < 72; k++) {
+        const ang = (Math.PI * 2 * k) / 14 + Math.random() * 0.35;
+        const spd = 1.4 + Math.random() * 2.2;
+        trail.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 1.6 + Math.random() * 1.6,
+          gold: k % 3 === 0,
+          alpha: isDark ? 0.9 : 0.72
+        });
+      }
+    }, { passive: true });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      isVisible = entries[0] ? entries[0].isIntersecting : true;
+      if (isVisible) start();
+      else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }, { threshold: 0.05 });
+    obs.observe(hero);
+  }
+
+  const themeObs = new MutationObserver(() => {
+    isDark = document.documentElement.classList.contains('dark');
+    if (prefersReduced) draw(performance.now());
+  });
+  themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 }
 
 /* ==========================================================
@@ -1796,7 +2139,20 @@ function initComponents(options = {}) {
 /* ==========================================================
    DOM READY
    ========================================================== */
+if ('scrollRestoration' in history && !window.location.hash) {
+  history.scrollRestoration = 'manual';
+}
+
+window.addEventListener('pageshow', () => {
+  if (!window.location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+  if (!window.location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
   // Auto-init if page has data attributes
   const body = document.body;
   if (body.hasAttribute('data-auto-init')) {
