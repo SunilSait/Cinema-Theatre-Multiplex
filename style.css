@@ -8250,9 +8250,12 @@ body.auth-page {
   border-bottom: 1px solid var(--surface-border);
 }
 .notif-dropdown-header h4 { font-weight: 600; font-size: 0.95rem; }
-.notif-dropdown-header button { color: var(--primary); font-size: 0.8rem; font-weight: 500; }
+.notif-dropdown-header button { color: var(--primary); font-size: 0.8rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+.notif-dropdown-header button:hover { text-decoration: underline; }
+.dark .notif-dropdown-header button { color: #A78BFA; }
+.dark .notif-dropdown-header button:hover { color: #C4B5FD; }
 
-.notif-list { max-height: 280px; overflow-y: auto; }
+.notif-list { max-height: min(340px, 65vh); overflow-y: auto; }
 .notif-item { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--surface-border); }
 .notif-item:hover { background: var(--bg-alt); }
 .notif-item.unread { background: rgba(var(--primary-rgb), 0.04); }
@@ -10183,7 +10186,14 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
   .pw-form-footer { flex-direction: column; align-items: stretch; }
   .pw-form-footer .btn { width: 100%; }
   .pw-session-note { justify-content: center; }
-  .notif-dropdown { width: 290px; right: -44px; }
+  .dash-notification-wrap { position: static; }
+  .notif-dropdown {
+    top: calc(100% + 6px);
+    left: auto;
+    right: 16px;
+    width: min(340px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+  }
 }
 
 @media (max-width: 640px) {
@@ -10435,6 +10445,7 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
   .countdown-separator { font-size: 1.1rem; padding-bottom: 10px; flex-shrink: 0; }
   .story-3d-float { padding: 9px 12px; gap: 8px; max-width: calc(100% - 24px); }
   .story-3d-card { padding: 84px 14px 84px; }
+  .notif-dropdown { left: 12px; right: 12px; width: auto; max-width: none; }
 }
 
 @media (max-width: 360px) {
@@ -10457,7 +10468,6 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
   .countdown-value { font-size: 1.25rem; }
   .time-slot { padding: 6px 12px; font-size: 0.8rem; }
   .dash-content { padding: 14px 16px; }
-  .notif-dropdown { width: 270px; right: -78px; }
 }
 
 /* ==========================================================
@@ -10595,11 +10605,16 @@ input.toggle-switch:checked::before { transform: translateX(20px); }
 }
 
 @media (max-width: 768px) {
+  [dir="rtl"] .notif-dropdown { left: 16px; right: auto; }
   [dir="rtl"] .showtime-movie-info { padding: 20px; }
   [dir="rtl"] .story-3d-float-top { left: auto; right: 14px; }
   [dir="rtl"] .story-3d-float-bottom { right: auto; left: 14px; }
   [dir="rtl"] .luxury-crest-badge { left: auto; right: 16px; }
   [dir="rtl"] .luxury-floating-stats { left: auto; right: 16px; }
+}
+
+@media (max-width: 480px) {
+  [dir="rtl"] .notif-dropdown { left: 12px; right: 12px; }
 }
 
 @media (max-width: 560px) {
