@@ -32,39 +32,10 @@
     <section class="section">
         <div class="container">
             <div class="split-layout split-reverse fade-up">
-                <div class="story-3d-stage" id="story-3d-stage">
-                    <div class="story-3d-card">
-                        <div class="story-3d-grid-bg" aria-hidden="true"></div>
-                        <div class="story-3d-beam" aria-hidden="true"></div>
-
-                        <div class="story-3d-screen">
-                            <div class="story-3d-screen-bar"></div>
-                            <div class="story-3d-emblem">
-                                <i class="fa-solid fa-film" aria-hidden="true"></i>
-                            </div>
-                            <span class="story-3d-kicker">CINEVERSE LEGACY</span>
-                            <h3 class="story-3d-year">2005 &mdash; 2026</h3>
-                            <p class="story-3d-caption">From One Screen to 10+ IMAX &amp; Dolby Multiplexes</p>
-                            <div class="story-3d-seats" aria-hidden="true">
-                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                            </div>
-                        </div>
-
-                        <div class="story-3d-float story-3d-float-top">
-                            <i class="fa-solid fa-film"></i>
-                            <div>
-                                <strong>Est. 2005</strong>
-                                <small>First Auditorium</small>
-                            </div>
-                        </div>
-
-                        <div class="story-3d-float story-3d-float-bottom">
-                            <i class="fa-solid fa-award"></i>
-                            <div>
-                                <strong>4K Laser IMAX</strong>
-                                <small>Dolby Atmos Audio</small>
-                            </div>
-                        </div>
+                <div class="split-image">
+                    <img src="assets/images/about-story.jpg" alt="CineVerse luxury flagship cinema auditorium" loading="lazy">
+                    <div class="split-image-badge">
+                        <span class="badge-year">Est. 2005</span>
                     </div>
                 </div>
                 <div class="split-content">
@@ -327,32 +298,5 @@
 
 <div id="footer-placeholder"></div>
 <script src="components.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const stage = document.getElementById('story-3d-stage');
-    const card = stage?.querySelector('.story-3d-card');
-    if (!stage || !card) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let rafId = null;
-    stage.addEventListener('mouseenter', () => card.classList.add('is-tilting'));
-    stage.addEventListener('mousemove', (e) => {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-            const r = stage.getBoundingClientRect();
-            const nx = (e.clientX - r.left) / r.width - 0.5;
-            const ny = (e.clientY - r.top) / r.height - 0.5;
-            card.style.setProperty('--rx', `${(-ny * 18).toFixed(2)}deg`);
-            card.style.setProperty('--ry', `${(nx * 20).toFixed(2)}deg`);
-        });
-    });
-    stage.addEventListener('mouseleave', () => {
-        if (rafId) cancelAnimationFrame(rafId);
-        card.classList.remove('is-tilting');
-        card.style.removeProperty('--rx');
-        card.style.removeProperty('--ry');
-    });
-});
-</script>
 </body>
 </html>

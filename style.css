@@ -366,6 +366,10 @@ p strong, p b {
   background: #241E44;
   border-color: #393166;
 }
+.dark .btn-secondary:hover {
+  background: #2F2758;
+  border-color: #4D4187;
+}
 
 .btn-outline {
   background: transparent;
@@ -2249,10 +2253,10 @@ html:not(.dark) body:has(.hero-premium-split, .hero-premium) .navbar:not(.scroll
 }
 
 .editorial-display-title {
-  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
   font-weight: 600;
-  line-height: 1.07;
-  letter-spacing: -0.025em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   margin: 0;
   color: var(--text-primary);
 }
